@@ -175,14 +175,87 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
   attachAvatarFallbacks(firstPrGrid);
 }
 
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+function activityScore(c) {
+  return (
+    c.prsOpenedCount +
+    c.issuesOpenedCount +
+    c.reviewsSubmitted +
+    c.issueComments +
+    c.prComments +
+    c.reviewComments +
+    c.discussionsCount +
+    c.issue89Comments
+  );
+}
+
+/** PR and issue numbers the rest of the page already celebrates, most user-facing first. */
+function featuredNumbers(data) {
+  const nums = [];
+  const add = (url) => {
+    const m = /\/(?:pull|issues)\/(\d+)/.exec(url || '');
+    if (m) nums.push(Number(m[1]));
+  };
+  data.missionHighlights.forEach((m) => m.links.forEach((l) => add(l.url)));
+  data.greatestHits.forEach((h) => {
+    add(h.url);
+    add(h.secondaryUrl);
+  });
+  data.invisibleWork.milestones.forEach((m) => m.links.forEach((l) => add(l.url)));
+  return nums;
+}
+
+function pickRole(c) {
+  const comments = c.issueComments + c.prComments + c.reviewComments;
+  if (c.isFirstEverMergedPr) return { name: 'First merged PR', line: 'Landed a first-ever Cboard pull request this year.' };
+  if (c.issue89Comments > 0 && c.prsMergedCount === 0) return { name: 'Translator', line: 'Helped Cboard speak more languages.' };
+  if (c.prsMergedCount >= 10) return { name: 'Builder', line: 'Shipped a large share of the code that went out in 2026.' };
+  if (c.reviewsSubmitted > c.prsMergedCount && c.reviewsSubmitted > 0) return { name: 'Reviewer', line: 'Helped other people’s code land safely.' };
+  if (c.prsMergedCount > 0) return { name: 'Contributor', line: 'Got code merged into Cboard.' };
+  if (c.issuesOpenedCount > 0) return { name: 'Bug reporter', line: 'Spotted problems so they could be fixed.' };
+  if (c.prsOpenedCount > 0) return { name: 'Contributor', line: 'Opened pull requests to improve Cboard.' };
+  if (comments > 0) return { name: 'Voice in the conversation', line: 'Shared ideas and feedback on issues and PRs.' };
+  return { name: 'Participant', line: 'Took part in Cboard’s 2026.' };
+}
+
+/** Plain-language facts for one person's recap. Only positive framing: no bottom ranks. */
+export function contributorInsights(c, data) {
+  const scores = data.contributors.map(activityScore);
+  const mine = activityScore(c);
+  const rank = scores.filter((s) => s > mine).length + 1;
+  const total = data.contributors.length;
+  const pct = (rank / total) * 100;
+  let standing = null;
+  if (rank === 1) standing = 'Most active contributor of 2026';
+  else if (rank <= 3) standing = `#${rank} most active of ${total} contributors`;
+  else {
+    const bucket = [5, 10, 25].find((b) => pct <= b);
+    if (bucket) standing = `Top ${bucket}% of ${total} contributors`;
+  }
+
+  const monthIdx = c.mostActiveMonth ? Number(c.mostActiveMonth.slice(5, 7)) - 1 : -1;
+  const busiestMonth = MONTH_NAMES[monthIdx] || null;
+  const monthLine = busiestMonth ? `${c.activeDaysCount > 1 ? 'Busiest' : 'Active'} in ${busiestMonth}` : null;
+  const focus = c.topAreas && c.topAreas.length ? c.topAreas[0] : null;
+
+  const featured = featuredNumbers(data);
+  const ranked = c.highlights
+    .map((h) => ({ h, at: featured.indexOf(h.number) }))
+    .filter((x) => x.at >= 0)
+    .sort((a, b) => a.at - b.at);
+  const highlight = ranked.length ? ranked[0].h : c.highlights[0] || null;
+
+  return { role: pickRole(c), standing, busiestMonth, monthLine, focus, highlight };
+}
+
 export function initPersonalWrapped(data) {
-  const selectEl = document.getElementById('contributor-select');
+  const inputEl = document.getElementById('contributor-search');
+  const listEl = document.getElementById('contributor-results');
+  const statusEl = document.getElementById('contributor-search-status');
   const hostEl = document.getElementById('personal-recap-card');
   const byLogin = new Map(data.contributors.map((c) => [c.login, c]));
-
-  selectEl.innerHTML = data.contributors
-    .map((c) => `<option value="${escapeHtml(c.login)}">@${escapeHtml(c.login)}</option>`)
-    .join('');
+  const byLower = new Map(data.contributors.map((c) => [c.login.toLowerCase(), c]));
 
   const recapUrl = (login) => {
     const url = new URL(window.location.href);
@@ -191,15 +264,127 @@ export function initPersonalWrapped(data) {
     return url.href;
   };
 
-  const renderRecap = (login, scrollIntoView = false, updateUrl = true) => {
+  // ----- Combobox -----
+  let matches = [];
+  let activeIdx = -1;
+
+  const closeList = () => {
+    listEl.hidden = true;
+    inputEl.setAttribute('aria-expanded', 'false');
+    inputEl.removeAttribute('aria-activedescendant');
+    activeIdx = -1;
+  };
+
+  const setActive = (idx) => {
+    activeIdx = idx;
+    listEl.querySelectorAll('[role="option"]').forEach((el, i) => {
+      const on = i === idx;
+      el.setAttribute('aria-selected', String(on));
+      el.classList.toggle('is-active', on);
+      if (on) el.scrollIntoView({ block: 'nearest' });
+    });
+    if (idx >= 0) inputEl.setAttribute('aria-activedescendant', `contributor-opt-${idx}`);
+    else inputEl.removeAttribute('aria-activedescendant');
+  };
+
+  const renderList = () => {
+    const q = inputEl.value.trim().replace(/^@/, '').toLowerCase();
+    if (!q) {
+      matches = [];
+      statusEl.textContent = '';
+      closeList();
+      return;
+    }
+    const starts = data.contributors.filter((c) => c.login.toLowerCase().startsWith(q));
+    const contains = data.contributors.filter((c) => !c.login.toLowerCase().startsWith(q) && c.login.toLowerCase().includes(q));
+    matches = [...starts, ...contains].slice(0, 8);
+    if (matches.length === 0) {
+      listEl.innerHTML = `<li class="combo-empty" role="presentation">No 2026 contributor matches “${escapeHtml(q)}”.</li>`;
+    } else {
+      listEl.innerHTML = matches
+        .map(
+          (c, i) => `
+          <li id="contributor-opt-${i}" role="option" aria-selected="false" class="combo-option" data-login="${escapeHtml(c.login)}">
+            <img src="${escapeHtml(c.avatarUrl)}" alt="" class="avatar avatar--sm" width="28" height="28" loading="lazy" data-fallback-login="${escapeHtml(c.login)}" />
+            <span>@${escapeHtml(c.login)}</span>
+          </li>`
+        )
+        .join('');
+      attachAvatarFallbacks(listEl);
+    }
+    statusEl.textContent = matches.length
+      ? `${matches.length} match${matches.length === 1 ? '' : 'es'}. Use the up and down arrows to choose.`
+      : 'No matches.';
+    listEl.hidden = false;
+    inputEl.setAttribute('aria-expanded', 'true');
+    setActive(matches.length ? 0 : -1);
+  };
+
+  inputEl.addEventListener('input', renderList);
+  inputEl.addEventListener('focus', () => {
+    if (inputEl.value.trim() && !byLower.has(inputEl.value.trim().replace(/^@/, '').toLowerCase())) renderList();
+  });
+  inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown') {
+      if (listEl.hidden) renderList();
+      else if (matches.length) setActive((activeIdx + 1) % matches.length);
+      e.preventDefault();
+    } else if (e.key === 'ArrowUp') {
+      if (matches.length) setActive((activeIdx - 1 + matches.length) % matches.length);
+      e.preventDefault();
+    } else if (e.key === 'Enter') {
+      const exact = byLower.get(inputEl.value.trim().replace(/^@/, '').toLowerCase());
+      const pick = !listEl.hidden && activeIdx >= 0 ? matches[activeIdx] : exact;
+      if (pick) {
+        e.preventDefault();
+        renderRecap(pick.login);
+      }
+    } else if (e.key === 'Escape') {
+      closeList();
+    }
+  });
+  // mousedown keeps focus in the input so the list doesn't close before the click lands.
+  listEl.addEventListener('mousedown', (e) => e.preventDefault());
+  listEl.addEventListener('click', (e) => {
+    const opt = e.target.closest('[data-login]');
+    if (opt) renderRecap(opt.dataset.login);
+  });
+  inputEl.addEventListener('blur', () => setTimeout(closeList, 120));
+
+  // ----- Empty state -----
+  const renderEmpty = () => {
+    const suggestions = data.recognition.firstEverMergedPrClass.slice(0, 6);
+    hostEl.innerHTML = `
+      <div class="personal-empty">
+        <p class="personal-empty-title">Every 2026 contributor has a recap, from a single comment to a hundred PRs.</p>
+        <p class="personal-empty-sub">Type your GitHub username above, or start with someone from this year’s first-PR class:</p>
+        <div class="personal-suggestions">
+          ${suggestions
+            .map(
+              (s) => `<button type="button" class="filter-pill personal-suggestion" data-suggest="${escapeHtml(s.login)}">@${escapeHtml(s.login)}</button>`
+            )
+            .join('')}
+        </div>
+      </div>
+    `;
+    hostEl.querySelectorAll('[data-suggest]').forEach((b) =>
+      b.addEventListener('click', () => renderRecap(b.dataset.suggest))
+    );
+  };
+
+  // ----- Recap card -----
+  function renderRecap(login, scrollIntoView = false, updateUrl = true) {
     const c = byLogin.get(login);
     if (!c) return;
-    selectEl.value = c.login;
+    closeList();
+    inputEl.value = c.login;
+    statusEl.textContent = `Showing @${c.login}’s recap.`;
     const directLink = recapUrl(c.login);
     if (updateUrl) window.history.replaceState(null, '', directLink);
 
     const stats = personalStats(c);
-    const highlight = c.highlights[0];
+    const insights = contributorInsights(c, data);
+    const highlight = insights.highlight;
     const kindLabel = {
       pr_merged: 'Merged PR',
       pr_open: 'Open PR',
@@ -208,14 +393,23 @@ export function initPersonalWrapped(data) {
       discussion: 'Discussion',
       translation: 'Translations'
     };
+    const facts = [
+      insights.standing ? { text: insights.standing, cls: 'is-standing' } : null,
+      insights.monthLine ? { text: insights.monthLine } : null,
+      insights.focus ? { text: `Mostly worked on ${insights.focus}` } : null
+    ].filter(Boolean);
 
     hostEl.innerHTML = `
       <article class="personal-card">
         <div class="personal-identity">
           <img src="${escapeHtml(c.avatarUrl)}" alt="" class="avatar avatar--lg"
             width="68" height="68" data-fallback-login="${escapeHtml(c.login)}" />
-          <h3><a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">@${escapeHtml(c.login)}</a></h3>
+          <div>
+            <h3><a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">@${escapeHtml(c.login)}</a></h3>
+            <p class="personal-role"><span class="personal-role-name">${escapeHtml(insights.role.name)}</span> ${escapeHtml(insights.role.line)}</p>
+          </div>
         </div>
+        ${facts.length ? `<ul class="personal-facts">${facts.map((f) => `<li${f.cls ? ` class="${f.cls}"` : ''}>${escapeHtml(f.text)}</li>`).join('')}</ul>` : ''}
         <div class="personal-stats-grid">
           ${stats.map((stat) => `
             <div class="personal-stat-box">
@@ -247,7 +441,7 @@ export function initPersonalWrapped(data) {
     const feedbackEl = document.getElementById('personal-feedback');
     document.getElementById('download-personal-png').addEventListener('click', () => {
       const offscreen = document.createElement('canvas');
-      renderPersonalShareCard(offscreen, c, data.meta);
+      renderPersonalShareCard(offscreen, c, data.meta, insights);
       downloadCanvasPng(offscreen, `cboard-wrapped-2026-${c.login}.png`);
       feedbackEl.textContent = `Downloaded personal card for @${c.login} (1200×630 PNG).`;
     });
@@ -264,18 +458,13 @@ export function initPersonalWrapped(data) {
     if (scrollIntoView) {
       const section = document.getElementById('personal');
       section?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      selectEl.focus({ preventScroll: true });
+      inputEl.focus({ preventScroll: true });
     }
-  };
-
-  selectEl.addEventListener('change', () => renderRecap(selectEl.value, false));
+  }
 
   // Preserve old contributor-only links and normalize stale chapter fragments.
   const requested = new URLSearchParams(location.search).get('contributor');
-  if (byLogin.has(requested)) {
-    renderRecap(requested);
-  } else {
-    renderRecap(byLogin.has('eturino') ? 'eturino' : data.contributors[0].login, false, false);
-  }
+  if (byLogin.has(requested)) renderRecap(requested);
+  else renderEmpty();
   return renderRecap;
 }

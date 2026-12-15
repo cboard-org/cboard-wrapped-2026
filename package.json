@@ -11,7 +11,8 @@
     "verify:live": "node scripts/verify-dataset.mjs --live",
     "refresh": "node scripts/extract-raw.mjs && node scripts/build-dataset.mjs && node scripts/verify-dataset.mjs",
     "dev": "node scripts/serve.mjs",
-    "check": "node scripts/verify-dataset.mjs"
+    "check": "node scripts/verify-dataset.mjs",
+    "og-image": "node scripts/og-image.mjs"
   },
   "engines": {
     "node": ">=18.0.0"

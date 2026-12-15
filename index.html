@@ -14,6 +14,16 @@
       content="Every contribution counts. Explore Cboard's 2026 open-source recap: 71 contributors, 212 merged PRs, Eye Control, offline symbols, and more."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cboard-org.github.io/cboard-wrapped-2026/" />
+    <meta property="og:site_name" content="Cboard" />
+    <meta property="og:image" content="https://cboard-org.github.io/cboard-wrapped-2026/assets/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cboard Wrapped 2026: 71 contributors, 212 merged PRs, 102 issues resolved and 10 GitHub releases." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cboard Wrapped 2026 — A Year in Open Source" />
+    <meta name="twitter:description" content="Every contribution counts. 71 contributors, 212 merged PRs, Eye Control, offline symbols, and more." />
+    <meta name="twitter:image" content="https://cboard-org.github.io/cboard-wrapped-2026/assets/og-card.png" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,8 +53,8 @@
         <nav class="chapter-nav" aria-label="Story chapters">
           <ul class="chapter-nav-list">
             <li><a href="#mission" class="chapter-pill">Impact</a></li>
-            <li><a href="#hits" class="chapter-pill">Hits</a></li>
             <li><a href="#trivia" class="chapter-pill">Trivia</a></li>
+            <li><a href="#hits" class="chapter-pill">Hits</a></li>
             <li><a href="#recognition" class="chapter-pill">People</a></li>
             <li class="recap-link"><a href="#personal" class="chapter-pill chapter-pill--accent">Your Recap</a></li>
             <li><a href="#share" class="chapter-pill">Share</a></li>
@@ -115,7 +125,20 @@
         </div>
       </section>
 
-      <section id="hits" class="chapter chapter--tinted" aria-labelledby="hits-heading">
+      <section id="trivia" class="chapter chapter--tinted" aria-labelledby="trivia-heading">
+        <div class="container">
+          <div class="quiz-header-row">
+            <div>
+              <h2 id="trivia-heading">How well do you know Cboard’s 2026?</h2>
+              <p class="viz-subtitle">Guess first. The answers are in the rest of the story.</p>
+            </div>
+            <span class="quiz-score-pill" id="quiz-score" aria-live="polite">0 / 4 answered</span>
+          </div>
+          <div class="quiz-grid" id="quiz-grid"></div>
+        </div>
+      </section>
+
+      <section id="hits" class="chapter" aria-labelledby="hits-heading">
         <div class="container">
           <div class="chapter-header">
             <h2 id="hits-heading">Cboard’s greatest hits</h2>
@@ -125,7 +148,7 @@
         </div>
       </section>
 
-      <section id="rhythm" class="chapter" aria-labelledby="rhythm-heading">
+      <section id="rhythm" class="chapter chapter--tinted" aria-labelledby="rhythm-heading">
         <div class="container">
           <div class="viz-card-header">
             <div>
@@ -182,19 +205,10 @@
             <div class="deps-panel surface-card" id="deps-panel"></div>
           </details>
           <details class="a11y-table-disclosure" id="health">
-            <summary>Community health</summary>
+            <summary>Community health (for maintainers)</summary>
+            <p class="health-intro" id="health-intro"></p>
             <div class="health-grid" id="health-grid"></div>
           </details>
-        </div>
-      </section>
-
-      <section id="trivia" class="chapter chapter--tinted" aria-labelledby="trivia-heading">
-        <div class="container">
-          <div class="quiz-header-row">
-            <h2 id="trivia-heading">How well do you know Cboard’s 2026?</h2>
-            <span class="quiz-score-pill" id="quiz-score" aria-live="polite">0 / 4 answered</span>
-          </div>
-          <div class="quiz-grid" id="quiz-grid"></div>
         </div>
       </section>
 
@@ -246,8 +260,25 @@
             <h2 id="personal-heading">See your own 2026 Cboard story</h2>
           </div>
           <div class="picker-field">
-            <label for="contributor-select" class="field-label">Choose a 2026 contributor</label>
-            <select id="contributor-select" class="select-input"></select>
+            <label for="contributor-search" class="field-label">Find a 2026 contributor</label>
+            <div class="combo">
+              <input
+                type="text"
+                id="contributor-search"
+                class="text-input"
+                placeholder="Type a GitHub username…"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="contributor-results"
+                aria-describedby="contributor-search-status"
+              />
+              <ul id="contributor-results" class="combo-list" role="listbox" aria-label="Matching contributors" hidden></ul>
+            </div>
+            <p id="contributor-search-status" class="sr-only" aria-live="polite"></p>
           </div>
           <div id="personal-recap-card" class="personal-card-host" aria-live="polite"></div>
         </div>

@@ -286,7 +286,7 @@ export function personalStats(contributor) {
   return stats.slice(0, 4);
 }
 
-export function renderPersonalShareCard(canvas, contributor, meta) {
+export function renderPersonalShareCard(canvas, contributor, meta, insights = null) {
   const W = 1200;
   const H = 630;
   canvas.width = W;
@@ -319,7 +319,16 @@ export function renderPersonalShareCard(canvas, contributor, meta) {
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '900 54px Montserrat, -apple-system, sans-serif';
-  ctx.fillText(`@${contributor.login}`, pad, pad + 142, W - pad * 2);
+  ctx.fillText(`@${contributor.login}`, pad, pad + 132, W - pad * 2);
+
+  if (insights) {
+    // The corner badge already says "first-ever merged PR", so skip that role here.
+    const role = contributor.isFirstEverMergedPr ? null : insights.role.name;
+    const parts = [role, insights.standing, insights.monthLine].filter(Boolean);
+    ctx.fillStyle = '#FFF59D';
+    ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, sans-serif';
+    ctx.fillText(parts.join('  ·  '), pad, pad + 176, W - pad * 2);
+  }
 
   const shown = personalStats(contributor);
   const gap = 20;
@@ -346,7 +355,7 @@ export function renderPersonalShareCard(canvas, contributor, meta) {
   ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
   ctx.stroke();
 
-  const hl = contributor.highlights[0];
+  const hl = insights ? insights.highlight : contributor.highlights[0];
   const hlText = hl ? `Highlight: ${hl.title} (#${hl.number})` : `First 2026 contribution: ${contributor.firstEventDate || '2026'}`;
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '700 19px "Plus Jakarta Sans", -apple-system, sans-serif';

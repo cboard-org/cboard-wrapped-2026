@@ -137,14 +137,41 @@ function renderRhythm(data) {
   const r = data.rhythm;
 
   const subtitle = document.getElementById('monthly-chart-subtitle');
-  subtitle.textContent = data.meta.isYearToDate
+  const footnote = data.meta.isYearToDate
     ? `* Through ${formatUtcDatePretty(data.meta.windowEndUtc)} UTC. Dots mark releases.`
     : 'Dots mark releases.';
+
+  const metricNames = {
+    prsMerged: 'merged PRs',
+    activeHumans: 'active people',
+    commits: 'commits',
+    stars: 'new stars',
+    reviews: 'reviews'
+  };
+  // Name the busiest month so a single tall bar reads as a story, not a glitch.
+  const describePeak = (metric) => {
+    const values = r.monthly.map((m) => Number(m[metric]) || 0);
+    const total = values.reduce((a, b) => a + b, 0);
+    const peak = Math.max(...values);
+    if (!total || !peak) return '';
+    const idx = values.indexOf(peak);
+    const monthName = new Date(`${r.monthly[idx].month}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
+    // Distinct people can't be summed across months, so only show a share for countable metrics.
+    if (metric === 'activeHumans') return `${monthName} was the busiest month, with ${fmt(peak)} active people.`;
+    const share = Math.round((peak / total) * 100);
+    if (share >= 50) return `${share === 50 ? 'Half' : `${share}%`} of the year’s ${metricNames[metric]} (${fmt(peak)} of ${fmt(total)}) came in ${monthName}.`;
+    return `${monthName} was the busiest month: ${fmt(peak)} of ${fmt(total)} ${metricNames[metric]} (${share}%).`;
+  };
+  const updateSubtitle = (metric) => {
+    const peakLine = describePeak(metric);
+    subtitle.innerHTML = `${peakLine ? `<strong class="viz-peak">${escapeHtml(peakLine)}</strong><br />` : ''}${escapeHtml(footnote)}`;
+  };
 
   const chartWrap = document.getElementById('monthly-chart-wrap');
   const tabs = document.getElementById('monthly-metric-tabs');
   let activeMetric = 'prsMerged';
   renderMonthlyChart(chartWrap, r.monthly, activeMetric);
+  updateSubtitle(activeMetric);
 
   tabs.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-metric]');
@@ -156,6 +183,7 @@ function renderRhythm(data) {
       b.setAttribute('aria-pressed', String(on));
     });
     renderMonthlyChart(chartWrap, r.monthly, activeMetric);
+    updateSubtitle(activeMetric);
   });
 
   // Releases timeline rail
@@ -389,6 +417,13 @@ function renderQuiz(data) {
 function renderHealth(data) {
   const ch = data.chaoss;
   const grid = document.getElementById('health-grid');
+  const pr = ch.peerReviewCoverage;
+  const intro = document.getElementById('health-intro');
+  if (intro) {
+    intro.textContent = `These are the numbers maintainers watch to keep Cboard welcoming. ${
+      pr.externalAnyPeerInteraction === pr.externalTotal ? 'Every one' : `${pr.externalAnyPeerInteraction}`
+    } of the ${pr.externalTotal} community PRs merged in 2026 got a review, comment, or merge from another person. The rest show where we can do better in 2027.`;
+  }
 
   const cards = [
     {
@@ -429,7 +464,10 @@ function renderHealth(data) {
     }
   ];
 
-  grid.innerHTML = cards
+  // Lead with how newcomers were received, then the harder numbers.
+  const order = [2, 3, 1, 0, 4, 5];
+  grid.innerHTML = order
+    .map((i) => cards[i])
     .map(
       (c) => `
       <article class="health-card">

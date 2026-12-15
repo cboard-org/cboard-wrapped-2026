@@ -77,6 +77,12 @@ Or run all three steps together:
 npm run refresh
 ```
 
+After the numbers change, regenerate the link-preview image (`assets/og-card.png`, used by `og:image`). This needs Google Chrome installed; set `CHROME_PATH` if it isn't in the usual place:
+
+```bash
+npm run og-image
+```
+
 When run on or after `2027-01-01T00:00:00Z`, the extraction script automatically caps `windowEndUtc` at `2026-12-31T23:59:59Z`, sets `meta.isYearToDate = false`, and the header shows the full date range.
 
 ## Deployment
