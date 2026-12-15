@@ -1,0 +1,334 @@
+/**
+ * Accessible, zero-dependency data visualizations for Cboard Wrapped 2026:
+ * - Interactive Monthly Pulse SVG Bar Chart + accessible data table
+ * - Interactive 2026 Community Activity Heatmap (color + inner shape cues + keyboard inspector)
+ * - Horizontal Bar Lists (Change Types & Product Areas)
+ */
+
+export function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+const METRIC_CONFIG = {
+  prsMerged: {
+    label: 'Merged human PRs per month',
+    unit: 'merged PRs',
+    colorVar: '--brand'
+  },
+  activeHumans: {
+    label: 'Unique active human contributors per month',
+    unit: 'active people',
+    colorVar: '--sky-bar'
+  },
+  commits: {
+    label: 'Human commits on master per month',
+    unit: 'commits',
+    colorVar: '--lavender-bar'
+  },
+  stars: {
+    label: 'New GitHub stars per month',
+    unit: 'new stars',
+    colorVar: '--yellow-bar'
+  },
+  reviews: {
+    label: 'Human pull request reviews per month',
+    unit: 'reviews',
+    colorVar: '--green-bar'
+  }
+};
+
+export function renderMonthlyChart(containerEl, monthly, metricKey) {
+  const cfg = METRIC_CONFIG[metricKey] || METRIC_CONFIG.prsMerged;
+  const values = monthly.map((m) => m[metricKey] || 0);
+  const maxVal = Math.max(1, ...values);
+
+  const W = 760;
+  const H = 264;
+  const padTop = 34;
+  const padBottom = 46;
+  const padLeft = 18;
+  const padRight = 18;
+  const plotW = W - padLeft - padRight;
+  const plotH = H - padTop - padBottom;
+  const slotW = plotW / monthly.length;
+  const barW = Math.min(42, slotW * 0.62);
+
+  // Subtle horizontal guide lines
+  const gridLines = [0, 0.5, 1]
+    .map((ratio) => {
+      const y = padTop + plotH * (1 - ratio);
+      return `<line x1="${padLeft}" y1="${y.toFixed(1)}" x2="${W - padRight}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="${ratio === 0 ? 'none' : '4 4'}" stroke-width="1" />`;
+    })
+    .join('');
+
+  const bars = monthly
+    .map((m, idx) => {
+      const val = m[metricKey] || 0;
+      const barH = Math.max(val > 0 ? 6 : 2, (val / maxVal) * plotH);
+      const x = padLeft + idx * slotW + (slotW - barW) / 2;
+      const y = padTop + plotH - barH;
+      const cx = x + barW / 2;
+      const hasRelease = m.releases && m.releases.length > 0;
+      const fill = `var(${cfg.colorVar})`;
+
+      return `
+        <g>
+          <title>${escapeHtml(m.label)} 2026${m.isPartial ? ' (through Dec 15)' : ''}: ${val} ${cfg.unit}${hasRelease ? ` · Releases: ${m.releases.map((r) => r.tag).join(', ')}` : ''}</title>
+          <rect
+            x="${x.toFixed(1)}"
+            y="${y.toFixed(1)}"
+            width="${barW.toFixed(1)}"
+            height="${barH.toFixed(1)}"
+            rx="7"
+            fill="${fill}"
+            opacity="${val === 0 ? '0.22' : '0.94'}"
+            stroke="${m.isPartial ? 'var(--ink)' : 'none'}"
+            stroke-width="${m.isPartial ? '1.5' : '0'}"
+            stroke-dasharray="${m.isPartial ? '4 2' : 'none'}"
+          />
+          <text
+            x="${cx.toFixed(1)}"
+            y="${(y - 8).toFixed(1)}"
+            text-anchor="middle"
+            font-family="var(--font-mono)"
+            font-size="12"
+            font-weight="700"
+            fill="var(--ink)"
+          >${val}</text>
+          <text
+            x="${cx.toFixed(1)}"
+            y="${H - 22}"
+            text-anchor="middle"
+            font-family="var(--font-body)"
+            font-size="12"
+            font-weight="700"
+            fill="var(--ink-secondary)"
+          >${escapeHtml(m.label)}${m.isPartial ? '*' : ''}</text>
+          ${
+            hasRelease
+              ? `<circle cx="${cx.toFixed(1)}" cy="${H - 8}" r="4" fill="var(--brand)" aria-hidden="true" />`
+              : ''
+          }
+        </g>
+      `;
+    })
+    .join('');
+
+  containerEl.innerHTML = `
+    <svg
+      class="monthly-svg"
+      viewBox="0 0 ${W} ${H}"
+      role="img"
+      aria-label="${escapeHtml(cfg.label)}. Peak value: ${maxVal} ${cfg.unit}. Dots below months mark GitHub releases; asterisk on December denotes year-to-date through Dec 15."
+    >
+      ${gridLines}
+      ${bars}
+    </svg>
+  `;
+}
+
+export function renderMonthlyTable(containerEl, monthly) {
+  const rows = monthly
+    .map(
+      (m) => `
+      <tr>
+        <th scope="row">${escapeHtml(m.label)} 2026${m.isPartial ? ' (YTD)' : ''}</th>
+        <td>${m.activeHumans}</td>
+        <td>${m.commits}</td>
+        <td>${m.prsOpened}</td>
+        <td>${m.prsMerged}</td>
+        <td>${m.issuesOpened}</td>
+        <td>${m.issuesResolved}</td>
+        <td>${m.reviews}</td>
+        <td>${m.stars}</td>
+        <td>${m.releases.length ? m.releases.map((r) => escapeHtml(r.tag)).join(', ') : '—'}</td>
+      </tr>`
+    )
+    .join('');
+
+  containerEl.innerHTML = `
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Month</th>
+          <th scope="col">Active People</th>
+          <th scope="col">Commits</th>
+          <th scope="col">PRs Opened</th>
+          <th scope="col">PRs Merged</th>
+          <th scope="col">Issues Opened</th>
+          <th scope="col">Issues Resolved</th>
+          <th scope="col">Reviews</th>
+          <th scope="col">New Stars</th>
+          <th scope="col">Releases</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  `;
+}
+
+function heatmapLevel(total) {
+  if (total === 0) return 0;
+  if (total <= 3) return 1;
+  if (total <= 10) return 2;
+  if (total <= 25) return 3;
+  return 4;
+}
+
+export function renderHeatmap(gridEl, inspectorEl, summaryTableEl, calendarDays) {
+  if (!calendarDays.length) return;
+
+  // Jan 1, 2026 is a Thursday (UTC day 4: Sun=0..Sat=6)
+  const firstDow = new Date(calendarDays[0].date + 'T00:00:00Z').getUTCDay();
+  const padded = [];
+  for (let i = 0; i < firstDow; i++) padded.push(null);
+  for (const d of calendarDays) padded.push(d);
+
+  const numWeeks = Math.ceil(padded.length / 7);
+  const monthLabels = new Array(numWeeks).fill('');
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  let lastMonth = -1;
+  for (let w = 0; w < numWeeks; w++) {
+    for (let dow = 0; dow < 7; dow++) {
+      const cell = padded[w * 7 + dow];
+      if (!cell) continue;
+      const m = Number(cell.date.slice(5, 7)) - 1;
+      if (m !== lastMonth) {
+        monthLabels[w] = MONTHS[m];
+        lastMonth = m;
+        break;
+      }
+    }
+  }
+
+  const monthHeaderHtml = `
+    <div class="heatmap-months-row" style="grid-template-columns: 36px repeat(${numWeeks}, 15px);" aria-hidden="true">
+      <span></span>
+      ${monthLabels.map((lbl) => `<span>${lbl}</span>`).join('')}
+    </div>
+  `;
+
+  const cellsHtml = padded
+    .map((d) => {
+      if (!d) return `<span class="hm-cell hm-cell--pad" aria-hidden="true"></span>`;
+      const lvl = heatmapLevel(d.total);
+      const label = `${d.date}: ${d.total} human ${d.total === 1 ? 'event' : 'events'} (${d.commits} commits, ${d.prs} PRs, ${d.issues} issues, ${d.reviews} reviews, ${d.comments} comments)`;
+      return `<button
+        type="button"
+        class="hm-cell hm-l${lvl}"
+        data-date="${d.date}"
+        aria-label="${escapeHtml(label)}"
+        title="${escapeHtml(label)}"
+      ></button>`;
+    })
+    .join('');
+
+  gridEl.innerHTML = `
+    ${monthHeaderHtml}
+    <div class="heatmap-body">
+      <div class="heatmap-dow-labels" aria-hidden="true">
+        <span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span>
+      </div>
+      <div class="heatmap-weeks">${cellsHtml}</div>
+    </div>
+  `;
+
+  const byDate = new Map(calendarDays.map((d) => [d.date, d]));
+  let selectedBtn = null;
+
+  const inspectDay = (btn) => {
+    const date = btn?.dataset?.date;
+    if (!date || !byDate.has(date)) return;
+    const d = byDate.get(date);
+    if (selectedBtn) selectedBtn.classList.remove('is-selected');
+    selectedBtn = btn;
+    selectedBtn.classList.add('is-selected');
+
+    const prettyDate = new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', {
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      timeZone: 'UTC'
+    });
+    if (d.total === 0) {
+      inspectorEl.textContent = `${prettyDate} (UTC) — Quiet day (0 recorded GitHub human events).`;
+    } else {
+      inspectorEl.textContent = `${prettyDate} (UTC) — ${d.total} human events: ${d.commits} commits · ${d.prs} PRs opened · ${d.issues} issues · ${d.reviews} reviews · ${d.comments} comments`;
+    }
+  };
+
+  gridEl.addEventListener('mouseover', (e) => {
+    const btn = e.target.closest('button.hm-cell');
+    if (btn) inspectDay(btn);
+  });
+  gridEl.addEventListener('focusin', (e) => {
+    const btn = e.target.closest('button.hm-cell');
+    if (btn) inspectDay(btn);
+  });
+  gridEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('button.hm-cell');
+    if (btn) inspectDay(btn);
+  });
+
+  // Top 8 active days accessible summary table
+  const topDays = [...calendarDays].sort((a, b) => b.total - a.total).slice(0, 8);
+  summaryTableEl.innerHTML = `
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Date (UTC)</th>
+          <th scope="col">Total Human Events</th>
+          <th scope="col">Commits</th>
+          <th scope="col">PRs Opened</th>
+          <th scope="col">Issues Opened</th>
+          <th scope="col">Reviews</th>
+          <th scope="col">Comments</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${topDays
+          .map(
+            (d) => `
+          <tr>
+            <th scope="row">${d.date}</th>
+            <td>${d.total}</td>
+            <td>${d.commits}</td>
+            <td>${d.prs}</td>
+            <td>${d.issues}</td>
+            <td>${d.reviews}</td>
+            <td>${d.comments}</td>
+          </tr>`
+          )
+          .join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+export function renderHorizontalBars(containerEl, items, totalDenom, accentVars = []) {
+  const maxCount = Math.max(1, ...items.map((x) => x.count));
+  containerEl.innerHTML = items
+    .map((item, idx) => {
+      const widthPct = Math.max(4, (item.count / maxCount) * 100);
+      const color = accentVars[idx % accentVars.length] || 'var(--brand)';
+      return `
+        <div class="bar-item">
+          <div class="bar-item-head">
+            <span>${escapeHtml(item.name)}</span>
+            <span class="bar-count">${item.count} PRs (${item.pct}%)</span>
+          </div>
+          <div class="bar-track" role="progressbar" aria-label="${escapeHtml(item.name)}" aria-valuenow="${item.count}" aria-valuemin="0" aria-valuemax="${totalDenom}">
+            <div class="bar-fill" style="width: ${widthPct.toFixed(1)}%; background: ${color};"></div>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
