@@ -609,23 +609,23 @@ a:hover {
 
 .hero-aac-tile {
   position: relative;
-  border-radius: 14px;
+  border-radius: 0 14px 14px 14px;
   padding: 18px 16px 16px;
   color: #171033;
   box-shadow: 0 5px 0 rgba(12, 8, 28, 0.32);
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 /* Authentic Cboard folder-flap detail on hero tiles */
 .hero-aac-tile::before {
   content: '';
   position: absolute;
-  top: -8px;
+  top: -10px;
   left: 0;
   width: 44%;
-  height: 11px;
+  height: 12px;
   background: inherit;
-  border-radius: 8px 14px 0 0;
+  border-radius: 10px 14px 0 0;
 }
 
 .hero-aac-tile--sky {
@@ -765,7 +765,7 @@ a:hover {
   left: -1.5px;
   width: 42%;
   max-width: 140px;
-  height: 12px;
+  height: 13px;
   border-radius: 8px 14px 0 0;
   background: var(--accent-bar, var(--brand));
 }

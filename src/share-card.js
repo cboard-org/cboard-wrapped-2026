@@ -18,10 +18,18 @@ function drawFolderTile(ctx, x, y, w, h, fill, flapWidthRatio = 0.44) {
   const flapH = 14;
   const flapW = w * flapWidthRatio;
 
-  // Drop shadow edge
+  // Drop shadow edge (sharp top-left matching folder body)
   ctx.save();
   ctx.fillStyle = 'rgba(11, 7, 28, 0.36)';
-  drawRoundedRect(ctx, x, y + flapH + 6, w, h - flapH, 18);
+  ctx.beginPath();
+  ctx.moveTo(x, y + flapH + 6);
+  ctx.lineTo(x + w - 18, y + flapH + 6);
+  ctx.quadraticCurveTo(x + w, y + flapH + 6, x + w, y + flapH + 24);
+  ctx.lineTo(x + w, y + h - 12);
+  ctx.quadraticCurveTo(x + w, y + h + 6, x + w - 18, y + h + 6);
+  ctx.lineTo(x + 18, y + h + 6);
+  ctx.quadraticCurveTo(x, y + h + 6, x, y + h - 12);
+  ctx.closePath();
   ctx.fill();
   ctx.restore();
 
