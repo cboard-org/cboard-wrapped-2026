@@ -342,28 +342,26 @@ for (const p of humanPrsMerged) {
 // ============================================================================
 // 3. EXACT PRE-2026 HISTORY CHECK (strictly timestamp < START_MS!)
 // ============================================================================
-const pre2026LastDate = new Map();
+// First-time status only requires knowing whether someone participated before the window.
+const priorContributors = new Set();
 const notePre2026 = (login, iso) => {
-  if (!login || !beforeWin(iso)) return;
-  const utc = toUtcIso(iso);
-  const cur = pre2026LastDate.get(login);
-  if (!cur || utc > cur) pre2026LastDate.set(login, utc);
+  if (login && beforeWin(iso)) priorContributors.add(login);
 };
 
 for (const p of prIndex) {
-  if (beforeWin(p.createdAt)) notePre2026(p.author?.login, p.createdAt);
-  if (beforeWin(p.mergedAt)) notePre2026(p.author?.login, p.mergedAt);
-  if (beforeWin(p.mergedAt)) notePre2026(p.mergedBy?.login, p.mergedAt);
+  notePre2026(p.author?.login, p.createdAt);
+  notePre2026(p.author?.login, p.mergedAt);
+  notePre2026(p.mergedBy?.login, p.mergedAt);
 }
 for (const i of issueIndex) {
-  if (beforeWin(i.createdAt)) notePre2026(i.author?.login, i.createdAt);
+  notePre2026(i.author?.login, i.createdAt);
 }
 for (const p of prsDeep) {
-  for (const c of p.comments?.nodes || []) if (beforeWin(c.createdAt)) notePre2026(c.author?.login, c.createdAt);
-  for (const r of p.reviews?.nodes || []) if (beforeWin(r.submittedAt)) notePre2026(r.author?.login, r.submittedAt);
+  for (const c of p.comments?.nodes || []) notePre2026(c.author?.login, c.createdAt);
+  for (const r of p.reviews?.nodes || []) notePre2026(r.author?.login, r.submittedAt);
 }
 for (const i of issuesDeep) {
-  for (const c of i.comments?.nodes || []) if (beforeWin(c.createdAt)) notePre2026(c.author?.login, c.createdAt);
+  for (const c of i.comments?.nodes || []) notePre2026(c.author?.login, c.createdAt);
 }
 
 const preMergedPrAuthors = new Set(
@@ -1029,30 +1027,8 @@ const chaoss = {
 };
 
 // ============================================================================
-// 8. FINALIZE CONTRIBUTOR PROFILES (with evidence-based themes & highlights)
+// 8. FINALIZE CONTRIBUTOR PROFILES & HIGHLIGHTS
 // ============================================================================
-function inferContributorTheme(c) {
-  if (c.isCoreMaintainer) {
-    if (c.login === 'shayc') return 'Modernization & Quality Architect';
-    if (c.login === 'RodriSanchez1') return 'Sync & Board Systems Lead';
-    if (c.login === 'martinbedouret') return 'Assistive Access & Release Steward';
-    if (c.login === 'tomivm') return 'Core Architecture & Review Partner';
-    if (c.login === 'magush27') return 'Product Craft & Reliability Builder';
-  }
-  if (c.isFirstEverMergedPr) {
-    if (c.prsMergedCount >= 3) return 'Breakout Open-Source Contributor';
-    if (c.topAreas.includes('Accessibility & Assistive Input')) return 'Accessibility Fix Pioneer';
-    if (c.topAreas.includes('Offline, Storage & Sync')) return 'Offline Reliability Builder';
-    return 'First-Time Merged PR Milestone';
-  }
-  if (c.issue89Comments > 0) return 'Translation Proofreader';
-  if (c.reviewsSubmitted > 0) return 'Community Code Reviewer';
-  if (c.prsOpenedCount > 0 && c.issuesOpenedCount > 0) return 'Bug Reporter & Patch Author';
-  if (c.prsOpenedCount > 0) return 'Open-Source Patch Contributor';
-  if (c.issuesOpenedCount > 0) return 'Community Bug & Idea Reporter';
-  return 'Community Discussion Participant';
-}
-
 function buildContributorHighlights(raw) {
   const items = [];
   // Merged PRs first (prioritize largest/most impactful non-trivial)
@@ -1102,13 +1078,7 @@ function buildContributorHighlights(raw) {
 
 const contributorsList = [...humansMap.values()]
   .map((raw) => {
-    const priorLastDate = pre2026LastDate.get(raw.login) || null;
-    const isFirstTime = !priorLastDate;
     const isFirstEverMergedPr = raw.prsMerged.length > 0 && !preMergedPrAuthors.has(raw.login);
-    const absenceDays =
-      priorLastDate && raw.firstEventAt
-        ? Math.round((Date.parse(raw.firstEventAt) - Date.parse(priorLastDate)) / 86400000)
-        : null;
 
     const topAreas = [...raw.areas.entries()]
       .sort((a, b) => b[1] - a[1])
@@ -1126,15 +1096,13 @@ const contributorsList = [...humansMap.values()]
     if (raw.issue89Comments > 0) roles.push('translations');
     if (raw.issueComments > 0 || raw.prComments > 0 || raw.discussionsParticipated.length > 0) roles.push('discussion');
 
-    const profile = {
+    return {
       login: raw.login,
       avatarUrl: raw.avatarUrl,
       url: raw.url,
       isCoreMaintainer: raw.isCoreMaintainer,
-      isFirstTime,
+      isFirstTime: !priorContributors.has(raw.login),
       isFirstEverMergedPr,
-      priorLastContributionDate: priorLastDate ? priorLastDate.slice(0, 10) : null,
-      returningAbsenceDays: absenceDays,
       roles,
       commits: raw.commits,
       nonMergeCommits: raw.nonMergeCommits,
@@ -1163,8 +1131,6 @@ const contributorsList = [...humansMap.values()]
       },
       highlights: buildContributorHighlights(raw)
     };
-    profile.theme = inferContributorTheme(profile);
-    return profile;
   })
   .sort((a, b) => a.login.toLowerCase().localeCompare(b.login.toLowerCase()));
 
@@ -1618,51 +1584,7 @@ const dataset = {
       url: c.url,
       prsMergedCount: c.prsMergedCount,
       firstMergedPr: c.highlights.find((h) => h.kind === 'pr_merged') || c.highlights[0] || null
-    })),
-    categories: [
-      {
-        id: 'newcomers',
-        title: 'The Newcomers',
-        description: 'Earned their very first merged Cboard PR in 2026, shipping fixes from offline image caching to storage protection.',
-        accent: 'sky',
-        members: firstEverMergedPrClass.map((c) => c.login)
-      },
-      {
-        id: 'accessibility',
-        title: 'The Accessibility Champions',
-        description: 'Advanced blink-as-switch eye control, dark-mode tours, keyboard/ARIA dialog fixes, and a 7-issue WCAG audit.',
-        accent: 'lavender',
-        members: ['martinbedouret', 'hectoritr', 'ctalegre', 'TafsirFaiyaz', '1sh22']
-      },
-      {
-        id: 'bridge-builders',
-        title: 'The Bridge Builders',
-        description: 'Proofread translations across Japanese, Hungarian, Arabic, Brazilian Portuguese, and Italian, and hardened i18n checks.',
-        accent: 'green',
-        members: ['tasu-tasuku', 'MrC8559', 'Basheer009', 'Nickalverst', 'mrCabez', 'Auren-Innovation', 'zigzagdev', 'Anandb71', 'martinbedouret', 'RodriSanchez1', 'shayc']
-      },
-      {
-        id: 'guardians',
-        title: 'The Guardians',
-        description: 'Protected user boards in IndexedDB, modernized the test suite to React Testing Library, removed dead code, and patched security updates.',
-        accent: 'yellow',
-        members: ['shayc', 'RodriSanchez1', 'tomivm', 'magush27', 'MikeFTV', 'pando-b', 'Subhadip-Paul2006', 'Cat441']
-      },
-      {
-        id: 'builders',
-        title: 'The Builders',
-        description: 'Delivered offline-first board sync, Cboard Access, the Communicator Dashboard, on-device symbol caching, and Export UI upgrades.',
-        accent: 'coral',
-        members: ['RodriSanchez1', 'tomivm', 'magush27', 'martinbedouret', 'eturino', 'emjlinn']
-      },
-      {
-        id: 'unsung-heroes',
-        title: 'Reviewers, Reporters & Welcome Back',
-        description: 'Reviewed peers’ code, filed actionable bug reports, answered Q&A, or returned after a long absence (@hectoritr returned after 445 days).',
-        accent: 'sky',
-        members: ['RodriSanchez1', 'tomivm', 'magush27', 'shayc', 'martinbedouret', 'hectoritr', 'eturino', 'ctalegre', 'rustforrecess', 'kalongol', 'jonathanwxh-cell']
-      }
-    ]
+    }))
   },
   chaoss,
   contributors: contributorsList
@@ -1679,10 +1601,7 @@ const audit = {
   headline: dataset.headline,
   chaoss: dataset.chaoss,
   workBreakdown: dataset.workBreakdown,
-  firstEverMergedPrClass: dataset.recognition.firstEverMergedPrClass.map((c) => c.login),
-  returningContributors: contributorsList
-    .filter((c) => !c.isFirstTime)
-    .map((c) => ({ login: c.login, priorLastContributionDate: c.priorLastContributionDate, returningAbsenceDays: c.returningAbsenceDays }))
+  firstEverMergedPrClass: dataset.recognition.firstEverMergedPrClass.map((c) => c.login)
 };
 writeFileSync(resolve(DATA_DIR, 'discovery-audit.json'), JSON.stringify(audit, null, 2) + '\n', 'utf8');
 
@@ -1690,4 +1609,3 @@ console.log('Built data/wrapped-2026.json successfully!');
 console.log(JSON.stringify(audit.headline, null, 2));
 console.log('\nChange types:', dataset.workBreakdown.byChangeType);
 console.log('\nProduct areas:', dataset.workBreakdown.byProductArea);
-console.log('\nReturning contributors:', audit.returningContributors);

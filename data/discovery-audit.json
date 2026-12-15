@@ -1,5 +1,5 @@
 {
-  "generatedAtUtc": "2026-12-15T18:35:40.966Z",
+  "generatedAtUtc": "2026-12-15T19:44:17.325Z",
   "window": {
     "start": "2026-01-01T00:00:00Z",
     "end": "2026-12-15T15:57:00Z"
@@ -255,37 +255,5 @@
     "TafsirFaiyaz",
     "1sh22",
     "Subhadip-Paul2006"
-  ],
-  "returningContributors": [
-    {
-      "login": "hectoritr",
-      "priorLastContributionDate": "2025-05-22",
-      "returningAbsenceDays": 445
-    },
-    {
-      "login": "magush27",
-      "priorLastContributionDate": "2025-12-30",
-      "returningAbsenceDays": 6
-    },
-    {
-      "login": "martinbedouret",
-      "priorLastContributionDate": "2025-12-18",
-      "returningAbsenceDays": 70
-    },
-    {
-      "login": "RodriSanchez1",
-      "priorLastContributionDate": "2025-12-30",
-      "returningAbsenceDays": 7
-    },
-    {
-      "login": "shayc",
-      "priorLastContributionDate": "2025-09-17",
-      "returningAbsenceDays": 133
-    },
-    {
-      "login": "tomivm",
-      "priorLastContributionDate": "2025-12-18",
-      "returningAbsenceDays": 35
-    }
   ]
 }

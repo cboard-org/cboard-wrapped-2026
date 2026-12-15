@@ -25,6 +25,7 @@ const repoPath = repoPathIdx >= 0 && args[repoPathIdx + 1] ? resolve(args[repoPa
 
 const rawText = readFileSync(DATASET_PATH, 'utf8');
 const data = JSON.parse(rawText);
+const audit = JSON.parse(readFileSync(resolve(PROJECT_ROOT, 'data', 'discovery-audit.json'), 'utf8'));
 
 let passed = 0;
 let failed = 0;
@@ -44,6 +45,15 @@ console.log('=== Cboard Wrapped 2026 — Statistical Integrity Verification ===\
 // 1. Security / Secret hygiene
 check('No GitHub token patterns in published dataset', !/gh[pou]_[A-Za-z0-9_]{20,}|github_pat_/i.test(rawText));
 check('No email addresses leaked in published dataset', !/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(rawText));
+
+check(
+  'Public files omit individual absences and unused recognition labels',
+  !Object.hasOwn(audit, 'returningContributors') &&
+    !Object.hasOwn(data.recognition, 'categories') &&
+    data.contributors.every((c) =>
+      ['priorLastContributionDate', 'returningAbsenceDays', 'theme'].every((key) => !Object.hasOwn(c, key))
+    )
+);
 
 // A maintainer label must be supported by actions in the public snapshot.
 const publicActors = new Set([
@@ -101,12 +111,10 @@ check('Calendar active days match rhythm.activeHumanDays', calendarActiveDays ==
 
 // 4. Contributor references in recognition & highlights exist in roster
 const loginSet = new Set(data.contributors.map((c) => c.login));
-const missingRec = [];
-for (const cat of data.recognition.categories) {
-  for (const login of cat.members) {
-    if (!loginSet.has(login)) missingRec.push(`${cat.id}:${login}`);
-  }
-}
+const missingRec = [
+  ...data.recognition.firstEverMergedPrClass.map((c) => c.login),
+  ...data.missionHighlights.flatMap((highlight) => highlight.contributors)
+].filter((login) => !loginSet.has(login));
 check('All recognized contributors exist in 2026 roster', missingRec.length === 0, missingRec.join(', '));
 check(
   'First-ever merged PR class count matches headline',

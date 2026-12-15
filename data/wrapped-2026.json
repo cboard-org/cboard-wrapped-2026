@@ -4381,106 +4381,6 @@
           "url": "https://github.com/cboard-org/cboard/pull/2619"
         }
       }
-    ],
-    "categories": [
-      {
-        "id": "newcomers",
-        "title": "The Newcomers",
-        "description": "Earned their very first merged Cboard PR in 2026, shipping fixes from offline image caching to storage protection.",
-        "accent": "sky",
-        "members": [
-          "emjlinn",
-          "eturino",
-          "ctalegre",
-          "Cat441",
-          "MikeFTV",
-          "pando-b",
-          "TafsirFaiyaz",
-          "1sh22",
-          "Subhadip-Paul2006"
-        ]
-      },
-      {
-        "id": "accessibility",
-        "title": "The Accessibility Champions",
-        "description": "Advanced blink-as-switch eye control, dark-mode tours, keyboard/ARIA dialog fixes, and a 7-issue WCAG audit.",
-        "accent": "lavender",
-        "members": [
-          "martinbedouret",
-          "hectoritr",
-          "ctalegre",
-          "TafsirFaiyaz",
-          "1sh22"
-        ]
-      },
-      {
-        "id": "bridge-builders",
-        "title": "The Bridge Builders",
-        "description": "Proofread translations across Japanese, Hungarian, Arabic, Brazilian Portuguese, and Italian, and hardened i18n checks.",
-        "accent": "green",
-        "members": [
-          "tasu-tasuku",
-          "MrC8559",
-          "Basheer009",
-          "Nickalverst",
-          "mrCabez",
-          "Auren-Innovation",
-          "zigzagdev",
-          "Anandb71",
-          "martinbedouret",
-          "RodriSanchez1",
-          "shayc"
-        ]
-      },
-      {
-        "id": "guardians",
-        "title": "The Guardians",
-        "description": "Protected user boards in IndexedDB, modernized the test suite to React Testing Library, removed dead code, and patched security updates.",
-        "accent": "yellow",
-        "members": [
-          "shayc",
-          "RodriSanchez1",
-          "tomivm",
-          "magush27",
-          "MikeFTV",
-          "pando-b",
-          "Subhadip-Paul2006",
-          "Cat441"
-        ]
-      },
-      {
-        "id": "builders",
-        "title": "The Builders",
-        "description": "Delivered offline-first board sync, Cboard Access, the Communicator Dashboard, on-device symbol caching, and Export UI upgrades.",
-        "accent": "coral",
-        "members": [
-          "RodriSanchez1",
-          "tomivm",
-          "magush27",
-          "martinbedouret",
-          "eturino",
-          "emjlinn"
-        ]
-      },
-      {
-        "id": "unsung-heroes",
-        "title": "Reviewers, Reporters & Welcome Back",
-        "description": "Reviewed peers’ code, filed actionable bug reports, answered Q&A, or returned after a long absence (@hectoritr returned after 445 days).",
-        "accent": "sky",
-        "members": [
-          "RodriSanchez1",
-          "tomivm",
-          "magush27",
-          "shayc",
-          "martinbedouret",
-          "hectoritr",
-          "eturino",
-          "ctalegre",
-          "rustforrecess",
-          "kalongol",
-          "jonathanwxh-cell"
-        ]
-      }
     ]
   },
   "chaoss": {
@@ -4618,8 +4518,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -4657,8 +4555,7 @@
           "date": "2026-03-09",
           "url": "https://github.com/cboard-org/cboard/pull/2131"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "1sh22",
@@ -4667,8 +4564,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": true,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "code"
       ],
@@ -4724,8 +4619,7 @@
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2603"
         }
-      ],
-      "theme": "Accessibility Fix Pioneer"
+      ]
     },
     {
       "login": "Adarsha231",
@@ -4734,8 +4628,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -4773,8 +4665,7 @@
           "date": "2026-10-19",
           "url": "https://github.com/cboard-org/cboard/pull/2376"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "ajinkya-nit",
@@ -4783,8 +4674,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -4822,8 +4711,7 @@
           "date": "2026-07-02",
           "url": "https://github.com/cboard-org/cboard/pull/2256"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "AkhilVipparla",
@@ -4832,8 +4720,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -4870,8 +4756,7 @@
           "date": "2026-09-18",
           "url": "https://github.com/cboard-org/cboard/pull/2350"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "Anandb71",
@@ -4880,8 +4765,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "issues",
         "discussion"
@@ -4921,8 +4804,7 @@
           "date": "2026-10-21",
           "url": "https://github.com/cboard-org/cboard/issues/2378"
         }
-      ],
-      "theme": "Community Bug & Idea Reporter"
+      ]
     },
     {
       "login": "Aniket000k",
@@ -4931,8 +4813,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -4970,8 +4850,7 @@
           "date": "2026-05-20",
           "url": "https://github.com/cboard-org/cboard/pull/2192"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "Auren-Innovation",
@@ -4980,8 +4859,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -5018,8 +4895,7 @@
           "date": "2026-06-25",
           "url": "https://github.com/cboard-org/cboard/pull/2236"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "AWEsome639",
@@ -5028,8 +4904,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "discussion"
       ],
@@ -5058,8 +4932,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [],
-      "theme": "Community Discussion Participant"
+      "highlights": []
     },
     {
       "login": "Baagheera",
@@ -5068,8 +4941,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -5106,8 +4977,7 @@
           "date": "2026-06-30",
           "url": "https://github.com/cboard-org/cboard/pull/2251"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "Basheer009",
@@ -5116,8 +4986,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "translations",
@@ -5165,8 +5033,7 @@
           "date": "2026-11-02",
           "url": "https://github.com/cboard-org/cboard/issues/89"
         }
-      ],
-      "theme": "Translation Proofreader"
+      ]
     },
     {
       "login": "CannibalKush",
@@ -5175,8 +5042,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -5214,8 +5079,7 @@
           "date": "2026-09-17",
           "url": "https://github.com/cboard-org/cboard/pull/2346"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "Cat441",
@@ -5224,8 +5088,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": true,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "code"
       ],
@@ -5292,8 +5154,7 @@
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2612"
         }
-      ],
-      "theme": "First-Time Merged PR Milestone"
+      ]
     },
     {
       "login": "ctalegre",
@@ -5302,8 +5163,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": true,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "code",
         "review",
@@ -5371,8 +5230,7 @@
           "date": "2026-12-03",
           "url": "https://github.com/cboard-org/cboard/pull/2454"
         }
-      ],
-      "theme": "Accessibility Fix Pioneer"
+      ]
     },
     {
       "login": "debkrm",
@@ -5381,8 +5239,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "discussion"
       ],
@@ -5411,8 +5267,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [],
-      "theme": "Community Discussion Participant"
+      "highlights": []
     },
     {
       "login": "DeepakMeena77",
@@ -5421,8 +5276,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -5460,8 +5313,7 @@
           "date": "2026-12-02",
           "url": "https://github.com/cboard-org/cboard/pull/2451"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "devbasilmartin",
@@ -5470,8 +5322,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -5509,8 +5359,7 @@
           "date": "2026-12-03",
           "url": "https://github.com/cboard-org/cboard/pull/2452"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "emjlinn",
@@ -5519,8 +5368,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": true,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "code",
         "discussion"
@@ -5573,8 +5420,7 @@
           "date": "2026-04-13",
           "url": "https://github.com/cboard-org/cboard/pull/2149"
         }
-      ],
-      "theme": "First-Time Merged PR Milestone"
+      ]
     },
     {
       "login": "eturino",
@@ -5583,8 +5429,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": true,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "code",
         "review",
@@ -5658,8 +5502,7 @@
           "date": "2026-06-28",
           "url": "https://github.com/cboard-org/cboard/discussions/2297"
         }
-      ],
-      "theme": "Offline Reliability Builder"
+      ]
     },
     {
       "login": "fallen76",
@@ -5668,8 +5511,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -5706,8 +5547,7 @@
           "date": "2026-06-16",
           "url": "https://github.com/cboard-org/cboard/pull/2224"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "flaviomartil",
@@ -5716,8 +5556,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -5754,8 +5592,7 @@
           "date": "2026-12-11",
           "url": "https://github.com/cboard-org/cboard/pull/2586"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "Ghalia-AbuNowar",
@@ -5764,8 +5601,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "discussion"
       ],
@@ -5794,8 +5629,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [],
-      "theme": "Community Discussion Participant"
+      "highlights": []
     },
     {
       "login": "giri256",
@@ -5804,8 +5638,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -5843,8 +5675,7 @@
           "date": "2026-07-19",
           "url": "https://github.com/cboard-org/cboard/pull/2275"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "givi588",
@@ -5853,8 +5684,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "discussion"
       ],
@@ -5883,8 +5712,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [],
-      "theme": "Community Discussion Participant"
+      "highlights": []
     },
     {
       "login": "goosfrabba",
@@ -5893,8 +5721,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -5939,8 +5765,7 @@
           "date": "2026-07-12",
           "url": "https://github.com/cboard-org/cboard/pull/2269"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "gsel001",
@@ -5949,8 +5774,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -5988,8 +5811,7 @@
           "date": "2026-11-16",
           "url": "https://github.com/cboard-org/cboard/pull/2431"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "handyhermit",
@@ -5998,8 +5820,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -6036,8 +5856,7 @@
           "date": "2026-01-05",
           "url": "https://github.com/cboard-org/cboard/pull/2089"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "hectoritr",
@@ -6046,8 +5865,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": false,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": "2025-05-22",
-      "returningAbsenceDays": 445,
       "roles": [
         "issues",
         "discussion"
@@ -6110,8 +5927,7 @@
           "date": "2026-08-10",
           "url": "https://github.com/cboard-org/cboard/issues/2306"
         }
-      ],
-      "theme": "Community Bug & Idea Reporter"
+      ]
     },
     {
       "login": "hiSandog",
@@ -6120,8 +5936,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "discussion"
       ],
@@ -6150,8 +5964,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [],
-      "theme": "Community Discussion Participant"
+      "highlights": []
     },
     {
       "login": "jains99",
@@ -6160,8 +5973,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -6198,8 +6009,7 @@
           "date": "2026-12-11",
           "url": "https://github.com/cboard-org/cboard/pull/2582"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "jay23606",
@@ -6208,8 +6018,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -6260,8 +6068,7 @@
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2600"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "johns70",
@@ -6270,8 +6077,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "issues"
       ],
@@ -6308,8 +6113,7 @@
           "date": "2026-02-26",
           "url": "https://github.com/cboard-org/cboard/issues/2117"
         }
-      ],
-      "theme": "Community Bug & Idea Reporter"
+      ]
     },
     {
       "login": "jonathanwxh-cell",
@@ -6318,8 +6122,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "issues",
@@ -6381,8 +6183,7 @@
           "date": "2026-10-16",
           "url": "https://github.com/cboard-org/cboard/issues/2368"
         }
-      ],
-      "theme": "Bug Reporter & Patch Author"
+      ]
     },
     {
       "login": "kalongol",
@@ -6391,8 +6192,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "issues"
@@ -6453,8 +6252,7 @@
           "date": "2026-12-07",
           "url": "https://github.com/cboard-org/cboard/issues/2473"
         }
-      ],
-      "theme": "Bug Reporter & Patch Author"
+      ]
     },
     {
       "login": "KashmirAwana",
@@ -6463,8 +6261,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "discussion"
       ],
@@ -6493,8 +6289,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [],
-      "theme": "Community Discussion Participant"
+      "highlights": []
     },
     {
       "login": "Kui0s",
@@ -6503,8 +6298,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "discussion"
       ],
@@ -6533,8 +6326,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [],
-      "theme": "Community Discussion Participant"
+      "highlights": []
     },
     {
       "login": "kumaranurag00748-byte",
@@ -6543,8 +6335,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "discussion"
       ],
@@ -6573,8 +6363,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [],
-      "theme": "Community Discussion Participant"
+      "highlights": []
     },
     {
       "login": "lightcoloror",
@@ -6583,8 +6372,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "issues",
@@ -6630,8 +6417,7 @@
           "date": "2026-05-22",
           "url": "https://github.com/cboard-org/cboard/issues/2194"
         }
-      ],
-      "theme": "Bug Reporter & Patch Author"
+      ]
     },
     {
       "login": "Luizz97",
@@ -6640,8 +6426,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -6685,8 +6469,7 @@
           "date": "2026-11-23",
           "url": "https://github.com/cboard-org/cboard/pull/2432"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "magush27",
@@ -6695,8 +6478,6 @@
       "isCoreMaintainer": true,
       "isFirstTime": false,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": "2025-12-30",
-      "returningAbsenceDays": 6,
       "roles": [
         "code",
         "review",
@@ -6817,8 +6598,7 @@
           "date": "2026-04-23",
           "url": "https://github.com/cboard-org/cboard/pull/2133"
         }
-      ],
-      "theme": "Product Craft & Reliability Builder"
+      ]
     },
     {
       "login": "martinbedouret",
@@ -6827,8 +6607,6 @@
       "isCoreMaintainer": true,
       "isFirstTime": false,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": "2025-12-18",
-      "returningAbsenceDays": 70,
       "roles": [
         "code",
         "review",
@@ -6928,8 +6706,7 @@
           "date": "2026-04-23",
           "url": "https://github.com/cboard-org/cboard/pull/2179"
         }
-      ],
-      "theme": "Assistive Access & Release Steward"
+      ]
     },
     {
       "login": "MatthiasK31",
@@ -6938,8 +6715,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -6976,8 +6751,7 @@
           "date": "2026-04-21",
           "url": "https://github.com/cboard-org/cboard/pull/2158"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "MikeFTV",
@@ -6986,8 +6760,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": true,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "code",
         "discussion"
@@ -7041,8 +6813,7 @@
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2581"
         }
-      ],
-      "theme": "Offline Reliability Builder"
+      ]
     },
     {
       "login": "mixa2010",
@@ -7051,8 +6822,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -7089,8 +6858,7 @@
           "date": "2026-10-25",
           "url": "https://github.com/cboard-org/cboard/pull/2381"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "MrC8559",
@@ -7099,8 +6867,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "translations",
         "discussion"
@@ -7140,8 +6906,7 @@
           "date": "2026-09-17",
           "url": "https://github.com/cboard-org/cboard/issues/89"
         }
-      ],
-      "theme": "Translation Proofreader"
+      ]
     },
     {
       "login": "mrCabez",
@@ -7150,8 +6915,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "translations",
         "discussion"
@@ -7191,8 +6954,7 @@
           "date": "2026-11-06",
           "url": "https://github.com/cboard-org/cboard/issues/89"
         }
-      ],
-      "theme": "Translation Proofreader"
+      ]
     },
     {
       "login": "NandiniSingh0023",
@@ -7201,8 +6963,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "discussion"
       ],
@@ -7231,8 +6991,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [],
-      "theme": "Community Discussion Participant"
+      "highlights": []
     },
     {
       "login": "NginxL",
@@ -7241,8 +7000,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -7279,8 +7036,7 @@
           "date": "2026-12-06",
           "url": "https://github.com/cboard-org/cboard/pull/2469"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "Nickalverst",
@@ -7289,8 +7045,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "translations",
         "discussion"
@@ -7330,8 +7084,7 @@
           "date": "2026-11-04",
           "url": "https://github.com/cboard-org/cboard/issues/89"
         }
-      ],
-      "theme": "Translation Proofreader"
+      ]
     },
     {
       "login": "ojplc",
@@ -7340,8 +7093,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -7379,8 +7130,7 @@
           "date": "2026-06-07",
           "url": "https://github.com/cboard-org/cboard/pull/2217"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "pando-b",
@@ -7389,8 +7139,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": true,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "code"
       ],
@@ -7437,8 +7185,7 @@
           "date": "2026-12-12",
           "url": "https://github.com/cboard-org/cboard/pull/2585"
         }
-      ],
-      "theme": "First-Time Merged PR Milestone"
+      ]
     },
     {
       "login": "paytida",
@@ -7447,8 +7194,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -7485,8 +7230,7 @@
           "date": "2026-11-16",
           "url": "https://github.com/cboard-org/cboard/pull/2430"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "RodriSanchez1",
@@ -7495,8 +7239,6 @@
       "isCoreMaintainer": true,
       "isFirstTime": false,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": "2025-12-30",
-      "returningAbsenceDays": 7,
       "roles": [
         "code",
         "review",
@@ -7656,8 +7398,7 @@
           "date": "2026-03-09",
           "url": "https://github.com/cboard-org/cboard/pull/2124"
         }
-      ],
-      "theme": "Sync & Board Systems Lead"
+      ]
     },
     {
       "login": "rustforrecess",
@@ -7666,8 +7407,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "review"
@@ -7705,8 +7444,7 @@
           "date": "2026-03-21",
           "url": "https://github.com/cboard-org/cboard/pull/2135"
         }
-      ],
-      "theme": "Community Code Reviewer"
+      ]
     },
     {
       "login": "sahithinalamothu",
@@ -7715,8 +7453,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -7754,8 +7490,7 @@
           "date": "2026-12-10",
           "url": "https://github.com/cboard-org/cboard/pull/2557"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "saisathwikpeddireddy",
@@ -7764,8 +7499,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -7802,8 +7535,7 @@
           "date": "2026-04-28",
           "url": "https://github.com/cboard-org/cboard/pull/2182"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "shayc",
@@ -7812,8 +7544,6 @@
       "isCoreMaintainer": true,
       "isFirstTime": false,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": "2025-09-17",
-      "returningAbsenceDays": 133,
       "roles": [
         "code",
         "review",
@@ -8021,8 +7751,7 @@
           "date": "2026-08-12",
           "url": "https://github.com/cboard-org/cboard/pull/2312"
         }
-      ],
-      "theme": "Modernization & Quality Architect"
+      ]
     },
     {
       "login": "shekar50",
@@ -8031,8 +7760,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -8070,8 +7797,7 @@
           "date": "2026-06-16",
           "url": "https://github.com/cboard-org/cboard/pull/2225"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "Subhadip-Paul2006",
@@ -8080,8 +7806,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": true,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "code",
         "discussion"
@@ -8161,8 +7885,7 @@
           "date": "2026-12-14",
           "url": "https://github.com/cboard-org/cboard/pull/2642"
         }
-      ],
-      "theme": "Breakout Open-Source Contributor"
+      ]
     },
     {
       "login": "Sumanth015",
@@ -8171,8 +7894,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -8209,8 +7930,7 @@
           "date": "2026-09-27",
           "url": "https://github.com/cboard-org/cboard/pull/2357"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "TafsirFaiyaz",
@@ -8219,8 +7939,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": true,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "code",
         "discussion"
@@ -8268,8 +7986,7 @@
           "date": "2026-12-12",
           "url": "https://github.com/cboard-org/cboard/pull/2583"
         }
-      ],
-      "theme": "Accessibility Fix Pioneer"
+      ]
     },
     {
       "login": "tasu-tasuku",
@@ -8278,8 +7995,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "translations",
@@ -8327,8 +8042,7 @@
           "date": "2026-03-05",
           "url": "https://github.com/cboard-org/cboard/issues/89"
         }
-      ],
-      "theme": "Translation Proofreader"
+      ]
     },
     {
       "login": "thr1sha",
@@ -8337,8 +8051,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "discussion"
@@ -8376,8 +8088,7 @@
           "date": "2026-12-10",
           "url": "https://github.com/cboard-org/cboard/pull/2555"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "TiagoSTdeLyra",
@@ -8386,8 +8097,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -8424,8 +8133,7 @@
           "date": "2026-11-02",
           "url": "https://github.com/cboard-org/cboard/pull/2389"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "tomivm",
@@ -8434,8 +8142,6 @@
       "isCoreMaintainer": true,
       "isFirstTime": false,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": "2025-12-18",
-      "returningAbsenceDays": 35,
       "roles": [
         "code",
         "review",
@@ -8537,8 +8243,7 @@
           "date": "2026-06-01",
           "url": "https://github.com/cboard-org/cboard/pull/2208"
         }
-      ],
-      "theme": "Core Architecture & Review Partner"
+      ]
     },
     {
       "login": "udaysrisai",
@@ -8547,8 +8252,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -8585,8 +8288,7 @@
           "date": "2026-09-24",
           "url": "https://github.com/cboard-org/cboard/pull/2356"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "vaishnavijha12",
@@ -8595,8 +8297,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr",
         "issues",
@@ -8642,8 +8342,7 @@
           "date": "2026-05-05",
           "url": "https://github.com/cboard-org/cboard/issues/2183"
         }
-      ],
-      "theme": "Bug Reporter & Patch Author"
+      ]
     },
     {
       "login": "Vanshikakhiyani",
@@ -8652,8 +8351,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "discussion"
       ],
@@ -8682,8 +8379,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [],
-      "theme": "Community Discussion Participant"
+      "highlights": []
     },
     {
       "login": "yasiraj",
@@ -8692,8 +8388,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "pr"
       ],
@@ -8730,8 +8424,7 @@
           "date": "2026-11-25",
           "url": "https://github.com/cboard-org/cboard/pull/2434"
         }
-      ],
-      "theme": "Open-Source Patch Contributor"
+      ]
     },
     {
       "login": "yucheng-du",
@@ -8740,8 +8433,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "discussion"
       ],
@@ -8770,8 +8461,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [],
-      "theme": "Community Discussion Participant"
+      "highlights": []
     },
     {
       "login": "zigzagdev",
@@ -8780,8 +8470,6 @@
       "isCoreMaintainer": false,
       "isFirstTime": true,
       "isFirstEverMergedPr": false,
-      "priorLastContributionDate": null,
-      "returningAbsenceDays": null,
       "roles": [
         "issues"
       ],
@@ -8820,8 +8508,7 @@
           "date": "2026-10-29",
           "url": "https://github.com/cboard-org/cboard/issues/2383"
         }
-      ],
-      "theme": "Community Bug & Idea Reporter"
+      ]
     }
   ]
 }
