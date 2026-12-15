@@ -1076,6 +1076,37 @@ function buildContributorHighlights(raw) {
   return items;
 }
 
+// Plain-language summaries shown in place of raw PR titles in the first-PR
+// list and personal recaps. Raw titles are engineering records and stay on
+// GitHub (every summary still links to its PR); these say what changed for
+// people without leading with what used to go wrong.
+const PR_SUMMARIES = {
+  2149: 'A cleaner Export page with new buttons',
+  2244: 'Global Symbols pictures that work offline',
+  2435: 'Guided tours that read clearly in dark mode',
+  2587: 'Tile sounds saved with the right file type',
+  2581: 'Safer board loading from storage',
+  2585: 'Steadier sign-in',
+  2583: 'A language dialog that works with keyboards and screen readers',
+  2602: 'More reliable ARASAAC symbol imports',
+  2603: 'Smoother keyboard navigation in fixed grids',
+  2619: 'Security updates for dependencies',
+  2658: 'Privacy-safe analytics event labels'
+};
+
+function withPrSummary(item) {
+  if (!item || item.kind === 'issue') return item;
+  const summary = PR_SUMMARIES[item.number];
+  return summary ? { ...item, summary } : item;
+}
+
+function summarizeEventDesc(desc) {
+  if (!desc) return desc;
+  return desc.replace(/^(.*PR #(\d+)): .*$/, (whole, prefix, num) =>
+    PR_SUMMARIES[num] ? `${prefix}: ${PR_SUMMARIES[num]}` : whole
+  );
+}
+
 const contributorsList = [...humansMap.values()]
   .map((raw) => {
     const isFirstEverMergedPr = raw.prsMerged.length > 0 && !preMergedPrAuthors.has(raw.login);
@@ -1121,7 +1152,7 @@ const contributorsList = [...humansMap.values()]
       discussionsCount: raw.discussionsParticipated.length,
       activeDaysCount: raw.activeDates.size,
       firstEventDate: raw.firstEventAt ? raw.firstEventAt.slice(0, 10) : null,
-      firstEventDesc: raw.firstEventDesc,
+      firstEventDesc: summarizeEventDesc(raw.firstEventDesc),
       mostActiveMonth,
       topAreas,
       collaborators: {
@@ -1129,7 +1160,7 @@ const contributorsList = [...humansMap.values()]
         reviewedBy: [...raw.reviewedBy.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([login, count]) => ({ login, count })),
         mergedBy: [...raw.mergedBy.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([login, count]) => ({ login, count }))
       },
-      highlights: buildContributorHighlights(raw)
+      highlights: buildContributorHighlights(raw).map(withPrSummary)
     };
   })
   .sort((a, b) => a.login.toLowerCase().localeCompare(b.login.toLowerCase()));
@@ -1171,16 +1202,16 @@ const iss1004AgeDays = Math.round((Date.parse(iss1004.closedAt) - Date.parse(iss
 const greatestHits = [
   {
     id: 'better-late-than-never',
-    award: 'Better Late Than Never',
-    subtitle: 'Oldest issue resolved by 2026 code',
+    award: 'Patience Pays Off',
+    subtitle: 'Oldest issue closed in 2026',
     stat: `${iss707AgeDays.toLocaleString('en-US')} days`,
-    statLabel: '6 years, 6 months from report to fix',
-    title: 'OBZ backups finally preserve every tile image (#707)',
+    statLabel: 'Open from May 2020 to December 2026',
+    title: 'OBZ backups keep every tile image (#707)',
     description:
-      'Reported May 31, 2020 and resolved Dec 15, 2026 via PR #2667, ensuring OpenBoard (.obz) backups keep each image with consistent paths across web, iOS, and Android. Honorable mention: dark-mode guided tours (#1004, 1,936 days) solved by first-time contributor @ctalegre.',
+      'Opened on May 31, 2020 and closed on Dec 15, 2026 by PR #2667: OpenBoard (.obz) backups now keep every image, with matching paths across web, iOS, and Android. Honorable mention: readable dark-mode guided tours (#1004, open 1,936 days), closed by first-time contributor @ctalegre.',
     url: iss707.url,
     secondaryUrl: pr2667.url,
-    secondaryLabel: 'View fix PR #2667',
+    secondaryLabel: 'View PR #2667',
     accent: 'yellow'
   },
   {
@@ -1225,9 +1256,9 @@ const greatestHits = [
     subtitle: 'Smallest merged PR with outsized real-world impact',
     stat: '−1 line',
     statLabel: '+0 / −1 across 1 file · @martinbedouret',
-    title: 'Keeping Cboard compliant on Google Play (#2355)',
+    title: 'Meeting Google Play’s photo policy in one line (#2355)',
     description:
-      'Deleting a single line stopped requesting READ_MEDIA_IMAGES on Android to comply with Google Play’s photo picker policy.',
+      'Deleting a single line dropped a broad photo permission on Android, bringing Cboard in line with Google Play’s photo picker policy.',
     url: pr2355.url,
     accent: 'coral'
   },
@@ -1239,7 +1270,7 @@ const greatestHits = [
     statLabel: '11 files · 17 comments · @eturino',
     title: 'On-device caching for remote symbol images (#2244)',
     description:
-      'First-time contributor @eturino reported offline Global Symbols missing (#2243), then built and landed full IndexedDB media caching with @RodriSanchez1 and @shayc.',
+      'First-time contributor @eturino wanted Global Symbols pictures to work offline (#2243), then built full on-device media caching with @RodriSanchez1 and @shayc.',
     url: pr2244.url,
     accent: 'sky'
   },
@@ -1386,9 +1417,9 @@ const dataset = {
     {
       id: 'offline-resilience',
       category: 'Offline Reliability',
-      title: 'Boards & Symbols That Stay Available Offline',
+      title: 'Boards & Symbols Available Offline',
       benefit:
-        'Boards are no longer limited by a small browser storage cap, Global Symbols images keep showing without internet, and a slow or failed storage read can no longer wipe someone’s boards.',
+        'Boards can grow as large as people need, open reliably on slower devices, and keep their Global Symbols pictures with or without an internet connection.',
       contributors: ['RodriSanchez1', 'eturino', 'MikeFTV', 'shayc'],
       links: [
         { label: 'PR #2102', url: 'https://github.com/cboard-org/cboard/pull/2102' },
@@ -1398,24 +1429,11 @@ const dataset = {
       accent: 'sky'
     },
     {
-      id: 'spoken-privacy',
-      category: 'Privacy & Safety',
-      title: 'Keeping Spoken Words Private',
-      benefit:
-        'Analytics no longer include the words people speak with Cboard, and an error from another service can no longer sign someone out in the middle of a conversation.',
-      contributors: ['shayc', 'pando-b'],
-      links: [
-        { label: 'PR #2658', url: 'https://github.com/cboard-org/cboard/pull/2658' },
-        { label: 'PR #2585', url: 'https://github.com/cboard-org/cboard/pull/2585' }
-      ],
-      accent: 'green'
-    },
-    {
       id: 'caregiver-boards',
       category: 'Communication Boards',
-      title: 'PIN Lock, Board Dashboard & Crash Protection',
+      title: 'PIN Lock & Board Dashboard',
       benefit:
-        'Added PIN protection to lock communicator editing, rebuilt the communicator builder into a board management dashboard, introduced Cboard Symbols as a 4th provider, and added a root error boundary to prevent white screens.',
+        'Caregivers can lock editing behind a PIN and manage every board from one new dashboard, and Cboard Symbols joins as a fourth symbol library.',
       contributors: ['magush27', 'RodriSanchez1', 'tomivm', 'shayc'],
       links: [
         { label: 'PR #2133', url: 'https://github.com/cboard-org/cboard/pull/2133' },
@@ -1426,11 +1444,24 @@ const dataset = {
       accent: 'yellow'
     },
     {
+      id: 'spoken-privacy',
+      category: 'Privacy & Safety',
+      title: 'Private, Steady Conversations',
+      benefit:
+        'What people say with Cboard stays out of analytics, and they stay signed in during conversations.',
+      contributors: ['shayc', 'pando-b'],
+      links: [
+        { label: 'PR #2658', url: 'https://github.com/cboard-org/cboard/pull/2658' },
+        { label: 'PR #2585', url: 'https://github.com/cboard-org/cboard/pull/2585' }
+      ],
+      accent: 'green'
+    },
+    {
       id: 'a11y-details',
       category: 'Accessibility Craft',
-      title: 'Dark-Mode Tours, Keyboard Safety & a 7-Point WCAG Audit',
+      title: 'Accessibility Details',
       benefit:
-        'Made guided tours legible in dark mode, fixed Escape-key crashes and missing ARIA labels in language dialogs, repaired fixed-grid arrow-key navigation, and cataloged 7 specific WCAG improvements for 2027.',
+        'Guided tours read clearly in dark mode, language dialogs work smoothly with keyboards and screen readers, arrow keys move cleanly across fixed grids, and seven WCAG improvements are mapped out for 2027.',
       contributors: ['ctalegre', 'TafsirFaiyaz', '1sh22', 'hectoritr'],
       links: [
         { label: 'PR #2435', url: 'https://github.com/cboard-org/cboard/pull/2435' },
@@ -1443,9 +1474,9 @@ const dataset = {
     {
       id: 'backups-and-platforms',
       category: 'Portability & Native Apps',
-      title: 'Reliable OBZ Backups & Packaged App Stability',
+      title: 'Backups That Keep Every Picture',
       benefit:
-        'Fixed 6.5-year-old OpenBoard (.obz) image export/restore across platforms, stabilized file:// routing and images on Android/iOS/Windows, fixed Android keyboard resizing, and complied with Google Play’s photo picker rules.',
+        'OpenBoard (.obz) backups now carry every tile image between web, Android, iOS, and Windows, and the installed apps feel steadier, from on-screen keyboards to Google Play’s photo picker.',
       contributors: ['shayc', 'martinbedouret', 'tomivm', 'emjlinn'],
       links: [
         { label: 'PR #2667', url: 'https://github.com/cboard-org/cboard/pull/2667' },
@@ -1535,7 +1566,7 @@ const dataset = {
       },
       {
         id: 'q2',
-        question: 'How old was the oldest bug fixed by 2026 code?',
+        question: 'How long had the oldest issue closed in 2026 been open?',
         options: [
           { id: 'a', label: '1 year, 4 months (480 days)' },
           { id: 'b', label: '3 years, 2 months (1,150 days)' },
@@ -1543,7 +1574,7 @@ const dataset = {
           { id: 'd', label: '8 years, 1 month (2,950 days)' }
         ],
         correctId: 'c',
-        explanation: 'Issue #707 (OBZ backups missing tile images) was opened on May 31, 2020 and resolved on Dec 15, 2026 by PR #2667 — 2,389 days later!',
+        explanation: 'Issue #707, about OBZ backups keeping every tile image, was opened on May 31, 2020 and closed on Dec 15, 2026 by PR #2667, 2,389 days later!',
         linkLabel: 'View Issue #707',
         linkUrl: 'https://github.com/cboard-org/cboard/issues/707'
       },

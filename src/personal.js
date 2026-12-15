@@ -61,7 +61,7 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
             ${
               pr
                 ? `<p class="first-pr-title">
-                     <a href="${escapeHtml(pr.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pr.title)}&nbsp;↗</a>
+                     <a href="${escapeHtml(pr.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pr.summary || pr.title)}&nbsp;↗</a>
                    </p>`
                 : ''
             }
@@ -249,7 +249,7 @@ export function contributorInsights(c, data) {
   return { role: pickRole(c), standing, busiestMonth, monthLine, focus, highlight };
 }
 
-export function initPersonalWrapped(data) {
+export function initPersonalWrapped(data, { onPlayStory } = {}) {
   const inputEl = document.getElementById('contributor-search');
   const listEl = document.getElementById('contributor-results');
   const statusEl = document.getElementById('contributor-search-status');
@@ -423,13 +423,14 @@ export function initPersonalWrapped(data) {
           ${highlight
             ? `<strong>${escapeHtml(kindLabel[highlight.kind] || 'Contribution')}:</strong>
                <a href="${escapeHtml(highlight.url)}" target="_blank" rel="noopener noreferrer">
-                 #${highlight.number} — ${escapeHtml(highlight.title)} ↗
+                 #${highlight.number} — ${escapeHtml(highlight.summary || highlight.title)} ↗
                </a>
                <time>${escapeHtml(highlight.date)}</time>`
             : escapeHtml(c.firstEventDesc || 'Participated in cboard-org/cboard discussions in 2026.')}
         </div>
         <div class="personal-actions">
-          <button type="button" class="btn btn--primary" id="download-personal-png">Download Personal PNG</button>
+          ${onPlayStory ? '<button type="button" class="btn btn--primary btn-play" id="play-personal-story">Play your story</button>' : ''}
+          <button type="button" class="btn ${onPlayStory ? 'btn--secondary' : 'btn--primary'}" id="download-personal-png">Download Personal PNG</button>
           <button type="button" class="btn btn--secondary" id="copy-personal-link">Copy Direct Link</button>
         </div>
         <p class="share-feedback" id="personal-feedback" aria-live="polite"></p>
@@ -445,6 +446,8 @@ export function initPersonalWrapped(data) {
       downloadCanvasPng(offscreen, `cboard-wrapped-2026-${c.login}.png`);
       feedbackEl.textContent = `Downloaded personal card for @${c.login} (1200×630 PNG).`;
     });
+
+    document.getElementById('play-personal-story')?.addEventListener('click', () => onPlayStory(c.login));
 
     document.getElementById('copy-personal-link').addEventListener('click', async () => {
       try {

@@ -3652,8 +3652,8 @@
     {
       "id": "offline-resilience",
       "category": "Offline Reliability",
-      "title": "Boards & Symbols That Stay Available Offline",
-      "benefit": "Boards are no longer limited by a small browser storage cap, Global Symbols images keep showing without internet, and a slow or failed storage read can no longer wipe someone’s boards.",
+      "title": "Boards & Symbols Available Offline",
+      "benefit": "Boards can grow as large as people need, open reliably on slower devices, and keep their Global Symbols pictures with or without an internet connection.",
       "contributors": [
         "RodriSanchez1",
         "eturino",
@@ -3677,31 +3677,10 @@
       "accent": "sky"
     },
     {
-      "id": "spoken-privacy",
-      "category": "Privacy & Safety",
-      "title": "Keeping Spoken Words Private",
-      "benefit": "Analytics no longer include the words people speak with Cboard, and an error from another service can no longer sign someone out in the middle of a conversation.",
-      "contributors": [
-        "shayc",
-        "pando-b"
-      ],
-      "links": [
-        {
-          "label": "PR #2658",
-          "url": "https://github.com/cboard-org/cboard/pull/2658"
-        },
-        {
-          "label": "PR #2585",
-          "url": "https://github.com/cboard-org/cboard/pull/2585"
-        }
-      ],
-      "accent": "green"
-    },
-    {
       "id": "caregiver-boards",
       "category": "Communication Boards",
-      "title": "PIN Lock, Board Dashboard & Crash Protection",
-      "benefit": "Added PIN protection to lock communicator editing, rebuilt the communicator builder into a board management dashboard, introduced Cboard Symbols as a 4th provider, and added a root error boundary to prevent white screens.",
+      "title": "PIN Lock & Board Dashboard",
+      "benefit": "Caregivers can lock editing behind a PIN and manage every board from one new dashboard, and Cboard Symbols joins as a fourth symbol library.",
       "contributors": [
         "magush27",
         "RodriSanchez1",
@@ -3729,10 +3708,31 @@
       "accent": "yellow"
     },
     {
+      "id": "spoken-privacy",
+      "category": "Privacy & Safety",
+      "title": "Private, Steady Conversations",
+      "benefit": "What people say with Cboard stays out of analytics, and they stay signed in during conversations.",
+      "contributors": [
+        "shayc",
+        "pando-b"
+      ],
+      "links": [
+        {
+          "label": "PR #2658",
+          "url": "https://github.com/cboard-org/cboard/pull/2658"
+        },
+        {
+          "label": "PR #2585",
+          "url": "https://github.com/cboard-org/cboard/pull/2585"
+        }
+      ],
+      "accent": "green"
+    },
+    {
       "id": "a11y-details",
       "category": "Accessibility Craft",
-      "title": "Dark-Mode Tours, Keyboard Safety & a 7-Point WCAG Audit",
-      "benefit": "Made guided tours legible in dark mode, fixed Escape-key crashes and missing ARIA labels in language dialogs, repaired fixed-grid arrow-key navigation, and cataloged 7 specific WCAG improvements for 2027.",
+      "title": "Accessibility Details",
+      "benefit": "Guided tours read clearly in dark mode, language dialogs work smoothly with keyboards and screen readers, arrow keys move cleanly across fixed grids, and seven WCAG improvements are mapped out for 2027.",
       "contributors": [
         "ctalegre",
         "TafsirFaiyaz",
@@ -3762,8 +3762,8 @@
     {
       "id": "backups-and-platforms",
       "category": "Portability & Native Apps",
-      "title": "Reliable OBZ Backups & Packaged App Stability",
-      "benefit": "Fixed 6.5-year-old OpenBoard (.obz) image export/restore across platforms, stabilized file:// routing and images on Android/iOS/Windows, fixed Android keyboard resizing, and complied with Google Play’s photo picker rules.",
+      "title": "Backups That Keep Every Picture",
+      "benefit": "OpenBoard (.obz) backups now carry every tile image between web, Android, iOS, and Windows, and the installed apps feel steadier, from on-screen keyboards to Google Play’s photo picker.",
       "contributors": [
         "shayc",
         "martinbedouret",
@@ -3951,15 +3951,15 @@
   "greatestHits": [
     {
       "id": "better-late-than-never",
-      "award": "Better Late Than Never",
-      "subtitle": "Oldest issue resolved by 2026 code",
+      "award": "Patience Pays Off",
+      "subtitle": "Oldest issue closed in 2026",
       "stat": "2,389 days",
-      "statLabel": "6 years, 6 months from report to fix",
-      "title": "OBZ backups finally preserve every tile image (#707)",
-      "description": "Reported May 31, 2020 and resolved Dec 15, 2026 via PR #2667, ensuring OpenBoard (.obz) backups keep each image with consistent paths across web, iOS, and Android. Honorable mention: dark-mode guided tours (#1004, 1,936 days) solved by first-time contributor @ctalegre.",
+      "statLabel": "Open from May 2020 to December 2026",
+      "title": "OBZ backups keep every tile image (#707)",
+      "description": "Opened on May 31, 2020 and closed on Dec 15, 2026 by PR #2667: OpenBoard (.obz) backups now keep every image, with matching paths across web, iOS, and Android. Honorable mention: readable dark-mode guided tours (#1004, open 1,936 days), closed by first-time contributor @ctalegre.",
       "url": "https://github.com/cboard-org/cboard/issues/707",
       "secondaryUrl": "https://github.com/cboard-org/cboard/pull/2667",
-      "secondaryLabel": "View fix PR #2667",
+      "secondaryLabel": "View PR #2667",
       "accent": "yellow"
     },
     {
@@ -4001,8 +4001,8 @@
       "subtitle": "Smallest merged PR with outsized real-world impact",
       "stat": "−1 line",
       "statLabel": "+0 / −1 across 1 file · @martinbedouret",
-      "title": "Keeping Cboard compliant on Google Play (#2355)",
-      "description": "Deleting a single line stopped requesting READ_MEDIA_IMAGES on Android to comply with Google Play’s photo picker policy.",
+      "title": "Meeting Google Play’s photo policy in one line (#2355)",
+      "description": "Deleting a single line dropped a broad photo permission on Android, bringing Cboard in line with Google Play’s photo picker policy.",
       "url": "https://github.com/cboard-org/cboard/pull/2355",
       "accent": "coral"
     },
@@ -4013,7 +4013,7 @@
       "stat": "+947 lines",
       "statLabel": "11 files · 17 comments · @eturino",
       "title": "On-device caching for remote symbol images (#2244)",
-      "description": "First-time contributor @eturino reported offline Global Symbols missing (#2243), then built and landed full IndexedDB media caching with @RodriSanchez1 and @shayc.",
+      "description": "First-time contributor @eturino wanted Global Symbols pictures to work offline (#2243), then built full on-device media caching with @RodriSanchez1 and @shayc.",
       "url": "https://github.com/cboard-org/cboard/pull/2244",
       "accent": "sky"
     },
@@ -4184,7 +4184,7 @@
       },
       {
         "id": "q2",
-        "question": "How old was the oldest bug fixed by 2026 code?",
+        "question": "How long had the oldest issue closed in 2026 been open?",
         "options": [
           {
             "id": "a",
@@ -4204,7 +4204,7 @@
           }
         ],
         "correctId": "c",
-        "explanation": "Issue #707 (OBZ backups missing tile images) was opened on May 31, 2020 and resolved on Dec 15, 2026 by PR #2667 — 2,389 days later!",
+        "explanation": "Issue #707, about OBZ backups keeping every tile image, was opened on May 31, 2020 and closed on Dec 15, 2026 by PR #2667, 2,389 days later!",
         "linkLabel": "View Issue #707",
         "linkUrl": "https://github.com/cboard-org/cboard/issues/707"
       },
@@ -4274,7 +4274,8 @@
           "number": 2149,
           "title": "Improve Export Page UI and implement Buttons",
           "date": "2026-04-13",
-          "url": "https://github.com/cboard-org/cboard/pull/2149"
+          "url": "https://github.com/cboard-org/cboard/pull/2149",
+          "summary": "A cleaner Export page with new buttons"
         }
       },
       {
@@ -4287,7 +4288,8 @@
           "number": 2244,
           "title": "fix: cache remote symbol images on-device for offline use",
           "date": "2026-09-11",
-          "url": "https://github.com/cboard-org/cboard/pull/2244"
+          "url": "https://github.com/cboard-org/cboard/pull/2244",
+          "summary": "Global Symbols pictures that work offline"
         }
       },
       {
@@ -4300,7 +4302,8 @@
           "number": 2435,
           "title": "fix(tour): keep Joyride readable when the app uses the dark theme",
           "date": "2026-11-27",
-          "url": "https://github.com/cboard-org/cboard/pull/2435"
+          "url": "https://github.com/cboard-org/cboard/pull/2435",
+          "summary": "Guided tours that read clearly in dark mode"
         }
       },
       {
@@ -4313,7 +4316,8 @@
           "number": 2587,
           "title": "fix(api): derive uploaded tile sound filename extension from MIME type",
           "date": "2026-12-12",
-          "url": "https://github.com/cboard-org/cboard/pull/2587"
+          "url": "https://github.com/cboard-org/cboard/pull/2587",
+          "summary": "Tile sounds saved with the right file type"
         }
       },
       {
@@ -4326,7 +4330,8 @@
           "number": 2581,
           "title": "fix(storage): stop a failed or slow storage read from wiping boards",
           "date": "2026-12-13",
-          "url": "https://github.com/cboard-org/cboard/pull/2581"
+          "url": "https://github.com/cboard-org/cboard/pull/2581",
+          "summary": "Safer board loading from storage"
         }
       },
       {
@@ -4339,7 +4344,8 @@
           "number": 2585,
           "title": "fix: only log out on a 403 from the Cboard API",
           "date": "2026-12-12",
-          "url": "https://github.com/cboard-org/cboard/pull/2585"
+          "url": "https://github.com/cboard-org/cboard/pull/2585",
+          "summary": "Steadier sign-in"
         }
       },
       {
@@ -4352,7 +4358,8 @@
           "number": 2583,
           "title": "fix(language): fix Escape crash and aria-labelledby in error dialog",
           "date": "2026-12-12",
-          "url": "https://github.com/cboard-org/cboard/pull/2583"
+          "url": "https://github.com/cboard-org/cboard/pull/2583",
+          "summary": "A language dialog that works with keyboards and screen readers"
         }
       },
       {
@@ -4365,7 +4372,8 @@
           "number": 2602,
           "title": "fix(symbols): stop the ARASAAC zip parser hanging or ending early",
           "date": "2026-12-13",
-          "url": "https://github.com/cboard-org/cboard/pull/2602"
+          "url": "https://github.com/cboard-org/cboard/pull/2602",
+          "summary": "More reliable ARASAAC symbol imports"
         }
       },
       {
@@ -4378,7 +4386,8 @@
           "number": 2619,
           "title": "fix: apply in-range security updates",
           "date": "2026-12-15",
-          "url": "https://github.com/cboard-org/cboard/pull/2619"
+          "url": "https://github.com/cboard-org/cboard/pull/2619",
+          "summary": "Security updates for dependencies"
         }
       }
     ]
@@ -4587,7 +4596,7 @@
       "discussionsCount": 0,
       "activeDaysCount": 1,
       "firstEventDate": "2026-12-13",
-      "firstEventDesc": "Opened PR #2602: fix(symbols): stop the ARASAAC zip parser hanging or ending early",
+      "firstEventDesc": "Opened PR #2602: More reliable ARASAAC symbol imports",
       "mostActiveMonth": "2026-12",
       "topAreas": [
         "Communication Boards & Editing",
@@ -4610,14 +4619,16 @@
           "number": 2602,
           "title": "fix(symbols): stop the ARASAAC zip parser hanging or ending early",
           "date": "2026-12-13",
-          "url": "https://github.com/cboard-org/cboard/pull/2602"
+          "url": "https://github.com/cboard-org/cboard/pull/2602",
+          "summary": "More reliable ARASAAC symbol imports"
         },
         {
           "kind": "pr_merged",
           "number": 2603,
           "title": "fix(grid): fix fixed-grid crash and arrow-key capture",
           "date": "2026-12-13",
-          "url": "https://github.com/cboard-org/cboard/pull/2603"
+          "url": "https://github.com/cboard-org/cboard/pull/2603",
+          "summary": "Smoother keyboard navigation in fixed grids"
         }
       ]
     },
@@ -5111,7 +5122,7 @@
       "discussionsCount": 0,
       "activeDaysCount": 3,
       "firstEventDate": "2026-12-11",
-      "firstEventDesc": "Opened PR #2587: fix(api): derive uploaded tile sound filename extension from MIME type",
+      "firstEventDesc": "Opened PR #2587: Tile sounds saved with the right file type",
       "mostActiveMonth": "2026-12",
       "topAreas": [
         "Communication Boards & Editing",
@@ -5138,7 +5149,8 @@
           "number": 2587,
           "title": "fix(api): derive uploaded tile sound filename extension from MIME type",
           "date": "2026-12-12",
-          "url": "https://github.com/cboard-org/cboard/pull/2587"
+          "url": "https://github.com/cboard-org/cboard/pull/2587",
+          "summary": "Tile sounds saved with the right file type"
         },
         {
           "kind": "pr_merged",
@@ -5214,7 +5226,8 @@
           "number": 2435,
           "title": "fix(tour): keep Joyride readable when the app uses the dark theme",
           "date": "2026-11-27",
-          "url": "https://github.com/cboard-org/cboard/pull/2435"
+          "url": "https://github.com/cboard-org/cboard/pull/2435",
+          "summary": "Guided tours that read clearly in dark mode"
         },
         {
           "kind": "pr_open",
@@ -5418,7 +5431,8 @@
           "number": 2149,
           "title": "Improve Export Page UI and implement Buttons",
           "date": "2026-04-13",
-          "url": "https://github.com/cboard-org/cboard/pull/2149"
+          "url": "https://github.com/cboard-org/cboard/pull/2149",
+          "summary": "A cleaner Export page with new buttons"
         }
       ]
     },
@@ -5486,7 +5500,8 @@
           "number": 2244,
           "title": "fix: cache remote symbol images on-device for offline use",
           "date": "2026-09-11",
-          "url": "https://github.com/cboard-org/cboard/pull/2244"
+          "url": "https://github.com/cboard-org/cboard/pull/2244",
+          "summary": "Global Symbols pictures that work offline"
         },
         {
           "kind": "issue",
@@ -6783,7 +6798,7 @@
       "discussionsCount": 0,
       "activeDaysCount": 2,
       "firstEventDate": "2026-12-11",
-      "firstEventDesc": "Opened PR #2581: fix(storage): stop a failed or slow storage read from wiping boards",
+      "firstEventDesc": "Opened PR #2581: Safer board loading from storage",
       "mostActiveMonth": "2026-12",
       "topAreas": [
         "Offline, Storage & Sync",
@@ -6811,7 +6826,8 @@
           "number": 2581,
           "title": "fix(storage): stop a failed or slow storage read from wiping boards",
           "date": "2026-12-13",
-          "url": "https://github.com/cboard-org/cboard/pull/2581"
+          "url": "https://github.com/cboard-org/cboard/pull/2581",
+          "summary": "Safer board loading from storage"
         }
       ]
     },
@@ -7161,7 +7177,7 @@
       "discussionsCount": 0,
       "activeDaysCount": 2,
       "firstEventDate": "2026-12-11",
-      "firstEventDesc": "Opened PR #2585: fix: only log out on a 403 from the Cboard API",
+      "firstEventDesc": "Opened PR #2585: Steadier sign-in",
       "mostActiveMonth": "2026-12",
       "topAreas": [
         "Communication Boards & Editing",
@@ -7183,7 +7199,8 @@
           "number": 2585,
           "title": "fix: only log out on a 403 from the Cboard API",
           "date": "2026-12-12",
-          "url": "https://github.com/cboard-org/cboard/pull/2585"
+          "url": "https://github.com/cboard-org/cboard/pull/2585",
+          "summary": "Steadier sign-in"
         }
       ]
     },
@@ -7742,7 +7759,8 @@
           "number": 2658,
           "title": "fix(analytics): stop sending users' words as event labels",
           "date": "2026-12-14",
-          "url": "https://github.com/cboard-org/cboard/pull/2658"
+          "url": "https://github.com/cboard-org/cboard/pull/2658",
+          "summary": "Privacy-safe analytics event labels"
         },
         {
           "kind": "pr_merged",
@@ -7862,7 +7880,8 @@
           "number": 2619,
           "title": "fix: apply in-range security updates",
           "date": "2026-12-15",
-          "url": "https://github.com/cboard-org/cboard/pull/2619"
+          "url": "https://github.com/cboard-org/cboard/pull/2619",
+          "summary": "Security updates for dependencies"
         },
         {
           "kind": "pr_merged",
@@ -7984,7 +8003,8 @@
           "number": 2583,
           "title": "fix(language): fix Escape crash and aria-labelledby in error dialog",
           "date": "2026-12-12",
-          "url": "https://github.com/cboard-org/cboard/pull/2583"
+          "url": "https://github.com/cboard-org/cboard/pull/2583",
+          "summary": "A language dialog that works with keyboards and screen readers"
         }
       ]
     },

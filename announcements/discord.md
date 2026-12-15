@@ -4,18 +4,18 @@
 
 ---
 
-**Cboard Wrapped 2026 is here — every contribution counts!**
+**Cboard Wrapped 2026 is out**
 
-Before the year wraps up (and right before Cboard turns 10 in February!), we put together **Cboard Wrapped 2026**, an interactive recap of everything this community built together in `cboard-org/cboard` (year-to-date through Dec 15, 2026):
+Before the year wraps up (and before Cboard turns 10 in February), we put together **Cboard Wrapped 2026**, an interactive recap of the year in `cboard-org/cboard`, through Dec 15:
 
-- **71 human contributors** (**65** first-time, **6** returning)
-- **9 people** earned their **very first merged Cboard PR**! Huge shout-out to `@emjlinn`, `@eturino`, `@ctalegre`, `@TafsirFaiyaz`, `@pando-b`, `@Cat441`, `@MikeFTV`, `@1sh22`, and `@Subhadip-Paul2006`
-- **212 human PRs merged** and **10 GitHub releases** (`1.38.4` → `1.42.5`)
-- **Assistive-tech highlights:** Blink-as-switch Eye Control (`#2330`), IndexedDB storage migration (`#2102`), on-device offline symbol caching (`#2244`), keeping spoken words out of analytics (`#2658`), the rebuilt Communicator Dashboard (`#2293`), and fixing a **6.5-year-old** OBZ backup bug (`#707` via `#2667`)!
-- **Global translators:** 5 native speakers jumped onto our 2017 `#89` thread to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese, and Italian on Crowdin.
+- **71 people** took part, through code, reviews, issues, comments and translation proofreading
+- **9 people** got their **first Cboard PR merged**. Welcome and thank you to `@emjlinn`, `@eturino`, `@ctalegre`, `@TafsirFaiyaz`, `@pando-b`, `@Cat441`, `@MikeFTV`, `@1sh22` and `@Subhadip-Paul2006`
+- **212 PRs merged** and **10 GitHub releases** (`1.38.4` → `1.42.5`)
+- **Highlights:** blink-as-switch Eye Control (`#2330`), boards stored in IndexedDB (`#2102`), Global Symbols pictures that work offline (`#2244`), privacy-safe analytics (`#2658`), the new board management dashboard (`#2293`), and OBZ backups that keep every tile image (`#2667`)
+- **Translations:** five native speakers proofread Japanese, Hungarian, Arabic, Brazilian Portuguese and Italian on Crowdin, on our `#89` thread
 
-**Find your own 2026 recap:** Pick your GitHub username inside the report to see your personal highlights and download a shareable card — whether you shipped code, reviewed PRs, reported a bug, or helped proofread translations.
+**Your own recap:** pick your GitHub username in the report to see your 2026 and download a card, whether you wrote code, reviewed, reported an issue or proofread a translation.
 
-Explore it here: `<LINK_TO_CBOARD_WRAPPED_2026>`
+`<LINK_TO_CBOARD_WRAPPED_2026>`
 
-Thank you to everyone who helped make Cboard more reliable, private, and accessible this year!
+Thanks, everyone.

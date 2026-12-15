@@ -182,7 +182,7 @@ export function renderCommunityShareCard(canvas, data, format = 'landscape') {
   const tiles = [
     { num: String(h.uniqueHumanContributors), label: 'Contributors', sub: `${h.firstTimeContributors} first-time · ${h.firstEverMergedPrContributors} first PRs merged`, fill: '#BBDEFB' },
     { num: String(h.humanPrsMerged), label: 'PRs Merged', sub: `${h.humanCommits.toLocaleString('en-US')} commits on master`, fill: '#FFF176' },
-    { num: String(h.issuesResolvedBy2026Work), label: 'Issues Resolved', sub: oldestHit ? `Oldest fixed: ${oldestHit.stat}` : `${h.issuesClosed} closed total`, fill: '#E1C6FF' },
+    { num: String(h.issuesResolvedBy2026Work), label: 'Issues Resolved', sub: oldestHit ? `Oldest closed: ${oldestHit.stat} old` : `${h.issuesClosed} closed total`, fill: '#E1C6FF' },
     { num: String(h.releasesPublished), label: 'GitHub Releases', sub: `+${h.newStars} stars · ${tc ? `${tc.baseline} → ${tc.cutoff} unit tests` : `${h.humanReviews} reviews`}`, fill: '#B9F0C5' }
   ];
 
@@ -364,7 +364,7 @@ export function renderPersonalShareCard(canvas, contributor, meta, insights = nu
   ctx.fillStyle = '#D7CBFF';
   ctx.font = '600 16px "JetBrains Mono", monospace';
   ctx.fillText(
-    `Every contribution counts. · cboard-org/cboard · Snapshot through ${meta.windowEndUtc.slice(0, 10)} UTC`,
+    `cboard-org/cboard · Snapshot through ${meta.windowEndUtc.slice(0, 10)} UTC`,
     pad + 24,
     footY + 64
   );
@@ -385,16 +385,16 @@ export function buildMarkdownSummary(data) {
   const cutoff = data.meta.windowEndUtc.slice(0, 10);
   return [
     `## Cboard Wrapped 2026 — A Year in Open Source`,
-    `> *Every contribution counts.* (\`cboard-org/cboard\`, Jan 1 – ${cutoff} UTC${data.meta.isYearToDate ? ', Year-to-Date' : ''})`,
+    `> \`cboard-org/cboard\`, Jan 1 – ${cutoff} UTC${data.meta.isYearToDate ? ', year to date' : ''}`,
     ``,
     `- **${h.uniqueHumanContributors}** unique contributors (**${h.firstTimeContributors}** first-time, **${h.returningContributors}** returning)`,
     `- **${h.firstEverMergedPrContributors}** contributors earned their **first-ever merged Cboard PR**`,
     `- **${h.humanPrsMerged}** pull requests merged (**${h.humanCommits.toLocaleString('en-US')}** commits on \`master\`)`,
-    `- **${h.issuesResolvedBy2026Work}** issues resolved by 2026 work (including **#707**, fixed after **2,389 days / 6.5 years**!)`,
+    `- **${h.issuesResolvedBy2026Work}** issues resolved by 2026 work (including **#707**, open since **2020**!)`,
     `- **${h.humanReviews}** code reviews and **${h.humanCommentsTotal}** comments`,
     `- **${h.releasesPublished}** GitHub releases (\`1.38.4\` → \`1.42.5\`) and **+${h.newStars}** new GitHub stars`,
     `- Unit test files grew **75 → 114 (+52%)** as Enzyme was retired for React Testing Library`,
     ``,
-    `**2026 Assistive-Tech Highlights:** Blink-as-switch Eye Control (#2330), IndexedDB storage migration (#2102), on-device offline symbol caching (#2244), privacy-first analytics scrubbing (#2658), Communicator Board Management Dashboard (#2293), and a 7-point WCAG accessibility audit (#2437–#2443).`
+    `**2026 Assistive-Tech Highlights:** Blink-as-switch Eye Control (#2330), IndexedDB storage migration (#2102), on-device offline symbol caching (#2244), privacy-safe analytics (#2658), Communicator Board Management Dashboard (#2293), and a 7-point WCAG accessibility audit (#2437–#2443).`
   ].join('\n');
 }

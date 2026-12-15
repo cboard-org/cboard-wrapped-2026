@@ -5,6 +5,7 @@
 
 import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js';
 import { initPersonalWrapped, renderRecognitionAndWall } from './personal.js';
+import { initStoryMode } from './story.js';
 import { buildMarkdownSummary, downloadCanvasPng, renderCommunityShareCard } from './share-card.js';
 
 function fmt(n) {
@@ -546,10 +547,19 @@ async function boot() {
     renderQuiz(data);
     renderHealth(data);
 
-    const selectContributor = initPersonalWrapped(data);
+    let story = null;
+    const selectContributor = initPersonalWrapped(data, { onPlayStory: (login) => story?.open(login) });
     renderRecognitionAndWall(data, selectContributor);
     initShareStudio(data);
     initScrollSpy();
+
+    story = initStoryMode(data, {
+      onFindRecap: () => {
+        document.getElementById('personal')?.scrollIntoView({ behavior: 'auto' });
+        document.getElementById('contributor-search')?.focus({ preventScroll: true });
+      }
+    });
+    document.querySelectorAll('[data-play-story]').forEach((btn) => btn.addEventListener('click', () => story.open(null)));
 
     statusEl.textContent = '';
     statusEl.classList.add('is-hidden');
