@@ -180,8 +180,8 @@ export function renderCommunityShareCard(canvas, data, format = 'landscape') {
   const tc = data.invisibleWork?.treeComparison?.unitTestFiles;
   const oldestHit = data.greatestHits?.[0];
   const tiles = [
-    { num: String(h.uniqueHumanContributors), label: 'Human Contributors', sub: `${h.firstTimeContributors} first-time · ${h.firstEverMergedPrContributors} first PRs merged`, fill: '#BBDEFB' },
-    { num: String(h.humanPrsMerged), label: 'Human PRs Merged', sub: `${h.humanCommits.toLocaleString('en-US')} human commits on master`, fill: '#FFF176' },
+    { num: String(h.uniqueHumanContributors), label: 'Contributors', sub: `${h.firstTimeContributors} first-time · ${h.firstEverMergedPrContributors} first PRs merged`, fill: '#BBDEFB' },
+    { num: String(h.humanPrsMerged), label: 'PRs Merged', sub: `${h.humanCommits.toLocaleString('en-US')} commits on master`, fill: '#FFF176' },
     { num: String(h.issuesResolvedBy2026Work), label: 'Issues Resolved', sub: oldestHit ? `Oldest fixed: ${oldestHit.stat}` : `${h.issuesClosed} closed total`, fill: '#E1C6FF' },
     { num: String(h.releasesPublished), label: 'GitHub Releases', sub: `+${h.newStars} stars · ${tc ? `${tc.baseline} → ${tc.cutoff} unit tests` : `${h.humanReviews} reviews`}`, fill: '#B9F0C5' }
   ];
@@ -225,7 +225,7 @@ export function renderCommunityShareCard(canvas, data, format = 'landscape') {
     ctx.fillText('2026 Highlights: Blink-as-switch Eye Control · IndexedDB & Offline Symbols · Privacy First', pad + 26, footY + 38);
     ctx.fillStyle = '#D7CBFF';
     ctx.font = '600 17px "JetBrains Mono", monospace';
-    ctx.fillText('Human activity only (automated bots separated) · Next up: Cboard turns 10 on Feb 10, 2027', pad + 26, footY + 68);
+    ctx.fillText('Next up: Cboard turns 10 on Feb 10, 2027', pad + 26, footY + 68);
   } else {
     // Landscape 1200x630
     const gap = 20;
@@ -267,6 +267,25 @@ export function renderCommunityShareCard(canvas, data, format = 'landscape') {
   }
 }
 
+export function personalStats(contributor) {
+  // Build up to 4 relevant non-zero stat tiles
+  const pl = (n, s, p) => (n === 1 ? s : p);
+  const stats = [];
+  if (contributor.prsMergedCount > 0) stats.push({ num: String(contributor.prsMergedCount), label: pl(contributor.prsMergedCount, 'PR Merged', 'PRs Merged'), fill: '#FFF176' });
+  if (contributor.prsOpenedCount > 0) {
+    stats.push({ num: String(contributor.prsOpenedCount), label: pl(contributor.prsOpenedCount, 'PR Opened', 'PRs Opened'), fill: '#BBDEFB' });
+  }
+  if (contributor.commits > 0) stats.push({ num: String(contributor.commits), label: pl(contributor.commits, 'Commit', 'Commits'), fill: '#B9F0C5' });
+  if (contributor.reviewsSubmitted > 0) stats.push({ num: String(contributor.reviewsSubmitted), label: pl(contributor.reviewsSubmitted, 'Code Review', 'Code Reviews'), fill: '#E1C6FF' });
+  if (contributor.issuesOpenedCount > 0) stats.push({ num: String(contributor.issuesOpenedCount), label: pl(contributor.issuesOpenedCount, 'Issue Reported', 'Issues Reported'), fill: '#BBDEFB' });
+  if (contributor.issue89Comments > 0) stats.push({ num: String(contributor.issue89Comments), label: pl(contributor.issue89Comments, 'Translation Post', 'Translation Posts'), fill: '#B9F0C5' });
+  const totalCmts = contributor.issueComments + contributor.prComments + contributor.reviewComments;
+  if (totalCmts > 0 && stats.length < 4) stats.push({ num: String(totalCmts), label: pl(totalCmts, 'Comment', 'Comments'), fill: '#E1C6FF' });
+  if (stats.length < 4) stats.push({ num: String(contributor.activeDaysCount), label: pl(contributor.activeDaysCount, 'Active Day', 'Active Days'), fill: '#BBDEFB' });
+
+  return stats.slice(0, 4);
+}
+
 export function renderPersonalShareCard(canvas, contributor, meta) {
   const W = 1200;
   const H = 630;
@@ -298,31 +317,11 @@ export function renderPersonalShareCard(canvas, contributor, meta) {
   ctx.fillStyle = '#FFF59D';
   ctx.fillText(rightLabel, W - pad - pw + 14, pad + 23);
 
-  // Contributor handle & theme
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '900 54px Montserrat, -apple-system, sans-serif';
-  ctx.fillText(`@${contributor.login}`, pad, pad + 124);
+  ctx.fillText(`@${contributor.login}`, pad, pad + 142, W - pad * 2);
 
-  ctx.fillStyle = '#FFF176';
-  ctx.font = '800 24px "Plus Jakarta Sans", -apple-system, sans-serif';
-  ctx.fillText(contributor.theme, pad, pad + 166);
-
-  // Build up to 4 relevant non-zero stat tiles
-  const pl = (n, s, p) => (n === 1 ? s : p);
-  const stats = [];
-  if (contributor.prsMergedCount > 0) stats.push({ num: String(contributor.prsMergedCount), label: pl(contributor.prsMergedCount, 'PR Merged', 'PRs Merged'), fill: '#FFF176' });
-  if (contributor.prsOpenedCount > 0 && contributor.prsOpenedCount !== contributor.prsMergedCount) {
-    stats.push({ num: String(contributor.prsOpenedCount), label: pl(contributor.prsOpenedCount, 'PR Opened', 'PRs Opened'), fill: '#BBDEFB' });
-  }
-  if (contributor.commits > 0) stats.push({ num: String(contributor.commits), label: pl(contributor.commits, 'Commit', 'Commits'), fill: '#B9F0C5' });
-  if (contributor.reviewsSubmitted > 0) stats.push({ num: String(contributor.reviewsSubmitted), label: pl(contributor.reviewsSubmitted, 'Code Review', 'Code Reviews'), fill: '#E1C6FF' });
-  if (contributor.issuesOpenedCount > 0) stats.push({ num: String(contributor.issuesOpenedCount), label: pl(contributor.issuesOpenedCount, 'Issue Reported', 'Issues Reported'), fill: '#BBDEFB' });
-  if (contributor.issue89Comments > 0) stats.push({ num: String(contributor.issue89Comments), label: pl(contributor.issue89Comments, 'Translation Post', 'Translation Posts'), fill: '#B9F0C5' });
-  const totalCmts = contributor.issueComments + contributor.prComments + contributor.reviewComments;
-  if (totalCmts > 0 && stats.length < 4) stats.push({ num: String(totalCmts), label: pl(totalCmts, 'Comment', 'Comments'), fill: '#E1C6FF' });
-  if (stats.length < 4) stats.push({ num: String(contributor.activeDaysCount), label: pl(contributor.activeDaysCount, 'Active Day', 'Active Days'), fill: '#BBDEFB' });
-
-  const shown = stats.slice(0, 4);
+  const shown = personalStats(contributor);
   const gap = 20;
   const tileW = (W - pad * 2 - gap * (shown.length - 1)) / shown.length;
   const tileY = pad + 206;
@@ -379,11 +378,11 @@ export function buildMarkdownSummary(data) {
     `## Cboard Wrapped 2026 — A Year in Open Source`,
     `> *Every contribution counts.* (\`cboard-org/cboard\`, Jan 1 – ${cutoff} UTC${data.meta.isYearToDate ? ', Year-to-Date' : ''})`,
     ``,
-    `- **${h.uniqueHumanContributors}** unique human contributors (**${h.firstTimeContributors}** first-time, **${h.returningContributors}** returning)`,
+    `- **${h.uniqueHumanContributors}** unique contributors (**${h.firstTimeContributors}** first-time, **${h.returningContributors}** returning)`,
     `- **${h.firstEverMergedPrContributors}** contributors earned their **first-ever merged Cboard PR**`,
-    `- **${h.humanPrsMerged}** human pull requests merged (**${h.humanCommits.toLocaleString('en-US')}** human commits on \`master\`)`,
+    `- **${h.humanPrsMerged}** pull requests merged (**${h.humanCommits.toLocaleString('en-US')}** commits on \`master\`)`,
     `- **${h.issuesResolvedBy2026Work}** issues resolved by 2026 work (including **#707**, fixed after **2,389 days / 6.5 years**!)`,
-    `- **${h.humanReviews}** human code reviews and **${h.humanCommentsTotal}** human comments`,
+    `- **${h.humanReviews}** code reviews and **${h.humanCommentsTotal}** comments`,
     `- **${h.releasesPublished}** GitHub releases (\`1.38.4\` → \`1.42.5\`) and **+${h.newStars}** new GitHub stars`,
     `- Unit test files grew **75 → 114 (+52%)** as Enzyme was retired for React Testing Library`,
     ``,

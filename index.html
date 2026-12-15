@@ -11,7 +11,7 @@
     <meta property="og:title" content="Cboard Wrapped 2026 — A Year in Open Source" />
     <meta
       property="og:description"
-      content="Every contribution counts. Explore Cboard's 2026 open-source recap: 71 human contributors, 212 merged PRs, Eye Control, offline symbols, and more."
+      content="Every contribution counts. Explore Cboard's 2026 open-source recap: 71 contributors, 212 merged PRs, Eye Control, offline symbols, and more."
     />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
@@ -38,21 +38,15 @@
             width="108"
             height="34"
           />
-          <span class="brand-year-badge">WRAPPED 2026</span>
         </a>
 
         <nav class="chapter-nav" aria-label="Story chapters">
           <ul class="chapter-nav-list">
-            <li><a href="#numbers" class="chapter-pill">Numbers</a></li>
-            <li><a href="#rhythm" class="chapter-pill">Rhythm</a></li>
-            <li><a href="#themes" class="chapter-pill">Themes</a></li>
             <li><a href="#mission" class="chapter-pill">Impact</a></li>
-            <li><a href="#invisible" class="chapter-pill">Craft</a></li>
             <li><a href="#hits" class="chapter-pill">Hits</a></li>
             <li><a href="#trivia" class="chapter-pill">Trivia</a></li>
             <li><a href="#recognition" class="chapter-pill">People</a></li>
-            <li><a href="#health" class="chapter-pill">Health</a></li>
-            <li><a href="#personal" class="chapter-pill chapter-pill--accent">Your Recap</a></li>
+            <li class="recap-link"><a href="#personal" class="chapter-pill chapter-pill--accent">Your Recap</a></li>
             <li><a href="#share" class="chapter-pill">Share</a></li>
           </ul>
         </nav>
@@ -78,44 +72,29 @@
         Loading Cboard Wrapped 2026 dataset…
       </div>
 
-      <!-- 0. HERO -->
+      <!-- Hero -->
       <section class="hero-band" aria-labelledby="hero-heading">
         <div class="hero-grid-bg" aria-hidden="true"></div>
         <div class="container hero-inner">
-          <div class="hero-meta-row">
-            <span class="ytd-pill" id="hero-ytd-pill">Year-to-Date · Jan 1 – Dec 15, 2026 UTC</span>
-            <a
-              class="repo-pill"
-              href="https://github.com/cboard-org/cboard"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              cboard-org/cboard
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-
           <div class="hero-split">
             <div class="hero-copy">
-              <p class="hero-kicker">A Year in Open Source</p>
+              <p class="hero-date" id="hero-date"></p>
               <h1 id="hero-heading" class="hero-title">
                 Cboard Wrapped <span class="hero-year">2026</span>
               </h1>
-              <p class="hero-tagline">Every contribution counts.</p>
               <p class="hero-lead">
-                Cboard is an open-source AAC app helping people with speech and language impairments communicate using symbols and text-to-speech. From blink-as-switch eye control and offline symbol caching to a 6.5-year-old backup bug fixed on December 15, here is what our community built together in 2026.
+                Cboard is an open-source AAC app helping people with speech and language impairments communicate using symbols and text-to-speech.
               </p>
 
               <div class="hero-cta-row">
-                <a href="#numbers" class="btn btn--primary">Explore the Year</a>
+                <a href="#mission" class="btn btn--primary">Explore the Year</a>
                 <a href="#personal" class="btn btn--ghost-light">Find Your Recap</a>
-                <a href="#share" class="btn btn--ghost-light">Share Summary Card</a>
               </div>
             </div>
 
             <!-- Tactile AAC Communication Board Tile Preview -->
-            <div class="hero-board" aria-label="2026 headline summary board">
-              <div class="hero-board-strip" aria-hidden="true">
+            <div class="hero-board" role="group" aria-label="2026 headline summary board">
+              <div class="hero-board-strip">
                 <span class="strip-chip">Every</span>
                 <span class="strip-chip">contribution</span>
                 <span class="strip-chip strip-chip--violet">counts.</span>
@@ -126,73 +105,52 @@
         </div>
       </section>
 
-      <!-- 1. THE YEAR IN NUMBERS -->
-      <section id="numbers" class="chapter" aria-labelledby="numbers-heading">
+      <section id="mission" class="chapter" aria-labelledby="mission-heading">
         <div class="container">
           <div class="chapter-header">
-            <span class="chapter-tag">01 · The Year in Numbers</span>
-            <h2 id="numbers-heading">A year measured in human participation</h2>
-            <p class="chapter-intro" id="numbers-intro">
-              Every figure below counts verified human activity on <code>cboard-org/cboard</code> during the 2026 reporting window. Automated bots are separated transparently rather than inflating community totals.
-            </p>
+            <h2 id="mission-heading">Built for the people who rely on Cboard to speak</h2>
           </div>
 
-          <div class="numbers-grid" id="numbers-grid"></div>
-
-          <aside class="disclosure-strip" id="bots-disclosure" aria-label="Scope and bot exclusion note"></aside>
+          <div class="mission-grid" id="mission-grid"></div>
         </div>
       </section>
 
-      <!-- 2. THE RHYTHM OF 2026 -->
-      <section id="rhythm" class="chapter chapter--tinted" aria-labelledby="rhythm-heading">
+      <section id="hits" class="chapter chapter--tinted" aria-labelledby="hits-heading">
         <div class="container">
           <div class="chapter-header">
-            <span class="chapter-tag">02 · The Rhythm of 2026</span>
-            <h2 id="rhythm-heading">Quiet foundations, September starlight, and a December surge</h2>
-            <p class="chapter-intro">
-              Activity ebbed and surged across three distinct phases: building offline-first sync in spring, shipping Eye Control and offline symbols in late summer, and an extraordinary testing, modernization, and external-contributor wave in November and December.
-            </p>
+            <h2 id="hits-heading">Cboard’s greatest hits</h2>
           </div>
 
-          <div class="rhythm-highlights" id="rhythm-highlights"></div>
+          <div class="hits-grid" id="hits-grid"></div>
+        </div>
+      </section>
 
-          <!-- Monthly Interactive Pulse Chart -->
-          <div class="surface-card viz-card">
-            <div class="viz-card-header">
-              <div>
-                <h3 id="monthly-chart-title">Monthly Activity &amp; Release Milestones</h3>
-                <p class="viz-subtitle" id="monthly-chart-subtitle">
-                  December reflects partial month-to-date data through Dec 15, 2026 UTC.
-                </p>
-              </div>
-              <div class="segmented-control" role="group" aria-label="Select monthly metric" id="monthly-metric-tabs">
-                <button type="button" class="seg-btn is-active" data-metric="prsMerged" aria-pressed="true">Merged PRs</button>
-                <button type="button" class="seg-btn" data-metric="activeHumans" aria-pressed="false">Active People</button>
-                <button type="button" class="seg-btn" data-metric="commits" aria-pressed="false">Commits</button>
-                <button type="button" class="seg-btn" data-metric="stars" aria-pressed="false">New Stars</button>
-                <button type="button" class="seg-btn" data-metric="reviews" aria-pressed="false">Reviews</button>
-              </div>
+      <section id="rhythm" class="chapter" aria-labelledby="rhythm-heading">
+        <div class="container">
+          <div class="viz-card-header">
+            <div>
+              <h2 id="rhythm-heading">Monthly activity</h2>
+              <p class="viz-subtitle" id="monthly-chart-subtitle"></p>
             </div>
-
-            <div class="monthly-chart-wrap" id="monthly-chart-wrap"></div>
-
-            <div class="releases-rail" id="releases-rail" aria-label="2026 GitHub releases timeline"></div>
-
-            <details class="a11y-table-disclosure">
-              <summary>View monthly metrics as an accessible data table</summary>
-              <div class="table-scroll" id="monthly-data-table"></div>
-            </details>
+            <div class="segmented-control" role="group" aria-label="Select monthly metric" id="monthly-metric-tabs">
+              <button type="button" class="seg-btn is-active" data-metric="prsMerged" aria-pressed="true">Merged PRs</button>
+              <button type="button" class="seg-btn" data-metric="activeHumans" aria-pressed="false">Active People</button>
+              <button type="button" class="seg-btn" data-metric="commits" aria-pressed="false">Commits</button>
+              <button type="button" class="seg-btn" data-metric="stars" aria-pressed="false">New Stars</button>
+              <button type="button" class="seg-btn" data-metric="reviews" aria-pressed="false">Reviews</button>
+            </div>
           </div>
+          <div class="monthly-chart-wrap" id="monthly-chart-wrap"></div>
 
-          <!-- Community Contribution Heatmap -->
-          <div class="surface-card viz-card">
+          <details class="a11y-table-disclosure">
+            <summary>Monthly data and releases</summary>
+            <div class="releases-rail" id="releases-rail"></div>
+            <div class="table-scroll" id="monthly-data-table"></div>
+          </details>
+          <details class="a11y-table-disclosure">
+            <summary>Community activity calendar</summary>
             <div class="viz-card-header">
-              <div>
-                <h3>2026 Community Activity Calendar</h3>
-                <p class="viz-subtitle">
-                  Each cell combines human commits, opened PRs, issues, code reviews, and comments per UTC day. Focus or hover any day to inspect its breakdown.
-                </p>
-              </div>
+              <p class="viz-subtitle" id="calendar-help">Use ↑ and ↓ to move by day, ← and → to move by week.</p>
               <div class="heatmap-legend" aria-label="Activity intensity legend">
                 <span class="legend-label">Quiet</span>
                 <span class="hm-cell hm-l0" aria-hidden="true"></span>
@@ -205,174 +163,55 @@
             </div>
 
             <div class="heatmap-inspector" id="heatmap-inspector" aria-live="polite">
-              Select or hover over any day on the calendar to see its exact human activity breakdown.
+              Select a day to see its activity.
             </div>
 
             <div class="heatmap-scroll">
-              <div class="heatmap-grid" id="heatmap-grid" role="region" aria-label="Daily human activity heatmap for 2026"></div>
+              <div class="heatmap-grid" id="heatmap-grid" role="region" aria-label="Daily activity in 2026" aria-describedby="calendar-help"></div>
             </div>
 
             <details class="a11y-table-disclosure">
-              <summary>View top active days and monthly day totals</summary>
+              <summary>Most active days</summary>
               <div class="table-scroll" id="heatmap-summary-table"></div>
             </details>
-          </div>
+          </details>
+          <details class="a11y-table-disclosure" id="invisible">
+            <summary>Engineering work</summary>
+            <div class="before-after-grid" id="before-after-grid"></div>
+            <div class="milestones-grid" id="invisible-milestones"></div>
+            <div class="deps-panel surface-card" id="deps-panel"></div>
+          </details>
+          <details class="a11y-table-disclosure" id="health">
+            <summary>Community health</summary>
+            <div class="health-grid" id="health-grid"></div>
+          </details>
         </div>
       </section>
 
-      <!-- 3. WHAT WE WORKED ON -->
-      <section id="themes" class="chapter" aria-labelledby="themes-heading">
+      <section id="trivia" class="chapter chapter--tinted" aria-labelledby="trivia-heading">
         <div class="container">
-          <div class="chapter-header">
-            <span class="chapter-tag">03 · What We Worked On</span>
-            <h2 id="themes-heading">Distinguishing what changed from where it mattered</h2>
-            <p class="chapter-intro" id="themes-intro">
-              Rather than trusting sparse labels, every merged human pull request in 2026 was categorized by its primary change type (left) and every product area it touched (right — a single PR often improves multiple areas).
-            </p>
-          </div>
-
-          <div class="two-col-grid">
-            <div class="surface-card">
-              <h3>By Primary Change Type</h3>
-              <p class="card-caption" id="change-type-caption">Mutually exclusive classification across all merged human PRs.</p>
-              <div id="change-type-bars" class="bar-list"></div>
-            </div>
-
-            <div class="surface-card">
-              <h3>By Affected Product Area</h3>
-              <p class="card-caption">Multi-label classification: one PR can span boards, offline sync, and testing.</p>
-              <div id="product-area-bars" class="bar-list"></div>
-            </div>
-          </div>
-
-          <div class="story-acts-grid" id="story-acts">
-            <article class="aac-folder-card accent-sky">
-              <span class="folder-kicker">Jan – Jul</span>
-              <h3>Offline-First Sync &amp; IndexedDB</h3>
-              <p>Moved board storage off size-limited <code>localStorage</code> onto <code>localForage</code>/IndexedDB, shipped manifest-driven board pull, single-flight sync guards, safe deletions, and the SyncButton.</p>
-            </article>
-            <article class="aac-folder-card accent-lavender">
-              <span class="folder-kicker">Aug – Sep</span>
-              <h3>Eye Control, Access &amp; Packaged Apps</h3>
-              <p>Introduced blink-as-switch Eye Control with MediaPipe Vision, launched Cboard Access frontend in <code>1.41.0</code>, cached remote symbols offline, and fixed <code>file://</code> routing across mobile and desktop apps.</p>
-            </article>
-            <article class="aac-folder-card accent-green">
-              <span class="folder-kicker">Sep – Nov</span>
-              <h3>Global Translators &amp; Dashboard</h3>
-              <p>Native speakers rallied on 2017’s issue <code>#89</code> to proofread 5 languages, while maintainers rebuilt the Communicator Builder as a unified Board Management Dashboard.</p>
-            </article>
-            <article class="aac-folder-card accent-yellow">
-              <span class="folder-kicker">Nov – Dec</span>
-              <h3>Modernization &amp; First-Timer Wave</h3>
-              <p>Retired Enzyme and snapshots for React Testing Library, upgraded to Node 26 LTS, scrubbed spoken words from analytics, fixed 6.5-year-old OBZ backup bug <code>#707</code>, and welcomed 6 new external PR authors in 4 days.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. MAKING COMMUNICATION BETTER -->
-      <section id="mission" class="chapter chapter--tinted" aria-labelledby="mission-heading">
-        <div class="container">
-          <div class="chapter-header">
-            <span class="chapter-tag">04 · Making Communication Better</span>
-            <h2 id="mission-heading">Built for the people who rely on Cboard to speak</h2>
-            <p class="chapter-intro">
-              Cboard is assistive technology, not just a web app. These six engineering efforts directly strengthen reliability, privacy, independence, and accessibility for AAC communicators and caregivers.
-            </p>
-          </div>
-
-          <div class="mission-grid" id="mission-grid"></div>
-        </div>
-      </section>
-
-      <!-- 5. THE INVISIBLE ENGINEERING WORK -->
-      <section id="invisible" class="chapter" aria-labelledby="invisible-heading">
-        <div class="container">
-          <div class="chapter-header">
-            <span class="chapter-tag">05 · The Invisible Engineering Work</span>
-            <h2 id="invisible-heading">Quiet craft that makes the next decade sustainable</h2>
-            <p class="chapter-intro">
-              Users rarely see a retired test framework or a CI guardrail, yet this unglamorous maintenance work keeps Cboard safer to change and far easier for new contributors to join.
-            </p>
-          </div>
-
-          <div class="before-after-grid" id="before-after-grid"></div>
-          <div class="milestones-grid" id="invisible-milestones"></div>
-          <div class="deps-panel surface-card" id="deps-panel"></div>
-        </div>
-      </section>
-
-      <!-- 6. CBOARD'S GREATEST HITS -->
-      <section id="hits" class="chapter chapter--tinted" aria-labelledby="hits-heading">
-        <div class="container">
-          <div class="chapter-header">
-            <span class="chapter-tag">06 · Cboard’s Greatest Hits</span>
-            <h2 id="hits-heading">Record breakers, long waits, and one-line wonders</h2>
-            <p class="chapter-intro">
-              Every highlight below links directly to the original GitHub issue or pull request so you can revisit the conversation yourself.
-            </p>
-          </div>
-
-          <div class="hits-grid" id="hits-grid"></div>
-        </div>
-      </section>
-
-      <!-- 7. DEVELOPER TRIVIA & INTERACTIVE QUIZ -->
-      <section id="trivia" class="chapter" aria-labelledby="trivia-heading">
-        <div class="container">
-          <div class="chapter-header">
-            <span class="chapter-tag">07 · Developer Trivia &amp; Unexpected Discoveries</span>
+          <div class="quiz-header-row">
             <h2 id="trivia-heading">How well do you know Cboard’s 2026?</h2>
-            <p class="chapter-intro">
-              Four quick, evidence-backed questions — no timers, no pressure — plus the repository’s most touched files, reactions, and cleanups.
-            </p>
+            <span class="quiz-score-pill" id="quiz-score" aria-live="polite">0 / 4 answered</span>
           </div>
-
-          <div class="quiz-container surface-card" id="quiz-container">
-            <div class="quiz-header-row">
-              <h3>2026 Repo Trivia Check</h3>
-              <span class="quiz-score-pill" id="quiz-score" aria-live="polite">0 / 4 answered</span>
-            </div>
-            <div class="quiz-grid" id="quiz-grid"></div>
-          </div>
-
-          <div class="trivia-grid" id="trivia-grid"></div>
+          <div class="quiz-grid" id="quiz-grid"></div>
         </div>
       </section>
 
-      <!-- 8. COMMUNITY RECOGNITION & CONTRIBUTOR WALL -->
-      <section id="recognition" class="chapter chapter--tinted" aria-labelledby="recognition-heading">
+      <section id="recognition" class="chapter" aria-labelledby="recognition-heading">
         <div class="container">
           <div class="chapter-header">
-            <span class="chapter-tag">08 · Community Recognition</span>
             <h2 id="recognition-heading">Code is only one way to move Cboard forward</h2>
-            <p class="chapter-intro">
-              Reviewing code, reporting accessibility barriers, proofreading translations on <code>#89</code>, and shipping a first one-file fix all strengthen Cboard. Recognition here is non-exclusive and never ranks one person’s worth above another’s.
-            </p>
           </div>
-
-          <!-- First-Ever Merged PR Class of 2026 -->
-          <div class="first-pr-showcase surface-card">
-            <div class="showcase-header">
-              <span class="showcase-badge">Class of 2026</span>
-              <h3>First-Ever Merged Cboard PRs (<span id="first-pr-count">9</span> contributors)</h3>
-              <p>Nine external contributors landed their very first merged code change in <code>cboard-org/cboard</code> during 2026.</p>
-            </div>
+          <div class="first-pr-showcase">
+            <h3>First merged Cboard PRs (<span id="first-pr-count"></span>)</h3>
             <div class="first-pr-grid" id="first-pr-grid"></div>
           </div>
 
-          <!-- Evidence-Based Recognition Categories -->
-          <div class="recognition-grid" id="recognition-grid"></div>
-
-          <!-- Full Contributor Wall (All 71 Humans) -->
-          <div class="wall-section" id="contributor-wall-section">
+          <details class="a11y-table-disclosure" id="contributor-wall-section">
+            <summary>Contributor wall (<span id="wall-total"></span>)</summary>
             <div class="wall-header">
-              <div>
-                <h3>The 2026 Contributor Wall (<span id="wall-total">71</span> people)</h3>
-                <p class="card-caption">
-                  Listed alphabetically so every form of participation stands on equal footing. Click any contributor to open their Personal 2026 Wrapped below.
-                </p>
-              </div>
+              <p>Choose a contributor to see their recap.</p>
               <div class="wall-search-wrap">
                 <label for="wall-search" class="sr-only">Filter contributors by GitHub username</label>
                 <input
@@ -386,7 +225,7 @@
             </div>
 
             <div class="filter-bar" role="group" aria-label="Filter contributor wall by participation type" id="wall-filters">
-              <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All (71)</button>
+              <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All</button>
               <button type="button" class="filter-pill" data-filter="first-time" aria-pressed="false">First-Time in 2026</button>
               <button type="button" class="filter-pill" data-filter="first-merged" aria-pressed="false">First Merged PR</button>
               <button type="button" class="filter-pill" data-filter="code" aria-pressed="false">Merged Code</button>
@@ -397,71 +236,29 @@
 
             <p class="wall-count-status" id="wall-count-status" aria-live="polite"></p>
             <div class="contributor-wall" id="contributor-wall"></div>
-          </div>
+          </details>
         </div>
       </section>
 
-      <!-- 9. COMMUNITY HEALTH & CHAOSS OBSERVABILITY -->
-      <section id="health" class="chapter" aria-labelledby="health-heading">
-        <div class="container">
-          <div class="chapter-header">
-            <span class="chapter-tag">09 · Community Health &amp; Observability</span>
-            <h2 id="health-heading">Candid CHAOSS health metrics for maintainers and contributors</h2>
-            <p class="chapter-intro">
-              Celebration is strongest when paired with honesty. Inspired by Linux Foundation CHAOSS metrics, these figures surface both Cboard’s strengths and the real bottlenecks worth addressing in 2027.
-            </p>
-          </div>
-
-          <div class="health-grid" id="health-grid"></div>
-
-          <div class="surface-card candid-takeaways" id="candid-takeaways"></div>
-        </div>
-      </section>
-
-      <!-- 10. PERSONAL CONTRIBUTOR WRAPPED -->
       <section id="personal" class="chapter chapter--tinted" aria-labelledby="personal-heading">
         <div class="container">
           <div class="chapter-header">
-            <span class="chapter-tag">10 · Personal Contributor Wrapped</span>
             <h2 id="personal-heading">See your own 2026 Cboard story</h2>
-            <p class="chapter-intro" id="personal-intro">
-              No login, no tracking, no runtime API calls. Pick any 2026 contributor — whether you shipped pull requests, reported an accessibility bug, or proofread translations — to view and export your personal recap card.
-            </p>
           </div>
-
-          <div class="personal-controls surface-card">
-            <div class="personal-picker-row">
-              <div class="picker-field">
-                <label for="contributor-select" class="field-label">Choose a 2026 contributor</label>
-                <select id="contributor-select" class="select-input"></select>
-              </div>
-              <div class="quick-picks" aria-label="Example contributor profiles">
-                <span class="quick-picks-label">Try an example:</span>
-                <button type="button" class="quick-pick-btn" data-login="eturino">@eturino</button>
-                <button type="button" class="quick-pick-btn" data-login="Basheer009">@Basheer009</button>
-                <button type="button" class="quick-pick-btn" data-login="hectoritr">@hectoritr</button>
-                <button type="button" class="quick-pick-btn" data-login="Subhadip-Paul2006">@Subhadip-Paul2006</button>
-                <button type="button" class="quick-pick-btn" data-login="RodriSanchez1">@RodriSanchez1</button>
-              </div>
-            </div>
+          <div class="picker-field">
+            <label for="contributor-select" class="field-label">Choose a 2026 contributor</label>
+            <select id="contributor-select" class="select-input"></select>
           </div>
-
           <div id="personal-recap-card" class="personal-card-host" aria-live="polite"></div>
         </div>
       </section>
 
-      <!-- 11. SHAREABLE COMMUNITY SUMMARY CARD -->
       <section id="share" class="chapter" aria-labelledby="share-heading">
         <div class="container">
           <div class="chapter-header">
-            <span class="chapter-tag">11 · Shareable Community Summary</span>
             <h2 id="share-heading">Take Cboard’s 2026 story with you</h2>
-            <p class="chapter-intro">
-              Export a crisp, high-resolution summary card directly from your browser — rendered locally with zero external services — or copy a formatted Markdown summary for GitHub and Discord.
-            </p>
           </div>
-
-          <div class="share-studio surface-card">
+          <div class="share-studio">
             <div class="share-toolbar">
               <div class="segmented-control" role="group" aria-label="Summary card aspect ratio" id="share-format-tabs">
                 <button type="button" class="seg-btn is-active" data-format="landscape" aria-pressed="true">Landscape (1200×630)</button>
@@ -480,7 +277,7 @@
                 width="1200"
                 height="630"
                 role="img"
-                aria-label="Shareable visual summary card for Cboard Wrapped 2026 showing 71 human contributors, 212 merged PRs, 948 commits, 10 releases, and 9 first-ever merged PR authors"
+                aria-label="Shareable visual summary card for Cboard Wrapped 2026 showing 71 contributors, 212 merged PRs, 948 commits, 10 releases, and 9 first-ever merged PR authors"
               ></canvas>
             </div>
             <p class="share-feedback" id="share-feedback" aria-live="polite"></p>
@@ -488,11 +285,9 @@
         </div>
       </section>
 
-      <!-- 12. LOOKING AHEAD + METHODOLOGY FOOTER -->
       <section class="anniversary-band" aria-labelledby="anniversary-heading">
         <div class="container anniversary-inner">
-          <span class="chapter-tag chapter-tag--light">Next Milestone · February 10, 2027</span>
-          <h2 id="anniversary-heading">Next up: Cboard turns 10</h2>
+          <h2 id="anniversary-heading">Next up: Cboard turns&nbsp;10</h2>
           <p>
             Ten years since the very first commit on February 10, 2017. Whether you wrote your first line of AAC code this December, proofread Arabic or Italian strings, opened an issue, or reviewed a teammate’s pull request — thank you for helping people be heard.
           </p>
@@ -519,36 +314,11 @@
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <img src="./assets/logo-violet.svg" alt="Cboard" class="footer-logo" data-theme-logo width="118" height="37" />
-          <p class="footer-note" id="footer-scope-note"></p>
-        </div>
-
-        <div class="footer-links-col">
-          <h3>Transparency &amp; Data</h3>
-          <ul>
-            <li><a href="./data/wrapped-2026.json">Machine-Readable Dataset (JSON)</a></li>
-            <li><a href="./METHODOLOGY.md">Methodology &amp; Limitations (Markdown)</a></li>
-            <li>
-              <a href="https://github.com/cboard-org/cboard" target="_blank" rel="noopener noreferrer">
-                cboard-org/cboard on GitHub ↗
-              </a>
-            </li>
-            <li>
-              <a href="https://www.cboard.io" target="_blank" rel="noopener noreferrer">
-                cboard.io ↗
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="footer-links-col">
-          <h3>Scope Notes</h3>
-          <p class="footer-small">
-            Statistics reflect public activity in <code>cboard-org/cboard</code> only. Translations on Crowdin, Discord conversations, private repositories, and production app telemetry are outside this dataset.
-          </p>
-        </div>
+      <div class="container footer-links">
+        <a href="https://www.cboard.io"><img src="./assets/logo-violet.svg" alt="Cboard" class="footer-logo" data-theme-logo width="118" height="37" /></a>
+        <a href="https://github.com/cboard-org/cboard">cboard-org/cboard ↗</a>
+        <a href="./METHODOLOGY.md">Methodology</a>
+        <a href="./data/wrapped-2026.json">Dataset (JSON)</a>
       </div>
     </footer>
 

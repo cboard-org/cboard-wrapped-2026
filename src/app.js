@@ -3,20 +3,9 @@
  * Loads precomputed ./data/wrapped-2026.json (zero runtime GitHub API calls).
  */
 
-import { escapeHtml, renderHeatmap, renderHorizontalBars, renderMonthlyChart, renderMonthlyTable } from './charts.js';
+import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js';
 import { initPersonalWrapped, renderRecognitionAndWall } from './personal.js';
 import { buildMarkdownSummary, downloadCanvasPng, renderCommunityShareCard } from './share-card.js';
-
-const REACTION_EMOJI = {
-  THUMBS_UP: { symbol: '👍', label: 'Thumbs Up' },
-  HEART: { symbol: '❤️', label: 'Heart' },
-  ROCKET: { symbol: '🚀', label: 'Rocket' },
-  LAUGH: { symbol: '😄', label: 'Laugh' },
-  EYES: { symbol: '👀', label: 'Eyes' },
-  HOORAY: { symbol: '🎉', label: 'Hooray' },
-  CONFUSED: { symbol: '😕', label: 'Confused' },
-  THUMBS_DOWN: { symbol: '👎', label: 'Thumbs Down' }
-};
 
 function fmt(n) {
   return Number(n).toLocaleString('en-US');
@@ -29,10 +18,6 @@ function formatUtcDatePretty(iso) {
     year: 'numeric',
     timeZone: 'UTC'
   });
-}
-
-function formatPathWithBreaks(path) {
-  return escapeHtml(path).replace(/\//g, '/<wbr>');
 }
 
 function initThemeToggle() {
@@ -82,10 +67,10 @@ function initScrollSpy() {
   let ticking = false;
   const updateActive = () => {
     ticking = false;
-    const probeY = window.scrollY + 130;
+    const probeY = window.scrollY + 100;
     let current = null;
     for (const item of targets) {
-      if (item.el.offsetTop <= probeY) {
+      if (item.el.offsetTop <= probeY && probeY < item.el.offsetTop + item.el.offsetHeight) {
         current = item;
       }
     }
@@ -110,54 +95,28 @@ function initScrollSpy() {
 
 function renderHero(data) {
   const { meta, headline } = data;
-  const ytdPill = document.getElementById('hero-ytd-pill');
-  const prettyEnd = formatUtcDatePretty(meta.windowEndUtc);
-  const cutoffTime = meta.windowEndUtc.slice(11, 16);
-  ytdPill.textContent = meta.isYearToDate
-    ? `Year-to-Date Snapshot · Jan 1 – ${prettyEnd} (${cutoffTime} UTC)`
-    : `Full Year · Jan 1 – Dec 31, ${meta.year} UTC`;
-
-  const numbersIntro = document.getElementById('numbers-intro');
-  if (numbersIntro) {
-    numbersIntro.innerHTML = `Every figure below counts verified human activity on <code>${escapeHtml(meta.repository)}</code> between January 1 and ${escapeHtml(prettyEnd)} (${escapeHtml(cutoffTime)} UTC). Automated bots are separated transparently rather than inflating community totals.`;
-  }
-  const themesIntro = document.getElementById('themes-intro');
-  if (themesIntro) {
-    themesIntro.textContent = `Rather than trusting sparse labels, every one of ${meta.year}’s ${fmt(headline.humanPrsMerged)} merged human pull requests was categorized by its primary change type (left) and every product area it touched (right — a single PR often improves multiple areas).`;
-  }
-  const changeTypeCaption = document.getElementById('change-type-caption');
-  if (changeTypeCaption) {
-    changeTypeCaption.textContent = `Mutually exclusive classification summing to ${fmt(headline.humanPrsMerged)} merged human PRs.`;
-  }
-  const personalIntro = document.getElementById('personal-intro');
-  if (personalIntro) {
-    personalIntro.textContent = `No login, no tracking, no runtime API calls. Pick any of the ${fmt(headline.uniqueHumanContributors)} contributors from ${meta.year} — whether you shipped pull requests, reported an accessibility bug, or proofread translations — to view and export your personal recap card.`;
-  }
+  document.getElementById('hero-date').textContent = `Jan 1 – ${formatUtcDatePretty(meta.windowEndUtc)}`;
 
   const heroTiles = document.getElementById('hero-tiles');
   const cards = [
     {
       num: fmt(headline.uniqueHumanContributors),
-      label: 'Human Contributors',
-      sub: `${headline.firstTimeContributors} first-time · ${headline.returningContributors} returning`,
+      label: 'Contributors',
       tone: 'sky'
     },
     {
       num: fmt(headline.humanPrsMerged),
-      label: 'Human PRs Merged',
-      sub: `${headline.firstEverMergedPrContributors} first-ever Cboard PRs`,
+      label: 'PRs Merged',
       tone: 'yellow'
     },
     {
       num: fmt(headline.humanCommits),
-      label: 'Human Commits',
-      sub: `${fmt(headline.humanNonMergeCommits)} non-merge on master`,
+      label: 'Commits',
       tone: 'lavender'
     },
     {
       num: fmt(headline.releasesPublished),
       label: 'GitHub Releases',
-      sub: `+${headline.newStars} stars · ${headline.issuesResolvedBy2026Work} issues resolved`,
       tone: 'green'
     }
   ];
@@ -168,117 +127,19 @@ function renderHero(data) {
       <div class="hero-aac-tile hero-aac-tile--${c.tone}">
         <span class="hero-tile-num">${escapeHtml(c.num)}</span>
         <span class="hero-tile-label">${escapeHtml(c.label)}</span>
-        <span class="hero-tile-sub">${escapeHtml(c.sub)}</span>
       </div>
     `
     )
     .join('');
 }
 
-function renderNumbers(data) {
-  const h = data.headline;
-  const grid = document.getElementById('numbers-grid');
-
-  const items = [
-    {
-      accent: 'sky',
-      kicker: 'People',
-      value: fmt(h.uniqueHumanContributors),
-      label: 'Unique human contributors',
-      detail: `${h.firstTimeContributors} first-time contributors, ${h.returningContributors} returning, and ${h.multiRoleContributors} contributing across multiple roles.`
-    },
-    {
-      accent: 'lavender',
-      kicker: 'Pull Requests',
-      value: fmt(h.humanPrsMerged),
-      label: 'Human PRs merged',
-      detail: `Out of ${fmt(h.humanPrsOpened)} human PRs opened in 2026, including ${h.firstEverMergedPrContributors} people landing their first-ever merged Cboard PR.`
-    },
-    {
-      accent: 'yellow',
-      kicker: 'Issues',
-      value: fmt(h.issuesResolvedBy2026Work),
-      label: 'Issues resolved by 2026 work',
-      detail: `${fmt(h.issuesClosed)} closed total (${h.issuesHistoricalHousekeeping} prior-year housekeeping closures and ${h.issuesClosedNotPlannedOrDuplicate} not planned/duplicate); ${fmt(h.issuesOpened)} opened.`
-    },
-    {
-      accent: 'green',
-      kicker: 'Code & History',
-      value: fmt(h.humanCommits),
-      label: 'Human commits on master',
-      detail: `${fmt(h.humanNonMergeCommits)} non-merge commits across ${h.uniqueCodeAuthors} code authors.`
-    },
-    {
-      accent: 'coral',
-      kicker: 'Collaboration',
-      value: fmt(h.humanReviews),
-      label: 'Human code reviews',
-      detail: `By ${h.uniqueReviewers} reviewers, alongside ${fmt(h.humanCommentsTotal)} human comments (${h.humanIssueComments} issue, ${h.humanPrComments} PR, ${h.humanInlineReviewComments} inline review).`
-    },
-    {
-      accent: 'sky',
-      kicker: 'Releases & Reach',
-      value: `${h.releasesPublished} releases`,
-      label:
-        data.rhythm.releases.length >= 2
-          ? `${data.rhythm.releases[0].tag} → ${data.rhythm.releases[data.rhythm.releases.length - 1].tag}`
-          : 'Published on GitHub',
-      detail: `+${h.newStars} new GitHub stars (${fmt(h.totalStars)} total) and +${h.newPublicForksExisting} existing public forks created in 2026.`
-    }
-  ];
-
-  grid.innerHTML = items
-    .map(
-      (it) => `
-      <article class="aac-folder-card stat-tile accent-${it.accent}">
-        <span class="folder-kicker">${escapeHtml(it.kicker)}</span>
-        <span class="stat-value">${escapeHtml(it.value)}</span>
-        <span class="stat-label">${escapeHtml(it.label)}</span>
-        <p class="stat-detail">${escapeHtml(it.detail)}</p>
-      </article>
-    `
-    )
-    .join('');
-
-  const b = h.botsExcluded;
-  document.getElementById('bots-disclosure').innerHTML = `
-    <strong>Transparent bot separation:</strong> Automated accounts (Dependabot, Copilot, Codex, GitHub Advanced Security, and Claude) accounted for
-    <strong>${b.prsOpened}</strong> opened PRs (<strong>${b.prsMerged}</strong> merged), <strong>${b.commits}</strong> commits, <strong>${b.reviews}</strong> reviews, and <strong>${b.comments}</strong> comments.
-    All automated activity is excluded from the human community metrics above. Note also that GitHub’s fork API only reports currently existing public forks, and repository activity does not capture Crowdin or Discord participation.
-  `;
-}
-
 function renderRhythm(data) {
   const r = data.rhythm;
-  const highlightsEl = document.getElementById('rhythm-highlights');
 
-  highlightsEl.innerHTML = `
-    <div class="mini-highlight">
-      <div class="mini-highlight-val">${r.activeHumanDays} / ${r.totalDaysInWindow}</div>
-      <div class="mini-highlight-label">Days with human activity</div>
-      <div class="mini-highlight-sub">${r.activeHumanDaysPct}% of UTC days in the reporting window</div>
-    </div>
-    <div class="mini-highlight">
-      <div class="mini-highlight-val">${r.longestCommunityStreak.days} days</div>
-      <div class="mini-highlight-label">Longest community streak</div>
-      <div class="mini-highlight-sub">${escapeHtml(r.longestCommunityStreak.startDate)} → ${escapeHtml(r.longestCommunityStreak.endDate)}</div>
-    </div>
-    <div class="mini-highlight">
-      <div class="mini-highlight-val">${escapeHtml(r.peakMonthByMergedPrs.label)} (${r.peakMonthByMergedPrs.count})</div>
-      <div class="mini-highlight-label">Busiest month by merged PRs</div>
-      <div class="mini-highlight-sub">Testing overhaul, modernization &amp; external PR wave</div>
-    </div>
-    <div class="mini-highlight">
-      <div class="mini-highlight-val">${escapeHtml(r.peakMonthByStars.label)} (+${r.peakMonthByStars.count})</div>
-      <div class="mini-highlight-label">Peak month for new stars</div>
-      <div class="mini-highlight-sub">Coincided with Eye Control &amp; offline symbol caching</div>
-    </div>
-  `;
-
-  const subtitleEl = document.getElementById('monthly-chart-subtitle');
-  if (!data.meta.isYearToDate) {
-    subtitleEl.textContent = 'Full-year monthly totals across January – December 2026 (UTC). Dots mark GitHub release months.';
-  }
+  const subtitle = document.getElementById('monthly-chart-subtitle');
+  subtitle.textContent = data.meta.isYearToDate
+    ? `* Through ${formatUtcDatePretty(data.meta.windowEndUtc)} UTC. Dots mark releases.`
+    : 'Dots mark releases.';
 
   const chartWrap = document.getElementById('monthly-chart-wrap');
   const tabs = document.getElementById('monthly-metric-tabs');
@@ -321,42 +182,14 @@ function renderRhythm(data) {
   );
 }
 
-function renderThemes(data) {
-  const wb = data.workBreakdown;
-  renderHorizontalBars(
-    document.getElementById('change-type-bars'),
-    wb.byChangeType,
-    wb.totalMergedHumanPrs,
-    ['var(--brand)', 'var(--sky-bar)', 'var(--green-bar)', 'var(--lavender-bar)', 'var(--yellow-bar)', 'var(--coral-bar)']
-  );
-  renderHorizontalBars(
-    document.getElementById('product-area-bars'),
-    wb.byProductArea,
-    wb.totalMergedHumanPrs,
-    ['var(--sky-bar)', 'var(--brand)', 'var(--green-bar)', 'var(--lavender-bar)', 'var(--coral-bar)', 'var(--yellow-bar)']
-  );
-}
-
 function renderMission(data) {
   const grid = document.getElementById('mission-grid');
-  grid.innerHTML = data.missionHighlights
+  grid.innerHTML = data.missionHighlights.slice(0, 3)
     .map(
       (m) => `
-      <article class="aac-folder-card mission-card accent-${escapeHtml(m.accent)}">
-        <span class="folder-kicker">${escapeHtml(m.category)}</span>
+      <article class="mission-card">
         <h3>${escapeHtml(m.title)}</h3>
         <p>${escapeHtml(m.benefit)}</p>
-        <div class="artifact-links">
-          ${m.links
-            .map(
-              (l) => `
-            <a class="artifact-link" href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer">
-              ${escapeHtml(l.label)} ↗
-            </a>
-          `
-            )
-            .join('')}
-        </div>
         <div class="mission-contributors">
           Contributors: ${m.contributors.map((u) => `@${escapeHtml(u)}`).join(', ')}
         </div>
@@ -457,17 +290,20 @@ function renderInvisibleWork(data) {
 
 function renderGreatestHits(data) {
   const grid = document.getElementById('hits-grid');
+  const featured = new Set([
+    'better-late-than-never', 'nine-year-thread', 'small-but-mighty', 'community-breakthrough'
+  ]);
   grid.innerHTML = data.greatestHits
+    .filter((hit) => featured.has(hit.id))
     .map(
       (hit) => `
-      <article class="aac-folder-card hit-card accent-${escapeHtml(hit.accent)}">
-        <span class="folder-kicker">${escapeHtml(hit.award)}</span>
+      <article class="hit-card">
         <div class="hit-stat">${escapeHtml(hit.stat)}</div>
         <div class="hit-stat-sub">${escapeHtml(hit.statLabel)}</div>
         <h3>${escapeHtml(hit.title)}</h3>
         <p>${escapeHtml(hit.description)}</p>
         <div class="artifact-links">
-          <a class="artifact-link" href="${escapeHtml(hit.url)}" target="_blank" rel="noopener noreferrer">
+          <a class="artifact-link" aria-label="Open on GitHub: ${escapeHtml(hit.title)}" href="${escapeHtml(hit.url)}" target="_blank" rel="noopener noreferrer">
             Open on GitHub ↗
           </a>
           ${
@@ -484,7 +320,7 @@ function renderGreatestHits(data) {
     .join('');
 }
 
-function renderTriviaAndQuiz(data) {
+function renderQuiz(data) {
   const t = data.trivia;
   const quizGrid = document.getElementById('quiz-grid');
   const scoreEl = document.getElementById('quiz-score');
@@ -548,81 +384,6 @@ function renderTriviaAndQuiz(data) {
     `;
     updateScore();
   });
-
-  // Trivia cards shelf
-  const triviaGrid = document.getElementById('trivia-grid');
-  triviaGrid.innerHTML = `
-    <article class="surface-card">
-      <h3>Most Modified Production Source Files</h3>
-      <p class="card-caption">Excluding tests, lockfiles, and translation strings (ranked by merged human PRs).</p>
-      <ol class="file-rank-list">
-        ${t.mostModifiedFiles
-          .slice(0, 6)
-          .map(
-            (f) => `
-          <li class="file-rank-item">
-            <span class="file-path">${formatPathWithBreaks(f.path)}</span>
-            <span class="file-badge">${f.mergedPrs} PRs · ${f.commits} commits</span>
-          </li>
-        `
-          )
-          .join('')}
-      </ol>
-    </article>
-
-    <article class="surface-card">
-      <h3>GitHub Reactions &amp; Most Updated Deps</h3>
-      <p class="card-caption">${t.totalReactions} total GitHub reactions recorded across 2026 PRs, issues, and comments.</p>
-      <div class="reaction-pill-grid">
-        ${t.reactions
-          .map((r) => {
-            const meta = REACTION_EMOJI[r.type] || { symbol: '✨', label: r.type };
-            return `<span class="reaction-pill" aria-label="${escapeHtml(meta.label)}: ${r.count}">
-              <span aria-hidden="true">${meta.symbol}</span>
-              <span>${r.count}</span>
-            </span>`;
-          })
-          .join('')}
-      </div>
-      <h4 style="margin:20px 0 6px;font-family:var(--font-display);font-size:0.96rem;">Most Frequently Updated Dependencies</h4>
-      <ul class="file-rank-list">
-        ${t.mostUpdatedDeps
-          .slice(0, 4)
-          .map(
-            (d) => `
-          <li class="file-rank-item">
-            <span class="file-path">${formatPathWithBreaks(d.name)}</span>
-            <span class="file-badge">${d.updates}× updated</span>
-          </li>
-        `
-          )
-          .join('')}
-      </ul>
-    </article>
-
-    <article class="surface-card">
-      <h3>Largest Non-Revert Cleanups</h3>
-      <p class="card-caption">Meaningful net line removals in production, test, and documentation files (excluding lockfiles).</p>
-      <ul class="file-rank-list">
-        ${t.largestNonRevertCleanups
-          .map(
-            (c) => `
-          <li class="file-rank-item">
-            <div>
-              <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" style="font-weight:700;">#${c.number}</a>
-              <span> ${escapeHtml(c.title)}</span>
-            </div>
-            <span class="file-badge">${c.netLines} lines</span>
-          </li>
-        `
-          )
-          .join('')}
-      </ul>
-      <div class="disclosure-strip" style="margin-top:16px;">
-        <strong>Repo milestone ahead:</strong> Cboard’s first commit landed on <code>2017-02-10</code> — meaning the project turns <strong>10 years old</strong> on <strong>February 10, 2027</strong>.
-      </div>
-    </article>
-  `;
 }
 
 function renderHealth(data) {
@@ -680,15 +441,6 @@ function renderHealth(data) {
     `
     )
     .join('');
-
-  document.getElementById('candid-takeaways').innerHTML = `
-    <h3>What these numbers tell us heading into 2027</h3>
-    <ul>
-      <li><strong>External onboarding works when maintainers have bandwidth:</strong> Once contributors got fast feedback in December, 6 brand-new external authors landed 12 merged PRs in 4 days — yet <strong>${ch.timeToFirstHumanResponse.externalPrs.openWithoutResponse} external PRs opened in 2026 are still open without a human response</strong>, representing ready-made community goodwill waiting for triage (<a href="https://github.com/cboard-org/cboard/pulls?q=is%3Apr+is%3Aopen+sort%3Aupdated-asc" target="_blank" rel="noopener noreferrer">view open PRs ↗</a>).</li>
-      <li><strong>Bus-factor concentration remains real:</strong> A Contributor Absence Factor of 1 (merged PRs) and 2 (commits) highlights how heavily Cboard depends on a small core team. Growing trusted reviewers and spreading merge/review ownership would materially reduce sustainability risk.</li>
-      <li><strong>Stronger automated guardrails complement lean peer review:</strong> With only ${ch.peerReviewCoverage.withFormalPeerReviewPct}% of merged PRs receiving a formal peer review, 2026’s investments in React Testing Library (+52% unit test files), ESLint assertion enforcement, PR production build checks, and i18n CI checks act as vital safety nets — though formal peer reviews remain irreplaceable for architectural changes.</li>
-    </ul>
-  `;
 }
 
 function initShareStudio(data) {
@@ -702,7 +454,7 @@ function initShareStudio(data) {
     const h = data.headline;
     canvas.setAttribute(
       'aria-label',
-      `Shareable visual summary card for Cboard Wrapped ${data.meta.year} showing ${h.uniqueHumanContributors} human contributors, ${h.humanPrsMerged} merged PRs, ${h.humanCommits} commits, ${h.releasesPublished} releases, and ${h.firstEverMergedPrContributors} first-ever merged PR authors`
+      `Shareable visual summary card for Cboard Wrapped ${data.meta.year} showing ${h.uniqueHumanContributors} contributors, ${h.humanPrsMerged} merged PRs, ${h.humanCommits} commits, ${h.releasesPublished} releases, and ${h.firstEverMergedPrContributors} first-ever merged PR authors`
     );
   };
   draw();
@@ -739,16 +491,6 @@ function initShareStudio(data) {
   });
 }
 
-function renderFooter(data) {
-  const m = data.meta;
-  document.getElementById('footer-scope-note').innerHTML = `
-    Generated from public repository data for <code>${escapeHtml(m.repository)}</code>
-    covering <code>${escapeHtml(m.windowStartUtc)}</code> to <code>${escapeHtml(m.windowEndUtc)}</code>
-    (snapshot commit <code>${escapeHtml(m.snapshotCommitSha.slice(0, 9))}</code>).
-    ${m.isYearToDate ? 'This is a year-to-date snapshot and can be regenerated cleanly after December 31, 2026.' : 'Full-year 2026 verified snapshot.'}
-  `;
-}
-
 async function boot() {
   initThemeToggle();
   const statusEl = document.getElementById('app-status');
@@ -759,23 +501,27 @@ async function boot() {
     const data = await res.json();
 
     renderHero(data);
-    renderNumbers(data);
-    renderRhythm(data);
-    renderThemes(data);
     renderMission(data);
-    renderInvisibleWork(data);
     renderGreatestHits(data);
-    renderTriviaAndQuiz(data);
+    renderRhythm(data);
+    renderInvisibleWork(data);
+    renderQuiz(data);
     renderHealth(data);
 
     const selectContributor = initPersonalWrapped(data);
     renderRecognitionAndWall(data, selectContributor);
     initShareStudio(data);
-    renderFooter(data);
     initScrollSpy();
 
     statusEl.textContent = '';
     statusEl.classList.add('is-hidden');
+
+    // Resolve the landing position after the dynamic sections have their final height.
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) {
+      if (target instanceof HTMLDetailsElement) target.open = true;
+      target.scrollIntoView({ behavior: 'instant' });
+    }
   } catch (err) {
     statusEl.classList.add('is-error');
     statusEl.textContent = `Could not load data/wrapped-2026.json (${err.message}). Please serve this directory via a static HTTP server (e.g. "npm run dev").`;

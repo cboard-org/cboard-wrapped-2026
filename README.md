@@ -6,7 +6,7 @@ A standalone, zero-dependency, accessible static web experience celebrating the 
 
 ## Highlights
 
-- **12 curated storytelling chapters** built with Cboard’s authentic visual identity (Cboard Violet, Fitzgerald/Cboard AAC tile accents, folder-flap tiles, utterance-strip navigation, and a full Light / Dark Mode toggle).
+- **Community recap** with a Cboard tile summary, communication improvements, project highlights, monthly activity, trivia, contributor recognition and a tenth anniversary thank-you. Expand the calendar, engineering notes, health metrics or contributor wall for details.
 - **Accessible by design (WCAG AA+):** semantic HTML landmarks, switch-scanning-inspired focus indicators, color + shape heatmap encoding, `<details>` accessible data tables for every chart, full keyboard support, and `prefers-reduced-motion` compliance.
 - **Personal Contributor Wrapped:** select any of the 71 contributors from 2026 (or deep-link via `?contributor=<login>`) to view and download a personalized 1200×630 PNG recap card — zero login, zero tracking, zero runtime API calls.
 - **Shareable Community Summary Studio:** client-side HTML5 Canvas PNG export (Landscape 1200×630 & Square 1080×1080) and one-click Markdown summary copy for GitHub and Discord.
@@ -20,7 +20,7 @@ cboard-wrapped-2026/
 ├── src/
 │   ├── styles.css               # Design system, light/dark themes, WCAG AA+ styles
 │   ├── app.js                   # Main application & chapter renderers
-│   ├── charts.js                # Accessible SVG monthly chart, heatmap & bars
+│   ├── charts.js                # Responsive monthly chart and keyboard-accessible calendar
 │   ├── personal.js              # Recognition wall & Personal Contributor Wrapped
 │   └── share-card.js            # Client-side Canvas PNG & Markdown exporter
 ├── assets/                      # Cboard SVG logos & favicon
@@ -77,7 +77,7 @@ Or run all three steps together:
 npm run refresh
 ```
 
-When run on or after `2027-01-01T00:00:00Z`, the extraction script automatically caps `windowEndUtc` at `2026-12-31T23:59:59Z`, sets `meta.isYearToDate = false`, and the UI automatically switches from the Year-to-Date badge to the full-year header.
+When run on or after `2027-01-01T00:00:00Z`, the extraction script automatically caps `windowEndUtc` at `2026-12-31T23:59:59Z`, sets `meta.isYearToDate = false`, and the header shows the full date range.
 
 ## Deployment
 

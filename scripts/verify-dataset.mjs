@@ -45,6 +45,16 @@ console.log('=== Cboard Wrapped 2026 — Statistical Integrity Verification ===\
 check('No GitHub token patterns in published dataset', !/gh[pou]_[A-Za-z0-9_]{20,}|github_pat_/i.test(rawText));
 check('No email addresses leaked in published dataset', !/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(rawText));
 
+// A maintainer label must be supported by actions in the public snapshot.
+const publicActors = new Set([
+  ...data.rhythm.releases.map((release) => release.author),
+  ...data.contributors.flatMap((c) => c.collaborators.mergedBy.map((actor) => actor.login))
+]);
+check(
+  'Every core maintainer has a public merge or release',
+  data.contributors.every((c) => !c.isCoreMaintainer || publicActors.has(c.login))
+);
+
 // 2. Bot exclusion from human roster
 const botPattern = /\[bot\]|^dependabot$|^copilot|^chatgpt-codex|^github-advanced-security$|^claude$|^renovate$/i;
 const leakedBots = data.contributors.filter((c) => botPattern.test(c.login));

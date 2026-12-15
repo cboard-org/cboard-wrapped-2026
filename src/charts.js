@@ -2,7 +2,6 @@
  * Accessible, zero-dependency data visualizations for Cboard Wrapped 2026:
  * - Interactive Monthly Pulse SVG Bar Chart + accessible data table
  * - Interactive 2026 Community Activity Heatmap (color + inner shape cues + keyboard inspector)
- * - Horizontal Bar Lists (Change Types & Product Areas)
  */
 
 export function escapeHtml(str) {
@@ -16,17 +15,17 @@ export function escapeHtml(str) {
 
 const METRIC_CONFIG = {
   prsMerged: {
-    label: 'Merged human PRs per month',
+    label: 'Merged PRs per month',
     unit: 'merged PRs',
     colorVar: '--brand'
   },
   activeHumans: {
-    label: 'Unique active human contributors per month',
+    label: 'Unique active contributors per month',
     unit: 'active people',
     colorVar: '--sky-bar'
   },
   commits: {
-    label: 'Human commits on master per month',
+    label: 'Commits on master per month',
     unit: 'commits',
     colorVar: '--lavender-bar'
   },
@@ -36,7 +35,7 @@ const METRIC_CONFIG = {
     colorVar: '--yellow-bar'
   },
   reviews: {
-    label: 'Human pull request reviews per month',
+    label: 'Pull request reviews per month',
     unit: 'reviews',
     colorVar: '--green-bar'
   }
@@ -78,7 +77,7 @@ export function renderMonthlyChart(containerEl, monthly, metricKey) {
 
       return `
         <g>
-          <title>${escapeHtml(m.label)} 2026${m.isPartial ? ' (through Dec 15)' : ''}: ${val} ${cfg.unit}${hasRelease ? ` · Releases: ${m.releases.map((r) => r.tag).join(', ')}` : ''}</title>
+          <title>${escapeHtml(m.label)} 2026${m.isPartial ? ' (partial month)' : ''}: ${val} ${cfg.unit}${hasRelease ? ` · Releases: ${m.releases.map((r) => r.tag).join(', ')}` : ''}</title>
           <rect
             x="${x.toFixed(1)}"
             y="${y.toFixed(1)}"
@@ -119,12 +118,25 @@ export function renderMonthlyChart(containerEl, monthly, metricKey) {
     })
     .join('');
 
+  // Use horizontal bars at narrow widths so all twelve labels remain legible.
+  const rows = monthly.map((m, index) => `
+    <div class="month-row">
+      <span>${escapeHtml(m.label)}${m.isPartial ? '*' : ''}</span>
+      <span class="month-track">
+        <span style="width: ${100 * values[index] / maxVal}%; background: var(${cfg.colorVar})"></span>
+      </span>
+      <strong>${values[index]}</strong>
+      <span class="release-dot">${m.releases.length ? '●' : ''}</span>
+    </div>
+  `).join('');
+
   containerEl.innerHTML = `
+    <div class="monthly-rows" role="img" aria-label="${escapeHtml(cfg.label)}. Peak value: ${maxVal} ${cfg.unit}. Dots mark releases.">${rows}</div>
     <svg
       class="monthly-svg"
       viewBox="0 0 ${W} ${H}"
       role="img"
-      aria-label="${escapeHtml(cfg.label)}. Peak value: ${maxVal} ${cfg.unit}. Dots below months mark GitHub releases; asterisk on December denotes year-to-date through Dec 15."
+      aria-label="${escapeHtml(cfg.label)}. Peak value: ${maxVal} ${cfg.unit}. Dots below months mark GitHub releases."
     >
       ${gridLines}
       ${bars}
@@ -208,7 +220,7 @@ export function renderHeatmap(gridEl, inspectorEl, summaryTableEl, calendarDays)
   }
 
   const monthHeaderHtml = `
-    <div class="heatmap-months-row" style="grid-template-columns: 36px repeat(${numWeeks}, 15px);" aria-hidden="true">
+    <div class="heatmap-months-row" style="grid-template-columns: 36px repeat(${numWeeks}, var(--day-size));" aria-hidden="true">
       <span></span>
       ${monthLabels.map((lbl) => `<span>${lbl}</span>`).join('')}
     </div>
@@ -222,6 +234,7 @@ export function renderHeatmap(gridEl, inspectorEl, summaryTableEl, calendarDays)
       return `<button
         type="button"
         class="hm-cell hm-l${lvl}"
+        tabindex="-1"
         data-date="${d.date}"
         aria-label="${escapeHtml(label)}"
         title="${escapeHtml(label)}"
@@ -258,11 +271,30 @@ export function renderHeatmap(gridEl, inspectorEl, summaryTableEl, calendarDays)
       timeZone: 'UTC'
     });
     if (d.total === 0) {
-      inspectorEl.textContent = `${prettyDate} (UTC) — Quiet day (0 recorded GitHub human events).`;
+      inspectorEl.textContent = `${prettyDate} (UTC) — Quiet day (0 recorded GitHub events).`;
     } else {
-      inspectorEl.textContent = `${prettyDate} (UTC) — ${d.total} human events: ${d.commits} commits · ${d.prs} PRs opened · ${d.issues} issues · ${d.reviews} reviews · ${d.comments} comments`;
+      inspectorEl.textContent = `${prettyDate} (UTC) — ${d.total} events: ${d.commits} commits · ${d.prs} PRs opened · ${d.issues} issues · ${d.reviews} reviews · ${d.comments} comments`;
     }
   };
+
+  // Days run vertically within each week. Keep exactly one date in the Tab order.
+  const days = Array.from(gridEl.querySelectorAll('button.hm-cell'));
+  let current = days[0];
+  current.tabIndex = 0;
+  const activate = (btn) => {
+    current.tabIndex = -1;
+    current = btn;
+    current.tabIndex = 0;
+    inspectDay(btn);
+  };
+  gridEl.addEventListener('keydown', (event) => {
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+    const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7 }[event.key];
+    if (!step) return;
+    event.preventDefault();
+    const index = days.indexOf(current) + step;
+    if (index >= 0 && index < days.length) days[index].focus();
+  });
 
   gridEl.addEventListener('mouseover', (e) => {
     const btn = e.target.closest('button.hm-cell');
@@ -270,11 +302,11 @@ export function renderHeatmap(gridEl, inspectorEl, summaryTableEl, calendarDays)
   });
   gridEl.addEventListener('focusin', (e) => {
     const btn = e.target.closest('button.hm-cell');
-    if (btn) inspectDay(btn);
+    if (btn) activate(btn);
   });
   gridEl.addEventListener('click', (e) => {
     const btn = e.target.closest('button.hm-cell');
-    if (btn) inspectDay(btn);
+    if (btn) activate(btn);
   });
 
   // Top 8 active days accessible summary table
@@ -284,7 +316,7 @@ export function renderHeatmap(gridEl, inspectorEl, summaryTableEl, calendarDays)
       <thead>
         <tr>
           <th scope="col">Date (UTC)</th>
-          <th scope="col">Total Human Events</th>
+          <th scope="col">Total Events</th>
           <th scope="col">Commits</th>
           <th scope="col">PRs Opened</th>
           <th scope="col">Issues Opened</th>
@@ -310,25 +342,4 @@ export function renderHeatmap(gridEl, inspectorEl, summaryTableEl, calendarDays)
       </tbody>
     </table>
   `;
-}
-
-export function renderHorizontalBars(containerEl, items, totalDenom, accentVars = []) {
-  const maxCount = Math.max(1, ...items.map((x) => x.count));
-  containerEl.innerHTML = items
-    .map((item, idx) => {
-      const widthPct = Math.max(4, (item.count / maxCount) * 100);
-      const color = accentVars[idx % accentVars.length] || 'var(--brand)';
-      return `
-        <div class="bar-item">
-          <div class="bar-item-head">
-            <span>${escapeHtml(item.name)}</span>
-            <span class="bar-count">${item.count} PRs (${item.pct}%)</span>
-          </div>
-          <div class="bar-track" role="progressbar" aria-label="${escapeHtml(item.name)}" aria-valuenow="${item.count}" aria-valuemin="0" aria-valuemax="${totalDenom}">
-            <div class="bar-fill" style="width: ${widthPct.toFixed(1)}%; background: ${color};"></div>
-          </div>
-        </div>
-      `;
-    })
-    .join('');
 }
