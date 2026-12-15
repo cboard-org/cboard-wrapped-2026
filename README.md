@@ -33,7 +33,7 @@ cboard-wrapped-2026/
 │   ├── verify-dataset.mjs       # Independent invariant & cross-check verifier
 │   └── serve.mjs                # Zero-dependency local HTTP preview server
 ├── announcements/               # Draft posts for Discord, GitHub, and LinkedIn
-├── research/                    # Internal research & brand notes (not served publicly)
+├── research/                    # Design research and brand notes
 ├── METHODOLOGY.md               # Metric definitions, bot exclusions & limitations
 └── package.json                 # Zero runtime dependencies
 ```

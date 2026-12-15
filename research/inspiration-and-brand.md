@@ -1,6 +1,6 @@
 # Cboard Wrapped 2026 — Research & Brand Notes
 
-*Internal working notes — separate from the public-facing experience.*
+*Design research and brand notes behind the recap.*
 
 ## 1. 2025–2026 Year-in-Review Landscape & Lessons
 
