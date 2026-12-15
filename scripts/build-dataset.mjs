@@ -1172,7 +1172,7 @@ const greatestHits = [
   {
     id: 'better-late-than-never',
     award: 'Better Late Than Never',
-    subtitle: 'Oldest issue genuinely resolved by 2026 code',
+    subtitle: 'Oldest issue resolved by 2026 code',
     stat: `${iss707AgeDays.toLocaleString('en-US')} days`,
     statLabel: '6 years, 6 months from report to fix',
     title: 'OBZ backups finally preserve every tile image (#707)',
@@ -1374,7 +1374,7 @@ const dataset = {
       category: 'Assistive Access',
       title: 'Blink to Speak: Eye Control & Row Scanning',
       benefit:
-        'People who cannot use touchscreens or physical switches can now trigger switch scanning by blinking into a standard camera via MediaPipe Vision — including inside the Android, iOS, and Windows apps.',
+        'People who can’t use a touchscreen or physical switch can now pick symbols by blinking at an ordinary camera as Cboard scans through them, on web, Android, iOS, and Windows.',
       contributors: ['martinbedouret'],
       links: [
         { label: 'PR #2330', url: 'https://github.com/cboard-org/cboard/pull/2330' },
@@ -1388,7 +1388,7 @@ const dataset = {
       category: 'Offline Reliability',
       title: 'Boards & Symbols That Stay Available Offline',
       benefit:
-        'Migrated board storage from size-limited localStorage to IndexedDB (solving a 2.6-year quota issue), cached remote Global Symbols images on-device, and prevented slow or failed storage reads from wiping boards.',
+        'Boards are no longer limited by a small browser storage cap, Global Symbols images keep showing without internet, and a slow or failed storage read can no longer wipe someone’s boards.',
       contributors: ['RodriSanchez1', 'eturino', 'MikeFTV', 'shayc'],
       links: [
         { label: 'PR #2102', url: 'https://github.com/cboard-org/cboard/pull/2102' },
@@ -1402,7 +1402,7 @@ const dataset = {
       category: 'Privacy & Safety',
       title: 'Keeping Spoken Words Private',
       benefit:
-        'Stopped analytics events from transmitting the words AAC users choose and speak, and prevented third-party HTTP 403 errors from unexpectedly logging communicators out mid-session.',
+        'Analytics no longer include the words people speak with Cboard, and an error from another service can no longer sign someone out in the middle of a conversation.',
       contributors: ['shayc', 'pando-b'],
       links: [
         { label: 'PR #2658', url: 'https://github.com/cboard-org/cboard/pull/2658' },
@@ -1469,7 +1469,7 @@ const dataset = {
     milestones: [
       {
         title: 'Retired Enzyme & Snapshot Testing',
-        detail: 'Ported component tests to React Testing Library, removed Enzyme, react-test-renderer, and jest-mock-axios, and added ESLint rules enforcing real assertions.',
+        detail: 'Ported component tests to React Testing Library, removed Enzyme, react-test-renderer, and jest-mock-axios, and added ESLint rules enforcing meaningful assertions.',
         links: [
           { label: '#2578', url: 'https://github.com/cboard-org/cboard/pull/2578' },
           { label: '#2580', url: 'https://github.com/cboard-org/cboard/pull/2580' },
@@ -1496,7 +1496,7 @@ const dataset = {
       },
       {
         title: 'Deleted Dead Code & Stale Artifacts',
-        detail: 'Removed unused files, exports, scripts, stale root docs, no-op tests (-622 net lines in #2609), dead Board/API code (-252 net lines in #2677), and mongoose.',
+        detail: 'Removed unused files, exports, scripts, stale root docs, redundant tests (-622 net lines in #2609), dead Board/API code (-252 net lines in #2677), and mongoose.',
         links: [
           { label: '#2609', url: 'https://github.com/cboard-org/cboard/pull/2609' },
           { label: '#2677', url: 'https://github.com/cboard-org/cboard/pull/2677' },
@@ -1535,7 +1535,7 @@ const dataset = {
       },
       {
         id: 'q2',
-        question: 'How old was the oldest bug genuinely fixed by 2026 code?',
+        question: 'How old was the oldest bug fixed by 2026 code?',
         options: [
           { id: 'a', label: '1 year, 4 months (480 days)' },
           { id: 'b', label: '3 years, 2 months (1,150 days)' },
@@ -1571,7 +1571,7 @@ const dataset = {
           { id: 'd', label: '15 contributors' }
         ],
         correctId: 'c',
-        explanation: 'Nine external contributors landed their first-ever merged Cboard PR in 2026: @emjlinn, @eturino, @ctalegre, @TafsirFaiyaz, @pando-b, @Cat441, @MikeFTV, @1sh22, and @Subhadip-Paul2006!',
+        explanation: 'Nine contributors landed their first-ever merged Cboard PR in 2026: @emjlinn, @eturino, @ctalegre, @TafsirFaiyaz, @pando-b, @Cat441, @MikeFTV, @1sh22, and @Subhadip-Paul2006!',
         linkLabel: 'Jump to First-Time Class',
         linkUrl: '#recognition'
       }

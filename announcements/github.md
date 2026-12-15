@@ -20,7 +20,7 @@ We just published **Cboard Wrapped 2026** — a community recap celebrating the 
 ### Making Communication Better
 - **Eye Control (blink-as-switch)** and improved row scanning (`#2330`, `#2335`)
 - **Offline reliability:** IndexedDB migration (`#2102`), on-device remote symbol caching (`#2244`), and storage-read safeguards (`#2581`)
-- **Privacy:** stopped sending AAC users’ spoken words as analytics labels (`#2658`)
+- **Privacy:** analytics no longer include the words people speak with Cboard (`#2658`)
 - **Accessibility:** dark-mode guided tours (`#2435`), keyboard/ARIA fixes (`#2583`, `#2603`), and a 7-issue WCAG audit (`#2437`–`#2443`)
 
 ### Open-Source Health (Transparent CHAOSS Metrics)
