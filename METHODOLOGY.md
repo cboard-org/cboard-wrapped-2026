@@ -34,7 +34,7 @@ Every account active in 2026 was audited manually. Accounts with `type === 'Bot'
 
 ### Identity Resolution
 - Commits are matched to verified GitHub logins via GitHub’s commits API (`author.login`).
-- Five commits by `emjlinn` carried an unlinked local git email (`emjlin@elin`) and were mapped explicitly to `@emjlinn` (the author of PR `#2149`) so they are neither dropped nor double-counted.
+- GitHub returned no author login for five commits in [PR #2149](https://github.com/cboard-org/cboard/pull/2149). The builder credits those five commits to `@emjlinn` by their full commit IDs.
 
 ## 4. Metric Definitions
 

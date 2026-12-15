@@ -82,11 +82,14 @@ const BOT_LOGINS = new Set([
   'cboard-bot'
 ]);
 
-// Verified email-to-GitHub-login mapping for commits whose git email isn't linked on GitHub
-const EMAIL_TO_LOGIN = {
-  'emjlin@elin': 'emjlinn',
-  'emjlin@elin.': 'emjlinn'
-};
+// Only these five commits in cboard-org/cboard#2149 lacked a GitHub author login.
+const LOGIN_BY_COMMIT_SHA = new Map([
+  ['2e98b9f0f7c393620e8b3f1b6dde636439d51a49', 'emjlinn'],
+  ['c5ef5215f49a1caf8f9405a01635f10c52ef4bb7', 'emjlinn'],
+  ['1178ae08e969e7367b8cb47c20c94381c1d964cc', 'emjlinn'],
+  ['7747c95e2697f3c21bc60d624f1af6400044461b', 'emjlinn'],
+  ['526c64f18794d14d43ecdc53b13a015a7871a6ec', 'emjlinn']
+]);
 
 // Only use publicly visible merge or release activity for this grouping.
 const CORE_MAINTAINERS = new Set([
@@ -151,7 +154,7 @@ const commitsInWindow = localGit.commits
   .filter((c) => inWin(c.committerDate))
   .map((c) => {
     const gh = ghCommitBySha.get(c.sha);
-    const rawLogin = gh?.authorLogin || EMAIL_TO_LOGIN[c.authorEmail?.toLowerCase()] || null;
+    const rawLogin = gh?.authorLogin || LOGIN_BY_COMMIT_SHA.get(c.sha) || null;
     const rawType = gh?.authorType || null;
     const bot =
       isBot(rawLogin, rawType) ||
