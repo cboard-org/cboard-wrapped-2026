@@ -49,7 +49,7 @@ Every account active in 2026 was audited manually. Accounts with `type === 'Bot'
 | **PR change types & product areas** | Deterministic rule-based classification combining PR titles, conventional commit prefixes, labels, and changed file paths. **Change types** are mutually exclusive (sum = 212); **Product areas** are multi-label (a single PR can touch multiple areas). |
 | **CHAOSS Contributor Absence Factor** | Minimum number of distinct human contributors accounting for ≥50% of merged human PRs (1) or human commits (2). |
 | **CHAOSS Time to First Human Response** | Elapsed hours from item creation to the first comment, review, or merge event by a **different human** (strictly excluding bots and self-comments). Reported as medians and interquartile ranges (IQR) rather than means. |
-| **CHAOSS Peer Review Coverage** | Share of merged human PRs with at least one GitHub Review submitted by a different human (`28/212 = 13.2%`), reported alongside broader peer interaction (reviews, comments, or merges by another human: `15/15` for external merged PRs). |
+| **CHAOSS Peer Review Coverage** | Share of merged human PRs with at least one GitHub Review submitted by a different human (`28/212 = 13.2%`), reported alongside broader peer interaction (reviews, comments, or merges by another human: `15/15` for merged community PRs). |
 
 ## 5. Independent Verification
 
@@ -65,4 +65,4 @@ We deliberately omit lines-of-code rankings, commit-count leaderboards, individu
 2. **Fork counts:** GitHub’s REST forks endpoint returns only currently existing public forks; forks created and later deleted in 2026 are not observable.
 3. **GitHub Releases ≠ verified store rollouts:** The 10 GitHub releases represent tagged repository releases, not verified Google Play, App Store, or Microsoft Store rollout dates.
 4. **Off-GitHub community work:** Crowdin translation volume, Discord support, user advocacy, and speech-therapist feedback are vital to Cboard but live outside `cboard-org/cboard` GitHub data.
-5. **Core vs. external grouping:** Core maintainers (`shayc`, `martinbedouret`, `RodriSanchez1`, `tomivm`, `magush27`) are grouped by publicly visible merges and releases. This grouping does not imply employment.
+5. **Core vs. community grouping:** Core maintainers (`shayc`, `martinbedouret`, `RodriSanchez1`, `tomivm`, `magush27`) are grouped by publicly visible merges and releases. Everyone else is counted as a community contributor. This grouping does not imply employment.

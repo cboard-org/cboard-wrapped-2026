@@ -394,26 +394,26 @@ function renderHealth(data) {
     {
       tag: 'CHAOSS · Contributor Absence Factor',
       metric: `${ch.contributorAbsenceFactor.mergedHumanPrs.factor} person / ${ch.contributorAbsenceFactor.humanCommits.factor} people`,
-      title: 'High core concentration (50% threshold)',
-      body: `1 maintainer authored ${ch.contributorAbsenceFactor.mergedHumanPrs.top1SharePct}% of merged human PRs (2 people authored ${ch.contributorAbsenceFactor.humanCommits.top2SharePct}% of commits). External contributors authored ${ch.coreVsExternalMergedPrs.external}/${data.headline.humanPrsMerged} (${ch.coreVsExternalMergedPrs.externalSharePct}%) merged PRs, accelerating sharply in December.`
+      title: 'Work concentrated among a few people (50% threshold)',
+      body: `One person authored ${ch.contributorAbsenceFactor.mergedHumanPrs.top1SharePct}% of merged human PRs, and two people authored ${ch.contributorAbsenceFactor.humanCommits.top2SharePct}% of commits. Community contributors authored ${ch.coreVsExternalMergedPrs.externalSharePct}% of merged PRs (${ch.coreVsExternalMergedPrs.external} of ${data.headline.humanPrsMerged}), accelerating sharply in December.`
     },
     {
       tag: 'CHAOSS · Peer Review Coverage',
       metric: `${ch.peerReviewCoverage.withFormalPeerReviewPct}%`,
       title: `${ch.peerReviewCoverage.withFormalPeerReview} of ${ch.peerReviewCoverage.totalMergedHumanPrs} merged PRs formally reviewed`,
-      body: `All ${ch.peerReviewCoverage.externalAnyPeerInteraction}/${ch.peerReviewCoverage.externalTotal} merged external PRs were reviewed or merged by a core maintainer (${ch.peerReviewCoverage.externalFormalPeerReview} formal reviews), while many rapid core test/docs PRs in December were self-merged.`
+      body: `${ch.peerReviewCoverage.externalAnyPeerInteraction} of ${ch.peerReviewCoverage.externalTotal} merged community PRs got a review, comment, or merge from another person (${ch.peerReviewCoverage.externalFormalPeerReview} formal reviews). ${ch.peerReviewCoverage.coreTotal - ch.peerReviewCoverage.coreFormalPeerReview} of ${ch.peerReviewCoverage.coreTotal} core PRs, many of them small test and docs changes, merged without formal review.`
     },
     {
       tag: 'CHAOSS · Time to First Human Response (PRs)',
       metric: `${ch.timeToFirstHumanResponse.externalPrs.medianHours}h`,
-      title: 'Median response on external PRs (when answered)',
-      body: `Of ${ch.timeToFirstHumanResponse.externalPrs.total} external PRs opened in 2026, ${ch.timeToFirstHumanResponse.externalPrs.responded} received a human response, ${ch.timeToFirstHumanResponse.externalPrs.openWithoutResponse} remain open awaiting review, and ${ch.timeToFirstHumanResponse.externalPrs.closedWithoutResponse} closed without another human commenting.`
+      title: 'Median first response on community PRs (when answered)',
+      body: `Of ${ch.timeToFirstHumanResponse.externalPrs.total} community PRs opened in 2026, ${ch.timeToFirstHumanResponse.externalPrs.responded} received a human response, ${ch.timeToFirstHumanResponse.externalPrs.openWithoutResponse} remain open awaiting review, and ${ch.timeToFirstHumanResponse.externalPrs.closedWithoutResponse} closed without another human commenting.`
     },
     {
       tag: 'CHAOSS · PR Merge Speed',
       metric: `${ch.timeToMergeHours.allHuman.median}h`,
       title: `Median PR time to merge (IQR ${ch.timeToMergeHours.allHuman.p25}h – ${ch.timeToMergeHours.allHuman.p75}h)`,
-      body: `Core PRs merged quickly (median ${ch.timeToMergeHours.core.median}h across ${ch.timeToMergeHours.core.n} PRs); external PRs took a median of ${ch.timeToMergeHours.external.median}h across ${ch.timeToMergeHours.external.n} merged PRs.`
+      body: `Core PRs merged in a median of ${ch.timeToMergeHours.core.median}h (${ch.timeToMergeHours.core.n} PRs); community PRs in ${ch.timeToMergeHours.external.median}h (${ch.timeToMergeHours.external.n} PRs).`
     },
     {
       tag: 'CHAOSS · Issue Resolution & Response',
