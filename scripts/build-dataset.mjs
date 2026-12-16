@@ -1190,30 +1190,10 @@ const pr2159 = prDeepMap.get(2159);
 const pr2293 = prDeepMap.get(2293);
 const pr2244 = prDeepMap.get(2244);
 const pr2355 = prDeepMap.get(2355);
-const pr2644 = prDeepMap.get(2644);
-const pr2667 = prDeepMap.get(2667);
-const iss707 = issueDeepMap.get(707);
-const iss1004 = issueDeepMap.get(1004);
 const iss89 = issueDeepMap.get(89);
 
-const iss707AgeDays = Math.round((Date.parse(iss707.closedAt) - Date.parse(iss707.createdAt)) / 86400000);
-const iss1004AgeDays = Math.round((Date.parse(iss1004.closedAt) - Date.parse(iss1004.createdAt)) / 86400000);
 
 const greatestHits = [
-  {
-    id: 'better-late-than-never',
-    award: 'Patience Pays Off',
-    subtitle: 'Oldest issue closed in 2026',
-    stat: `${iss707AgeDays.toLocaleString('en-US')} days`,
-    statLabel: 'Open from May 2020 to December 2026',
-    title: 'OBZ backups keep every tile image (#707)',
-    description:
-      'Opened on May 31, 2020 and closed on Dec 15, 2026 by PR #2667: OpenBoard (.obz) backups now keep every image, with matching paths across web, iOS, and Android. Honorable mention: readable dark-mode guided tours (#1004, open 1,936 days), closed by first-time contributor @ctalegre.',
-    url: iss707.url,
-    secondaryUrl: pr2667.url,
-    secondaryLabel: 'View PR #2667',
-    accent: 'yellow'
-  },
   {
     id: 'hot-topic-pr',
     award: 'The Hot Topic',
@@ -1273,18 +1253,6 @@ const greatestHits = [
       'First-time contributor @eturino wanted Global Symbols pictures to work offline (#2243), then built full on-device media caching with @RodriSanchez1 and @shayc.',
     url: pr2244.url,
     accent: 'sky'
-  },
-  {
-    id: 'wait-why-mongoose',
-    award: 'Plot Twist of the Year',
-    subtitle: 'Unexpected dependency eviction',
-    stat: '−1 package',
-    statLabel: 'chore(deps): remove mongoose (#2644)',
-    title: 'Evicting MongoDB’s ODM from a client-side PWA',
-    description:
-      'In a single-line cleanup during December’s modernization pass, @shayc deleted mongoose — a Node.js MongoDB ODM — from Cboard’s browser application dependencies.',
-    url: pr2644.url,
-    accent: 'yellow'
   },
   {
     id: 'peak-starlight',
@@ -1526,8 +1494,8 @@ const dataset = {
         ]
       },
       {
-        title: 'Deleted Dead Code & Stale Artifacts',
-        detail: 'Removed unused files, exports, scripts, stale root docs, redundant tests (-622 net lines in #2609), dead Board/API code (-252 net lines in #2677), and mongoose.',
+        title: 'Cleaned Up Unused Code',
+        detail: 'Removed unused files, exports and scripts, retired older docs, consolidated tests, and trimmed dependencies the app no longer needs.',
         links: [
           { label: '#2609', url: 'https://github.com/cboard-org/cboard/pull/2609' },
           { label: '#2677', url: 'https://github.com/cboard-org/cboard/pull/2677' },
@@ -1566,31 +1534,31 @@ const dataset = {
       },
       {
         id: 'q2',
-        question: 'How long had the oldest issue closed in 2026 been open?',
+        question: 'Cboard’s new Eye Control lets people pick a symbol by…',
         options: [
-          { id: 'a', label: '1 year, 4 months (480 days)' },
-          { id: 'b', label: '3 years, 2 months (1,150 days)' },
-          { id: 'c', label: '6 years, 6 months (2,389 days)' },
-          { id: 'd', label: '8 years, 1 month (2,950 days)' }
+          { id: 'a', label: 'Nodding' },
+          { id: 'b', label: 'Blinking' },
+          { id: 'c', label: 'Raising an eyebrow' },
+          { id: 'd', label: 'Smiling' }
         ],
-        correctId: 'c',
-        explanation: 'Issue #707, about OBZ backups keeping every tile image, was opened on May 31, 2020 and closed on Dec 15, 2026 by PR #2667, 2,389 days later!',
-        linkLabel: 'View Issue #707',
-        linkUrl: 'https://github.com/cboard-org/cboard/issues/707'
+        correctId: 'b',
+        explanation: 'Blinking at an ordinary camera selects a symbol as Cboard scans through the board, on web, Android, iOS and Windows.',
+        linkLabel: 'View PR #2330',
+        linkUrl: 'https://github.com/cboard-org/cboard/pull/2330'
       },
       {
         id: 'q3',
-        question: 'Which surprising server-side package was evicted from Cboard’s frontend dependencies in a single-line PR?',
+        question: 'How many languages did volunteers proofread on Cboard’s 2017 translation thread this year?',
         options: [
-          { id: 'a', label: 'express' },
-          { id: 'b', label: 'mongoose' },
-          { id: 'c', label: 'pg (PostgreSQL client)' },
-          { id: 'd', label: 'redis' }
+          { id: 'a', label: '2 languages' },
+          { id: 'b', label: '3 languages' },
+          { id: 'c', label: '5 languages' },
+          { id: 'd', label: '8 languages' }
         ],
-        correctId: 'b',
-        explanation: 'PR #2644 deleted mongoose — MongoDB’s Node.js ODM — from the browser PWA’s package.json in a clean −1 line removal.',
-        linkLabel: 'View PR #2644',
-        linkUrl: 'https://github.com/cboard-org/cboard/pull/2644'
+        correctId: 'c',
+        explanation: 'Native speakers proofread Japanese, Hungarian, Arabic, Brazilian Portuguese and Italian on Crowdin, all from thread #89.',
+        linkLabel: 'View Issue #89',
+        linkUrl: 'https://github.com/cboard-org/cboard/issues/89'
       },
       {
         id: 'q4',

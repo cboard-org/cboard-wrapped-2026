@@ -159,9 +159,7 @@ function renderRhythm(data) {
     const monthName = new Date(`${r.monthly[idx].month}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
     // Distinct people can't be summed across months, so only show a share for countable metrics.
     if (metric === 'activeHumans') return `${monthName} was the busiest month, with ${fmt(peak)} active people.`;
-    const share = Math.round((peak / total) * 100);
-    if (share >= 50) return `${share === 50 ? 'Half' : `${share}%`} of the year’s ${metricNames[metric]} (${fmt(peak)} of ${fmt(total)}) came in ${monthName}.`;
-    return `${monthName} was the busiest month: ${fmt(peak)} of ${fmt(total)} ${metricNames[metric]} (${share}%).`;
+    return `${fmt(total)} ${metricNames[metric]} this year; ${monthName} was the busiest month.`;
   };
   const updateSubtitle = (metric) => {
     const peakLine = describePeak(metric);
@@ -320,7 +318,7 @@ function renderInvisibleWork(data) {
 function renderGreatestHits(data) {
   const grid = document.getElementById('hits-grid');
   const featured = new Set([
-    'better-late-than-never', 'nine-year-thread', 'small-but-mighty', 'community-breakthrough'
+    'team-effort', 'nine-year-thread', 'small-but-mighty', 'community-breakthrough'
   ]);
   grid.innerHTML = data.greatestHits
     .filter((hit) => featured.has(hit.id))
@@ -415,73 +413,6 @@ function renderQuiz(data) {
   });
 }
 
-function renderHealth(data) {
-  const ch = data.chaoss;
-  const grid = document.getElementById('health-grid');
-  const pr = ch.peerReviewCoverage;
-  const intro = document.getElementById('health-intro');
-  if (intro) {
-    intro.textContent = `These are the numbers maintainers watch to keep Cboard welcoming. ${
-      pr.externalAnyPeerInteraction === pr.externalTotal ? 'Every one' : `${pr.externalAnyPeerInteraction}`
-    } of the ${pr.externalTotal} community PRs merged in 2026 got a review, comment, or merge from another person. The rest show where we can do better in 2027.`;
-  }
-
-  const cards = [
-    {
-      tag: 'CHAOSS · Contributor Absence Factor',
-      metric: `${ch.contributorAbsenceFactor.mergedHumanPrs.factor} person / ${ch.contributorAbsenceFactor.humanCommits.factor} people`,
-      title: 'Work concentrated among a few people (50% threshold)',
-      body: `One person authored ${ch.contributorAbsenceFactor.mergedHumanPrs.top1SharePct}% of merged human PRs, and two people authored ${ch.contributorAbsenceFactor.humanCommits.top2SharePct}% of commits. Community contributors authored ${ch.coreVsExternalMergedPrs.externalSharePct}% of merged PRs (${ch.coreVsExternalMergedPrs.external} of ${data.headline.humanPrsMerged}), accelerating sharply in December.`
-    },
-    {
-      tag: 'CHAOSS · Peer Review Coverage',
-      metric: `${ch.peerReviewCoverage.withFormalPeerReviewPct}%`,
-      title: `${ch.peerReviewCoverage.withFormalPeerReview} of ${ch.peerReviewCoverage.totalMergedHumanPrs} merged PRs formally reviewed`,
-      body: `${ch.peerReviewCoverage.externalAnyPeerInteraction} of ${ch.peerReviewCoverage.externalTotal} merged community PRs got a review, comment, or merge from another person (${ch.peerReviewCoverage.externalFormalPeerReview} formal reviews). ${ch.peerReviewCoverage.coreTotal - ch.peerReviewCoverage.coreFormalPeerReview} of ${ch.peerReviewCoverage.coreTotal} core PRs, many of them small test and docs changes, merged without formal review.`
-    },
-    {
-      tag: 'CHAOSS · Time to First Human Response (PRs)',
-      metric: `${ch.timeToFirstHumanResponse.externalPrs.medianHours}h`,
-      title: 'Median first response on community PRs (when answered)',
-      body: `Of ${ch.timeToFirstHumanResponse.externalPrs.total} community PRs opened in 2026, ${ch.timeToFirstHumanResponse.externalPrs.responded} received a human response, ${ch.timeToFirstHumanResponse.externalPrs.openWithoutResponse} remain open awaiting review, and ${ch.timeToFirstHumanResponse.externalPrs.closedWithoutResponse} closed without another human commenting.`
-    },
-    {
-      tag: 'CHAOSS · PR Merge Speed',
-      metric: `${ch.timeToMergeHours.allHuman.median}h`,
-      title: `Median PR time to merge (IQR ${ch.timeToMergeHours.allHuman.p25}h – ${ch.timeToMergeHours.allHuman.p75}h)`,
-      body: `Core PRs merged in a median of ${ch.timeToMergeHours.core.median}h (${ch.timeToMergeHours.core.n} PRs); community PRs in ${ch.timeToMergeHours.external.median}h (${ch.timeToMergeHours.external.n} PRs).`
-    },
-    {
-      tag: 'CHAOSS · Issue Resolution & Response',
-      metric: `${ch.issueResolutionDays.allResolvedBy2026Work.median} days`,
-      title: 'Median resolution duration (2026 resolved issues)',
-      body: `${ch.issueResolutionDays.openedAndResolvedIn2026.median} days for issues both opened and resolved in 2026. Across ${ch.timeToFirstHumanResponse.allHumanIssues.total} issues opened, ${ch.timeToFirstHumanResponse.allHumanIssues.responded} received a comment from another human (median ${Math.round(ch.timeToFirstHumanResponse.allHumanIssues.medianHours / 24 * 10) / 10} days).`
-    },
-    {
-      tag: 'CHAOSS · Open Backlog Trend',
-      metric: `${ch.backlog.issues.startOfYear} → ${ch.backlog.issues.atCutoff}`,
-      title: `Open issues (+${ch.backlog.issues.netChange}) · Open PRs ${ch.backlog.pullRequests.startOfYear} → ${ch.backlog.pullRequests.atCutoff}`,
-      body: `Open issues rose by ${ch.backlog.issues.netChange} over the window (including systematic accessibility and engineering-health tracking issues opened in Nov–Dec).`
-    }
-  ];
-
-  // Lead with how newcomers were received, then the harder numbers.
-  const order = [2, 3, 1, 0, 4, 5];
-  grid.innerHTML = order
-    .map((i) => cards[i])
-    .map(
-      (c) => `
-      <article class="health-card">
-        <span class="health-tag">${escapeHtml(c.tag)}</span>
-        <div class="health-metric">${escapeHtml(c.metric)}</div>
-        <h3>${escapeHtml(c.title)}</h3>
-        <p>${escapeHtml(c.body)}</p>
-      </article>
-    `
-    )
-    .join('');
-}
-
 function initShareStudio(data) {
   const canvas = document.getElementById('community-share-canvas');
   const formatTabs = document.getElementById('share-format-tabs');
@@ -545,7 +476,6 @@ async function boot() {
     renderRhythm(data);
     renderInvisibleWork(data);
     renderQuiz(data);
-    renderHealth(data);
 
     let story = null;
     const selectContributor = initPersonalWrapped(data, { onPlayStory: (login) => story?.open(login) });

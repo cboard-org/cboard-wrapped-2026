@@ -178,11 +178,10 @@ export function renderCommunityShareCard(canvas, data, format = 'landscape') {
 
   // Four AAC Folder Stat Tiles
   const tc = data.invisibleWork?.treeComparison?.unitTestFiles;
-  const oldestHit = data.greatestHits?.[0];
   const tiles = [
     { num: String(h.uniqueHumanContributors), label: 'Contributors', sub: `${h.firstTimeContributors} first-time · ${h.firstEverMergedPrContributors} first PRs merged`, fill: '#BBDEFB' },
     { num: String(h.humanPrsMerged), label: 'PRs Merged', sub: `${h.humanCommits.toLocaleString('en-US')} commits on master`, fill: '#FFF176' },
-    { num: String(h.issuesResolvedBy2026Work), label: 'Issues Resolved', sub: oldestHit ? `Oldest closed: ${oldestHit.stat} old` : `${h.issuesClosed} closed total`, fill: '#E1C6FF' },
+    { num: String(h.issuesResolvedBy2026Work), label: 'Issues Resolved', sub: `${h.humanReviews} code reviews`, fill: '#E1C6FF' },
     { num: String(h.releasesPublished), label: 'GitHub Releases', sub: `+${h.newStars} stars · ${tc ? `${tc.baseline} → ${tc.cutoff} unit tests` : `${h.humanReviews} reviews`}`, fill: '#B9F0C5' }
   ];
 
@@ -263,7 +262,7 @@ export function renderCommunityShareCard(canvas, data, format = 'landscape') {
 
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '700 17px "Plus Jakarta Sans", -apple-system, sans-serif';
-    ctx.fillText('Eye Control (blink-as-switch)  ·  Offline Symbol Cache  ·  React Testing Library  ·  Privacy-First Analytics', pad + 22, footY + 34);
+    ctx.fillText('Eye Control (blink-as-switch)  ·  Offline Symbols  ·  PIN Lock  ·  Board Dashboard', pad + 22, footY + 34);
   }
 }
 
@@ -390,7 +389,7 @@ export function buildMarkdownSummary(data) {
     `- **${h.uniqueHumanContributors}** unique contributors (**${h.firstTimeContributors}** first-time, **${h.returningContributors}** returning)`,
     `- **${h.firstEverMergedPrContributors}** contributors earned their **first-ever merged Cboard PR**`,
     `- **${h.humanPrsMerged}** pull requests merged (**${h.humanCommits.toLocaleString('en-US')}** commits on \`master\`)`,
-    `- **${h.issuesResolvedBy2026Work}** issues resolved by 2026 work (including **#707**, open since **2020**!)`,
+    `- **${h.issuesResolvedBy2026Work}** issues resolved by 2026 work`,
     `- **${h.humanReviews}** code reviews and **${h.humanCommentsTotal}** comments`,
     `- **${h.releasesPublished}** GitHub releases (\`1.38.4\` → \`1.42.5\`) and **+${h.newStars}** new GitHub stars`,
     `- Unit test files grew **75 → 114 (+52%)** as Enzyme was retired for React Testing Library`,

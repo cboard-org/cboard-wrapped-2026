@@ -14,7 +14,7 @@ Cboard turns 10 in February 2027. Before then, we put together a recap of what o
 - **Eye Control:** people can now select symbols by blinking at an ordinary camera, on web, Android, iOS and Windows
 - **Offline:** boards can grow beyond the browser's small storage limit, and symbol pictures stay available without an internet connection
 - **Privacy and backups:** analytics leave out the words people speak, and OpenBoard (.obz) backups now keep every image
-- **Behind the scenes:** a modernized test suite (+52% unit test files), Node 26 LTS, and published community health metrics for 2027 planning
+- **Behind the scenes:** a modernized test suite (+52% unit test files) and an upgrade to Node 26 LTS
 
 Thank you to everyone who wrote code, reviewed, reported issues or proofread translations this year.
 

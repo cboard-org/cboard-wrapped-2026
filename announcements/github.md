@@ -15,7 +15,7 @@ Bot activity is excluded from all numbers.
 - **71 people** took part, through code, reviews, issues, comments and translation proofreading
 - **9 contributors** had their **first Cboard PR merged**
 - **212 PRs merged** across **948 commits** on `master`
-- **102 issues resolved by 2026 work**, including **#707** (OBZ backup image paths), open since May 2020
+- **102 issues resolved by 2026 work**, including OBZ backups that now keep every tile image (`#2667`)
 - **150 code reviews**, **518 comments**, **10 GitHub releases** (`1.38.4` → `1.42.5`) and **+51 new stars**
 - **Engineering:** moved component tests from Enzyme to React Testing Library, grew unit test files from **75 to 114**, switched from Yarn v1 to npm on Node 26 LTS, and removed unused dependencies
 
@@ -25,8 +25,8 @@ Bot activity is excluded from all numbers.
 - **Privacy:** privacy-safe analytics event labels (`#2658`)
 - **Accessibility:** readable dark-mode guided tours (`#2435`), keyboard and ARIA improvements (`#2583`, `#2603`), and seven WCAG improvements planned for 2027 (`#2437`–`#2443`)
 
-### Community health
-The report includes CHAOSS community health metrics for maintainers. The main takeaway: reviewing incoming community PRs faster is where we can do the most for new contributors before Cboard's 10th anniversary on **February 10, 2027**. If you'd like to help with triage and reviews, we'd welcome it.
+### Want to help?
+Reviewing and testing community pull requests is one of the most useful things you can do before Cboard's 10th anniversary on **February 10, 2027**. Good first issues and the contributing guide are linked at the end of the report.
 
 ### Your 2026 recap
 If you took part in `cboard-org/cboard` in 2026, through code, reviews, issues or proofreading on `#89`, select your GitHub username in the report to see and download your own recap card.

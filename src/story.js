@@ -12,7 +12,6 @@ import { downloadCanvasPng, personalStats, renderPersonalShareCard } from './sha
 
 const DURATION = 6500;
 const HOLD_MS = 220;
-const MONTH_SHORT = ['J', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'];
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt = (n) => Number(n).toLocaleString('en-US');
@@ -30,15 +29,8 @@ function countUp(n) {
 
 function communitySlides(data) {
   const h = data.headline;
-  const monthly = data.rhythm.monthly;
-  const merged = monthly.map((m) => m.prsMerged);
-  const peak = Math.max(...merged);
-  const peakIdx = merged.indexOf(peak);
-  const totalMerged = merged.reduce((a, b) => a + b, 0);
-  const peakMonth = new Date(`${monthly[peakIdx].month}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
-  const peakShare = Math.round((peak / totalMerged) * 100);
   const mission = data.missionHighlights[0];
-  const oldBug = data.greatestHits.find((g) => g.id === 'better-late-than-never');
+  const translators = data.greatestHits.find((g) => g.id === 'nine-year-thread');
   const firsts = data.recognition.firstEverMergedPrClass;
   const end = new Date(data.meta.windowEndUtc).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
@@ -69,15 +61,7 @@ function communitySlides(data) {
       html: `
         <p class="story-mega">${countUp(h.humanPrsMerged)}</p>
         <p class="story-lead">pull requests merged.</p>
-        <div class="story-bars" aria-hidden="true">
-          ${merged
-            .map(
-              (v, i) => `<span class="story-bar${i === peakIdx ? ' is-peak' : ''}" style="--h:${Math.max(4, Math.round((v / peak) * 100))}%">
-                <span class="story-bar-label">${MONTH_SHORT[i]}</span></span>`
-            )
-            .join('')}
-        </div>
-        <p class="story-note">${peakShare >= 50 ? 'Half of them' : `${peakShare}% of them`} landed in ${escapeHtml(peakMonth)}.</p>`
+        <p class="story-note">Across ${fmt(h.releasesPublished)} releases.</p>`
     },
     mission && {
       tone: 'lavender',
@@ -88,13 +72,14 @@ function communitySlides(data) {
         <p class="story-body">${escapeHtml(mission.benefit)}</p>
         <p class="story-meta">Thanks to ${mission.contributors.map((u) => `@${escapeHtml(u)}`).join(', ')}</p>`
     },
-    oldBug && {
+    translators && {
       tone: 'dark',
-      label: 'Oldest issue closed',
+      label: 'Translators',
       html: `
-        <p class="story-mega story-accent">${escapeHtml(oldBug.stat)}</p>
-        <p class="story-lead">${escapeHtml(oldBug.statLabel)}.</p>
-        <p class="story-body">${escapeHtml(oldBug.title)}</p>`
+        <p class="story-kicker">Volunteers</p>
+        <p class="story-mega story-accent">5 languages</p>
+        <p class="story-lead">proofread by native speakers on a translation thread from 2017.</p>
+        <p class="story-body">Japanese, Hungarian, Arabic, Brazilian Portuguese and Italian.</p>`
     },
     firsts.length && {
       tone: 'green',
