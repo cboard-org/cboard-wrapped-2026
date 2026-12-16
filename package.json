@@ -1,0 +1,20 @@
+{
+  "name": "cboard-wrapped-2026",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cboard Wrapped 2026 — A Year in Open Source. Standalone static community recap for cboard-org/cboard.",
+  "scripts": {
+    "extract": "node scripts/extract-raw.mjs",
+    "build-data": "node scripts/build-dataset.mjs",
+    "verify": "node scripts/verify-dataset.mjs",
+    "verify:live": "node scripts/verify-dataset.mjs --live",
+    "refresh": "node scripts/extract-raw.mjs && node scripts/build-dataset.mjs && node scripts/verify-dataset.mjs",
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/verify-dataset.mjs",
+    "og-image": "node scripts/og-image.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

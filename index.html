@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cboard Wrapped 2026 — A Year in Open Source</title>
+    <meta
+      name="description"
+      content="Cboard Wrapped 2026: the people, milestones and assistive-technology improvements of cboard-org/cboard in 2026."
+    />
+    <meta property="og:title" content="Cboard Wrapped 2026 — A Year in Open Source" />
+    <meta
+      property="og:description"
+      content="Cboard's 2026 open-source recap: 71 contributors and 212 PRs merged. New this year: blink to speak, symbols that work offline, and boards across devices."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cboard-org.github.io/cboard-wrapped-2026/" />
+    <meta property="og:site_name" content="Cboard" />
+    <meta property="og:image" content="https://cboard-org.github.io/cboard-wrapped-2026/assets/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cboard Wrapped 2026: 71 contributors, 212 PRs merged, 948 commits and 10 releases." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cboard Wrapped 2026 — A Year in Open Source" />
+    <meta name="twitter:description" content="Cboard's 2026 recap: 71 contributors and 212 PRs merged. New this year: blink to speak, symbols that work offline, and boards across devices." />
+    <meta name="twitter:image" content="https://cboard-org.github.io/cboard-wrapped-2026/assets/og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- AAC Utterance-Strip Inspired Sticky Navigation -->
+    <header class="utterance-header" id="top">
+      <div class="utterance-inner">
+        <a class="brand-lockup" href="#top" aria-label="Cboard Wrapped 2026 home" data-header-title>
+          <span class="brand-title" aria-hidden="true">Cboard Wrapped <span class="brand-year">2026</span></span>
+        </a>
+
+        <nav class="chapter-nav" aria-label="Story chapters">
+          <ul class="chapter-nav-list">
+            <li><a href="#trivia" class="chapter-pill">Quiz</a></li>
+            <li><a href="#mission" class="chapter-pill">What’s new</a></li>
+            <li><a href="#hits" class="chapter-pill">Stories</a></li>
+            <li><a href="#under-the-hood" class="chapter-pill">Under the hood</a></li>
+            <li><a href="#recognition" class="chapter-pill">People</a></li>
+            <li class="recap-link"><a href="#personal" class="chapter-pill">Your recap</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-pill-btn"
+            aria-label="Switch to dark theme"
+          >
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- Loading / Error Banner -->
+      <div id="app-status" class="app-status" role="status" aria-live="polite">
+        Loading Cboard Wrapped 2026 dataset…
+      </div>
+
+      <!-- Hero -->
+      <section class="hero-band" aria-labelledby="hero-heading">
+        <div class="hero-grid-bg" aria-hidden="true"></div>
+        <div class="container hero-inner">
+          <div class="hero-split">
+            <div class="hero-copy">
+              <h1 id="hero-heading" class="hero-title">
+                Cboard Wrapped <span class="hero-year">2026</span>
+              </h1>
+              <p class="hero-lead">A year of open-source contributions helping people communicate through symbols and a spoken voice.</p>
+              <ul class="hero-stats" id="hero-stats" aria-label="2026 at a glance"></ul>
+
+              <div class="hero-cta-row">
+                <button type="button" class="btn btn--primary btn-play" data-play-story>Play our 2026 story</button>
+                <a href="#personal" class="btn btn--ghost-light">Find your recap</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="trivia" class="chapter chapter--tinted" aria-labelledby="trivia-heading">
+        <div class="container">
+          <div class="quiz-header-row">
+            <div>
+              <h2 id="trivia-heading">Take a guess</h2>
+              <p class="viz-subtitle">Four questions. A few surprises.</p>
+            </div>
+            <span class="quiz-score-pill" id="quiz-score" aria-live="polite">0 of 4 answered</span>
+          </div>
+          <div class="quiz-grid" id="quiz-grid"></div>
+        </div>
+      </section>
+
+      <section id="mission" class="chapter" aria-labelledby="mission-heading">
+        <div class="container">
+          <div class="chapter-header">
+            <h2 id="mission-heading">What’s new</h2>
+          </div>
+
+          <div class="mission-grid" id="mission-grid"></div>
+        </div>
+      </section>
+
+      <section id="hits" class="chapter chapter--tinted" aria-labelledby="hits-heading">
+        <div class="container">
+          <div class="chapter-header">
+            <h2 id="hits-heading">Greatest hits</h2>
+          </div>
+
+          <div class="hits-grid" id="hits-grid"></div>
+        </div>
+      </section>
+
+      <section id="rhythm" class="chapter" aria-labelledby="rhythm-heading">
+        <div class="container">
+          <div class="viz-card-header">
+            <div>
+              <h2 id="rhythm-heading">The year in numbers</h2>
+              <p class="viz-subtitle" id="monthly-chart-subtitle"></p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Select monthly metric" id="monthly-metric-tabs">
+              <button type="button" class="seg-btn is-active" data-metric="activeHumans" aria-pressed="true">Active people</button>
+              <button type="button" class="seg-btn" data-metric="prsMerged" aria-pressed="false">Merged PRs</button>
+              <button type="button" class="seg-btn" data-metric="reviews" aria-pressed="false">Reviews</button>
+              <button type="button" class="seg-btn" data-metric="stars" aria-pressed="false">New stars</button>
+            </div>
+          </div>
+          <div class="monthly-chart-wrap" id="monthly-chart-wrap"></div>
+          <p class="chart-footnote" id="monthly-chart-footnote"></p>
+
+          <details class="a11y-table-disclosure">
+            <summary>Monthly data and releases</summary>
+            <div class="releases-rail" id="releases-rail"></div>
+            <div class="table-scroll" id="monthly-data-table"></div>
+          </details>
+          <details class="a11y-table-disclosure">
+            <summary>Community activity calendar</summary>
+            <div class="viz-card-header">
+              <p class="viz-subtitle" id="calendar-help">Use ↑ and ↓ to move by day, ← and → to move by week.</p>
+              <div class="heatmap-legend" role="group" aria-label="Activity intensity legend">
+                <span class="legend-label">Quiet</span>
+                <span class="hm-cell hm-l0" aria-hidden="true"></span>
+                <span class="hm-cell hm-l1" aria-hidden="true"></span>
+                <span class="hm-cell hm-l2" aria-hidden="true"></span>
+                <span class="hm-cell hm-l3" aria-hidden="true"></span>
+                <span class="hm-cell hm-l4" aria-hidden="true"></span>
+                <span class="legend-label">High</span>
+              </div>
+            </div>
+
+            <div class="heatmap-inspector" id="heatmap-inspector" aria-live="polite">
+              Select a day to see its activity.
+            </div>
+
+            <div class="heatmap-scroll">
+              <div class="heatmap-grid" id="heatmap-grid" role="region" aria-label="Daily activity in 2026" aria-describedby="calendar-help"></div>
+            </div>
+
+            <details class="a11y-table-disclosure">
+              <summary>Most active days</summary>
+              <div class="table-scroll" id="heatmap-summary-table"></div>
+            </details>
+          </details>
+        </div>
+      </section>
+
+      <section id="under-the-hood" class="chapter chapter--tinted" aria-labelledby="under-heading">
+        <div class="container">
+          <div class="chapter-header">
+            <h2 id="under-heading">Under the hood</h2>
+            <p class="viz-subtitle">The work that makes everything else safe to ship.</p>
+          </div>
+          <div class="before-after-grid" id="before-after-grid"></div>
+          <div class="milestones-grid" id="invisible-milestones"></div>
+          <details class="a11y-table-disclosure">
+            <summary>Dependency changes</summary>
+            <div class="deps-panel surface-card" id="deps-panel"></div>
+          </details>
+        </div>
+      </section>
+
+      <section id="recognition" class="chapter" aria-labelledby="recognition-heading">
+        <div class="container">
+          <div class="chapter-header">
+            <h2 id="recognition-heading">The people behind 2026</h2>
+          </div>
+          <div class="core-team-showcase">
+            <h3>Core maintainers</h3>
+            <div class="core-team-grid" id="core-team-grid"></div>
+          </div>
+          <div class="first-pr-showcase">
+            <h3>First-time PR contributors (<span id="first-pr-count"></span>)</h3>
+            <p class="viz-subtitle first-pr-lead" id="first-pr-lead"></p>
+            <div class="first-pr-grid" id="first-pr-grid"></div>
+          </div>
+
+          <details class="a11y-table-disclosure" id="contributor-wall-section">
+            <summary><span>Everyone who contributed (<span id="wall-total"></span>)</span></summary>
+            <div class="wall-header">
+              <p>Choose anyone to see their recap.</p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter contributor wall by participation type" id="wall-filters">
+              <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-filter="prs" aria-pressed="false">Pull requests</button>
+              <button type="button" class="filter-pill" data-filter="review" aria-pressed="false">Reviews</button>
+              <button type="button" class="filter-pill" data-filter="issues" aria-pressed="false">Issues</button>
+              <button type="button" class="filter-pill" data-filter="translations" aria-pressed="false">Translations</button>
+              <button type="button" class="filter-pill" data-filter="comments" aria-pressed="false">Comments</button>
+            </div>
+
+            <p class="sr-only" id="wall-count-status" aria-live="polite"></p>
+            <div class="contributor-wall" id="contributor-wall"></div>
+          </details>
+        </div>
+      </section>
+
+      <section id="personal" class="chapter chapter--tinted" aria-labelledby="personal-heading">
+        <div class="container">
+          <div class="chapter-header">
+            <h2 id="personal-heading">Find your 2026 recap</h2>
+            <p class="viz-subtitle personal-lead">Every contribution counts, from a single comment to a hundred PRs.</p>
+          </div>
+          <div class="picker-field">
+            <label for="contributor-search" class="sr-only">Search by GitHub username</label>
+            <div class="combo">
+              <svg class="combo-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <input
+                type="text"
+                id="contributor-search"
+                class="text-input"
+                placeholder="Search by GitHub username…"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="contributor-results"
+                aria-describedby="contributor-search-status"
+              />
+              <ul id="contributor-results" class="combo-list" role="listbox" aria-label="Matching contributors" hidden></ul>
+            </div>
+            <p id="contributor-search-status" class="sr-only" aria-live="polite"></p>
+          </div>
+          <div id="personal-recap-card" class="personal-card-host"></div>
+        </div>
+      </section>
+
+
+
+
+
+
+      <section class="anniversary-band" aria-labelledby="anniversary-heading">
+        <div class="container anniversary-inner">
+          <p class="anniversary-date"><time datetime="2027-02-10">February 10, 2027</time></p>
+          <h2 id="anniversary-heading">Cboard turns&nbsp;10</h2>
+          <p class="anniversary-lead">
+            Ten years of open source, built together.
+          </p>
+          <p class="anniversary-thanks">Thank you for helping people be heard.</p>
+          <svg class="anniversary-heart" viewBox="0 0 24 24" width="46" height="46" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-links">
+        <a href="https://www.cboard.io">Cboard ↗</a>
+        <a href="https://github.com/cboard-org/cboard">GitHub ↗</a>
+        <a href="https://github.com/cboard-org/cboard-wrapped-2026/blob/main/METHODOLOGY.md">About the data ↗</a>
+        <span class="footer-cutoff" id="data-cutoff">Data through Dec 15, 2026</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
