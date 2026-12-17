@@ -1,5 +1,5 @@
 /**
- * Community Recognition, 71-Contributor Wall, and Personal Contributor Wrapped.
+ * Community Recognition, Contributor Wall, and Personal Contributor Wrapped.
  * Inclusive of both heavy code maintainers and single-comment translators / issue reporters.
  */
 
@@ -67,12 +67,13 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
   const wave = data.greatestHits.find((h) => h.id === 'newcomer-wave');
   if (leadEl) {
     const n = data.recognition.firstEverMergedPrClass.length;
-    const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+    const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+      'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
     const say = (k) => words[k] || String(k);
-    const waveCount = wave ? Number.parseInt(wave.stat, 10) : 0;
+    const waveCount = wave?.newcomers || 0;
     const people = n === 1 ? 'person' : 'people';
     leadEl.textContent = waveCount
-      ? `${say(n)[0].toUpperCase()}${say(n).slice(1)} ${people} got their first Cboard PR merged in 2026, ${say(waveCount)} of them in the last four days.`
+      ? `${say(n)[0].toUpperCase()}${say(n).slice(1)} ${people} got their first Cboard PR merged in 2026, ${say(waveCount)} of them in ${say(wave.days)} days in December.`
       : `${say(n)[0].toUpperCase()}${say(n).slice(1)} ${people} got their first Cboard PR merged in 2026.`;
   }
 

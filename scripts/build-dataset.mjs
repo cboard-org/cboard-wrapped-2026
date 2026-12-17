@@ -101,17 +101,21 @@ const CORE_MAINTAINERS = new Set([
   'magush27'
 ]);
 
-// Issues closed with stateReason=COMPLETED during the Dec 11, 2026 backlog triage
-// whose closing comments explicitly document that they had already been resolved in prior years (2020-2025).
+// Issues closed with stateReason=COMPLETED during the Dec 11 and Dec 17, 2026 backlog triage
+// whose closing comments explicitly document that they had already been resolved in prior years (2019-2025).
 const HISTORICAL_HOUSEKEEPING_ISSUES = new Set([
+  950,  // Hash routing (2019) avoids the reload 404
   758,  // Done in #757 (2020)
   1296, // Norwegian already in app
   1337, // Shipped in #1348 (2023)
+  1420, // Fixed by #1570 (2023)
   1461, // Moved to Firebase plugin in 2023
+  1508, // Cordova env vars and debug build via craco (2024)
   1579, // Macedonian RHVoice already on Google Play
   1580, // Macedonian voice already downloadable in Settings
   1810, // Fixed by #1831 (2025)
-  1843  // Rebuilt dialog already has clear button
+  1843, // Rebuilt dialog already has clear button
+  2001  // ElevenLabs voices shipped in 2025 (#2015-#2046)
 ]);
 
 function isBot(login, type) {
@@ -655,7 +659,7 @@ let curStreakStart = null;
 let maxStreakStart = null;
 let maxStreakEnd = null;
 
-for (let dt = new Date('2026-01-01T00:00:00Z'); dt <= new Date('2026-12-15T00:00:00Z'); dt.setUTCDate(dt.getUTCDate() + 1)) {
+for (let dt = new Date('2026-01-01T00:00:00Z'); dt.toISOString().slice(0, 10) <= END_ISO.slice(0, 10); dt.setUTCDate(dt.getUTCDate() + 1)) {
   const key = dt.toISOString().slice(0, 10);
   const entry = dailyMap.get(key) || { date: key, total: 0, commits: 0, prs: 0, issues: 0, reviews: 0, comments: 0 };
   calendarDays.push(entry);
@@ -1241,15 +1245,20 @@ const waveFirstDay = toUtcDay(wavePrs[0].mergedAt);
 const waveLastDay = toUtcDay(wavePrs[wavePrs.length - 1].mergedAt);
 const waveDays = Math.round((Date.parse(waveLastDay) - Date.parse(waveFirstDay)) / 86400000) + 1;
 const fmtDay = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-if (waveAuthors.length !== 6 || !waveAuthors.includes('MikeFTV')) {
-  throw new Error(`Newcomer wave copy assumes 6 authors incl. MikeFTV; got ${waveAuthors.join(', ')}`);
+// The description below names what these PRs improved; re-check it if the authors change.
+const expectedWaveAuthors = [
+  'pando-b', 'TafsirFaiyaz', 'Cat441', 'MikeFTV', '1sh22', 'Subhadip-Paul2006',
+  'Puneet-S16', 'pranaykhodade1922-dot', 'slvs26', 'Basheer009', 'kalongol', 'jay23606'
+];
+if (waveAuthors.length !== expectedWaveAuthors.length || !expectedWaveAuthors.every((a) => waveAuthors.includes(a))) {
+  throw new Error(`Newcomer wave copy assumes ${expectedWaveAuthors.join(', ')}; got ${waveAuthors.join(', ')}`);
 }
 // GitHub ANDs repeated author: filters, so group them with OR.
 const waveSearchUrl =
   `https://github.com/cboard-org/cboard/pulls?q=${encodeURIComponent(
     `is:pr is:merged merged:${waveFirstDay}..${waveLastDay} (${waveAuthors.map((a) => `author:${a}`).join(' OR ')})`
   )}`;
-const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 const capWord = (n) => { const w = numberWords[n] || String(n); return w[0].toUpperCase() + w.slice(1); };
 
 const greatestHits = [
@@ -1261,7 +1270,9 @@ const greatestHits = [
     statLabel: `${wavePrs.length} merged PRs · ${fmtDay(waveFirstDay)}–${fmtDay(waveLastDay).replace(/^[A-Za-z]+ /, '')}`,
     title: `${capWord(waveAuthors.length)} new contributors in ${numberWords[waveDays] || waveDays} days`,
     description:
-      `${waveAuthors.map((a) => '@' + a).join(', ').replace(/, ([^,]*)$/, ' and $1')} landed their first Cboard PRs in just ${numberWords[waveDays] || waveDays} days, improving saving, sign-in, symbol downloads and printing.`,
+      `${waveAuthors.map((a) => '@' + a).join(', ').replace(/, ([^,]*)$/, ' and $1')} landed their first Cboard PRs in just ${numberWords[waveDays] || waveDays} days, improving saving, sign-in, symbol downloads, printing, board import, export and deletion, right-to-left layouts, search privacy and the Windows app.`,
+    newcomers: waveAuthors.length,
+    days: waveDays,
     url: waveSearchUrl,
     primaryLabel: 'See their PRs',
     // Not shown on the hit; it marks #2581 as @MikeFTV's recap highlight.
@@ -1631,12 +1642,12 @@ const dataset = {
         question: 'How many people got their first Cboard PR merged in 2026?',
         options: [
           { id: 'a', label: '3 people' },
-          { id: 'b', label: '6 people' },
-          { id: 'c', label: '9 people' },
-          { id: 'd', label: '15 people' }
+          { id: 'b', label: '9 people' },
+          { id: 'c', label: `${firstEverMergedPrClass.length} people` },
+          { id: 'd', label: '24 people' }
         ],
         correctId: 'c',
-        explanation: 'Nine people got their first Cboard PR merged in 2026.',
+        explanation: `${capWord(firstEverMergedPrClass.length)} people got their first Cboard PR merged in 2026.`,
         linkLabel: 'See the first merged PRs',
         linkUrl: '#recognition'
       }

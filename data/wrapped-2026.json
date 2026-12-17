@@ -9,60 +9,60 @@
     "tenthAnniversaryDate": "2027-02-10",
     "year": 2026,
     "windowStartUtc": "2026-01-01T00:00:00Z",
-    "windowEndUtc": "2026-12-15T15:57:00Z",
-    "extractedAtUtc": "2026-12-15T15:57:00Z",
+    "windowEndUtc": "2026-12-17T14:37:23Z",
+    "extractedAtUtc": "2026-12-17T14:37:23Z",
     "isYearToDate": true,
-    "daysInWindow": 349,
+    "daysInWindow": 351,
     "defaultBranch": "master",
-    "snapshotCommitSha": "374eb84edd427916b311fc5f227f0558ae998517",
+    "snapshotCommitSha": "e876aa0f14b909878ef6924a760a167c27bf6ac2",
     "baselineCommitSha": "3b2dcfeca5fd24e3eb0be5222906820e9b52530e",
     "license": "GPL-3.0"
   },
   "headline": {
-    "uniqueHumanContributors": 71,
-    "firstTimeContributors": 65,
+    "uniqueHumanContributors": 79,
+    "firstTimeContributors": 73,
     "returningContributors": 6,
-    "firstEverMergedPrContributors": 9,
-    "uniqueCodeAuthors": 14,
+    "firstEverMergedPrContributors": 15,
+    "uniqueCodeAuthors": 20,
     "uniqueReviewers": 5,
-    "uniqueIssueReporters": 14,
-    "multiRoleContributors": 33,
-    "humanPrsOpened": 314,
-    "humanPrsMerged": 212,
-    "humanCommits": 948,
-    "humanNonMergeCommits": 801,
-    "issuesOpened": 196,
-    "issuesClosed": 135,
-    "issuesResolvedBy2026Work": 102,
-    "issuesHistoricalHousekeeping": 8,
-    "issuesClosedNotPlannedOrDuplicate": 25,
-    "humanReviews": 86,
-    "humanCommentsTotal": 518,
-    "humanIssueComments": 215,
-    "humanPrComments": 150,
+    "uniqueIssueReporters": 15,
+    "multiRoleContributors": 36,
+    "humanPrsOpened": 337,
+    "humanPrsMerged": 233,
+    "humanCommits": 969,
+    "humanNonMergeCommits": 820,
+    "issuesOpened": 204,
+    "issuesClosed": 183,
+    "issuesResolvedBy2026Work": 127,
+    "issuesHistoricalHousekeeping": 12,
+    "issuesClosedNotPlannedOrDuplicate": 44,
+    "humanReviews": 90,
+    "humanCommentsTotal": 608,
+    "humanIssueComments": 285,
+    "humanPrComments": 170,
     "humanInlineReviewComments": 153,
     "releasesPublished": 10,
     "discussionsActive": 1,
-    "newStars": 51,
-    "totalStars": 772,
-    "newPublicForksExisting": 69,
-    "totalPublicForksExisting": 334,
+    "newStars": 52,
+    "totalStars": 773,
+    "newPublicForksExisting": 76,
+    "totalPublicForksExisting": 341,
     "botsExcluded": {
-      "prsOpened": 79,
+      "prsOpened": 80,
       "prsMerged": 3,
-      "commits": 6,
+      "commits": 9,
       "reviews": 27,
-      "comments": 129
+      "comments": 131
     }
   },
   "rhythm": {
-    "totalDaysInWindow": 349,
-    "activeHumanDays": 194,
-    "activeHumanDaysPct": 55.6,
+    "totalDaysInWindow": 351,
+    "activeHumanDays": 196,
+    "activeHumanDaysPct": 55.8,
     "longestCommunityStreak": {
-      "days": 16,
+      "days": 18,
       "startDate": "2026-11-30",
-      "endDate": "2026-12-15"
+      "endDate": "2026-12-17"
     },
     "busiestDay": {
       "date": "2026-12-13",
@@ -76,7 +76,7 @@
     "peakMonthByMergedPrs": {
       "month": "2026-12",
       "label": "Dec",
-      "count": 106
+      "count": 127
     },
     "peakMonthByStars": {
       "month": "2026-09",
@@ -319,16 +319,16 @@
         "month": "2026-12",
         "label": "Dec",
         "isPartial": true,
-        "commits": 174,
-        "prsOpened": 138,
-        "prsMerged": 106,
-        "issuesOpened": 85,
-        "issuesResolved": 61,
-        "reviews": 24,
-        "comments": 222,
-        "stars": 2,
+        "commits": 195,
+        "prsOpened": 161,
+        "prsMerged": 127,
+        "issuesOpened": 93,
+        "issuesResolved": 86,
+        "reviews": 28,
+        "comments": 312,
+        "stars": 3,
         "releases": [],
-        "activeHumans": 26
+        "activeHumans": 34
       }
     ],
     "calendarDays": [
@@ -3466,12 +3466,30 @@
       },
       {
         "date": "2026-12-15",
-        "total": 64,
-        "commits": 11,
-        "prs": 14,
-        "issues": 2,
+        "total": 83,
+        "commits": 13,
+        "prs": 17,
+        "issues": 4,
         "reviews": 0,
-        "comments": 37
+        "comments": 49
+      },
+      {
+        "date": "2026-12-16",
+        "total": 62,
+        "commits": 10,
+        "prs": 8,
+        "issues": 6,
+        "reviews": 3,
+        "comments": 35
+      },
+      {
+        "date": "2026-12-17",
+        "total": 65,
+        "commits": 9,
+        "prs": 12,
+        "issues": 0,
+        "reviews": 1,
+        "comments": 43
       }
     ],
     "releases": [
@@ -3548,78 +3566,78 @@
     ]
   },
   "workBreakdown": {
-    "totalMergedHumanPrs": 212,
+    "totalMergedHumanPrs": 233,
     "byChangeType": [
       {
         "name": "Bug Fixes & Reliability",
-        "count": 61,
-        "pct": 28.8
+        "count": 71,
+        "pct": 30.5
       },
       {
         "name": "Maintenance & Tooling",
-        "count": 47,
-        "pct": 22.2
+        "count": 54,
+        "pct": 23.2
       },
       {
         "name": "Testing & Quality",
         "count": 45,
-        "pct": 21.2
+        "pct": 19.3
+      },
+      {
+        "name": "Docs & Governance",
+        "count": 28,
+        "pct": 12
       },
       {
         "name": "Features & UX",
         "count": 24,
-        "pct": 11.3
-      },
-      {
-        "name": "Docs & Governance",
-        "count": 24,
-        "pct": 11.3
+        "pct": 10.3
       },
       {
         "name": "Refactoring & Architecture",
         "count": 11,
-        "pct": 5.2
+        "pct": 4.7
       }
     ],
     "byProductArea": [
       {
         "name": "Communication Boards & Editing",
-        "count": 123,
-        "pct": 58
+        "count": 131,
+        "pct": 56.2
       },
       {
         "name": "Testing, CI & Engineering Health",
-        "count": 116,
-        "pct": 54.7
+        "count": 129,
+        "pct": 55.4
       },
       {
         "name": "Offline, Storage & Sync",
-        "count": 46,
-        "pct": 21.7
+        "count": 47,
+        "pct": 20.2
       },
       {
         "name": "Internationalization & Languages",
-        "count": 35,
-        "pct": 16.5
+        "count": 36,
+        "pct": 15.5
       },
       {
         "name": "Privacy, Security & Access",
-        "count": 34,
-        "pct": 16
+        "count": 35,
+        "pct": 15
       },
       {
         "name": "Native & Packaged Apps",
         "count": 26,
-        "pct": 12.3
+        "pct": 11.2
       },
       {
         "name": "Speech, Voice & Media",
         "count": 13,
-        "pct": 6.1
+        "pct": 5.6
       },
       {
         "name": "Accessibility & Assistive Input",
-        "count": 11,
+        "count": 12,
         "pct": 5.2
       }
     ]
@@ -3800,10 +3818,10 @@
   "invisibleWork": {
     "treeComparison": {
       "baselineOid": "3b2dcfeca5fd24e3eb0be5222906820e9b52530e",
-      "cutoffOid": "374eb84edd427916b311fc5f227f0558ae998517",
+      "cutoffOid": "e876aa0f14b909878ef6924a760a167c27bf6ac2",
       "unitTestFiles": {
         "baseline": 75,
-        "cutoff": 114
+        "cutoff": 116
       },
       "e2eTestFiles": {
         "baseline": 16,
@@ -3823,8 +3841,8 @@
       }
     },
     "dependencies": {
-      "addedCount": 12,
-      "removedCount": 10,
+      "addedCount": 14,
+      "removedCount": 15,
       "updatedCount": 28,
       "added": [
         "@mediapipe/tasks-vision",
@@ -3834,6 +3852,8 @@
         "@types/react",
         "@types/react-dom",
         "ajv",
+        "classnames",
+        "cropperjs",
         "eslint",
         "eslint-config-prettier",
         "eslint-plugin-jest",
@@ -3844,15 +3864,24 @@
         "@redux-beacon/logger",
         "@wojtekmaj/enzyme-adapter-react-17",
         "babel-plugin-transform-import-meta",
+        "dom-to-image",
+        "dotenv",
         "enzyme",
         "enzyme-to-json",
+        "intl",
+        "is-url",
         "jest-mock-axios",
         "mongoose",
+        "ramda",
         "react-media-recorder",
         "react-test-renderer",
         "ts-loader"
       ],
       "mostUpdated": [
+        {
+          "name": "@playwright/test",
+          "updates": 2
+        },
         {
           "name": "browserstack-node-sdk",
           "updates": 2
@@ -3867,10 +3896,6 @@
         },
         {
           "name": "@microsoft/applicationinsights-web",
-          "updates": 1
-        },
-        {
-          "name": "@playwright/test",
           "updates": 1
         },
         {
@@ -3959,11 +3984,13 @@
       "id": "newcomer-wave",
       "award": "The Newcomer Wave",
       "subtitle": "",
-      "stat": "6 newcomers",
-      "statLabel": "12 merged PRs · Dec 12–15",
-      "title": "Six new contributors in four days",
-      "description": "@TafsirFaiyaz, @pando-b, @Cat441, @MikeFTV, @1sh22 and @Subhadip-Paul2006 landed their first Cboard PRs in just four days, improving saving, sign-in, symbol downloads and printing.",
-      "url": "https://github.com/cboard-org/cboard/pulls?q=is%3Apr%20is%3Amerged%20merged%3A2026-12-12..2026-12-15%20(author%3ATafsirFaiyaz%20OR%20author%3Apando-b%20OR%20author%3ACat441%20OR%20author%3AMikeFTV%20OR%20author%3A1sh22%20OR%20author%3ASubhadip-Paul2006)",
+      "stat": "12 newcomers",
+      "statLabel": "18 merged PRs · Dec 12–17",
+      "title": "Twelve new contributors in six days",
+      "description": "@TafsirFaiyaz, @pando-b, @Cat441, @MikeFTV, @1sh22, @Subhadip-Paul2006, @Puneet-S16, @pranaykhodade1922-dot, @slvs26, @Basheer009, @kalongol and @jay23606 landed their first Cboard PRs in just six days, improving saving, sign-in, symbol downloads, printing, board import, export and deletion, right-to-left layouts, search privacy and the Windows app.",
+      "newcomers": 12,
+      "days": 6,
+      "url": "https://github.com/cboard-org/cboard/pulls?q=is%3Apr%20is%3Amerged%20merged%3A2026-12-12..2026-12-17%20(author%3ATafsirFaiyaz%20OR%20author%3Apando-b%20OR%20author%3ACat441%20OR%20author%3AMikeFTV%20OR%20author%3A1sh22%20OR%20author%3ASubhadip-Paul2006%20OR%20author%3APuneet-S16%20OR%20author%3Apranaykhodade1922-dot%20OR%20author%3Aslvs26%20OR%20author%3ABasheer009%20OR%20author%3Akalongol%20OR%20author%3Ajay23606)",
       "primaryLabel": "See their PRs",
       "secondaryUrl": "https://github.com/cboard-org/cboard/pull/2581",
       "accent": "yellow"
@@ -4020,7 +4047,7 @@
       "award": "Peak Starlight",
       "subtitle": "Month with the most new GitHub stars",
       "stat": "14 stars",
-      "statLabel": "September 2026 (27.5% of 2026’s new stars)",
+      "statLabel": "September 2026 (26.9% of 2026’s new stars)",
       "title": "A September surge around Eye Control & offline symbols",
       "description": "New GitHub stars peaked in September right alongside Eye Control (blink-as-switch), on-device symbol caching, and releases 1.42.2 and 1.42.5.",
       "url": "https://github.com/cboard-org/cboard/stargazers",
@@ -4051,8 +4078,8 @@
       },
       {
         "path": "src/reducers.js",
-        "mergedPrs": 11,
-        "commits": 13
+        "mergedPrs": 12,
+        "commits": 14
       },
       {
         "path": "src/components/Settings/Import/Import.container.js",
@@ -4072,6 +4099,10 @@
     ],
     "mostUpdatedDeps": [
       {
+        "name": "@playwright/test",
+        "updates": 2
+      },
+      {
         "name": "browserstack-node-sdk",
         "updates": 2
       },
@@ -4088,10 +4119,6 @@
         "updates": 1
       },
       {
-        "name": "@playwright/test",
-        "updates": 1
-      },
-      {
         "name": "@types/mime-types",
         "updates": 1
       }
@@ -4099,11 +4126,11 @@
     "reactions": [
       {
         "type": "THUMBS_UP",
-        "count": 19
+        "count": 20
       },
       {
         "type": "HEART",
-        "count": 10
+        "count": 13
       },
       {
         "type": "ROCKET",
@@ -4118,7 +4145,7 @@
         "count": 1
       }
     ],
-    "totalReactions": 36,
+    "totalReactions": 40,
     "largestNonRevertCleanups": [
       {
         "number": 2609,
@@ -4231,19 +4258,19 @@
           },
           {
             "id": "b",
-            "label": "6 people"
-          },
-          {
-            "id": "c",
             "label": "9 people"
           },
           {
-            "id": "d",
+            "id": "c",
             "label": "15 people"
+          },
+          {
+            "id": "d",
+            "label": "24 people"
           }
         ],
         "correctId": "c",
-        "explanation": "Nine people got their first Cboard PR merged in 2026.",
+        "explanation": "Fifteen people got their first Cboard PR merged in 2026.",
         "linkLabel": "See the first merged PRs",
         "linkUrl": "#recognition"
       }
@@ -4280,6 +4307,20 @@
         }
       },
       {
+        "login": "Basheer009",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/6444727?v=4",
+        "url": "https://github.com/Basheer009",
+        "prsMergedCount": 1,
+        "firstMergedPr": {
+          "kind": "pr_merged",
+          "number": 2388,
+          "title": "fix(rtl): mirror the remove button on output bar symbols",
+          "summary": "Remove buttons that follow right-to-left layouts",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2388"
+        }
+      },
+      {
         "login": "ctalegre",
         "avatarUrl": "https://avatars.githubusercontent.com/u/19479768?v=4",
         "url": "https://github.com/ctalegre",
@@ -4291,6 +4332,20 @@
           "summary": "Guided tours that work in dark mode",
           "date": "2026-11-27",
           "url": "https://github.com/cboard-org/cboard/pull/2435"
+        }
+      },
+      {
+        "login": "kalongol",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/55878891?u=5989fa986e14e7696e354cbba1351ff59eb707e9&v=4",
+        "url": "https://github.com/kalongol",
+        "prsMergedCount": 1,
+        "firstMergedPr": {
+          "kind": "pr_merged",
+          "number": 2472,
+          "title": "fix(import): reject OBF files that do not contain a board object",
+          "summary": "Imports that accept only real boards",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2472"
         }
       },
       {
@@ -4364,6 +4419,20 @@
         }
       },
       {
+        "login": "jay23606",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/4602056?u=cf2f1f9898da15b76ac7de16457f0e9b058d5da7&v=4",
+        "url": "https://github.com/jay23606",
+        "prsMergedCount": 1,
+        "firstMergedPr": {
+          "kind": "pr_merged",
+          "number": 2600,
+          "title": "Remove deleted board from defaultBoardsIncluded on board deletion",
+          "summary": "Communicators stay tidy when a board is deleted",
+          "date": "2026-12-17",
+          "url": "https://github.com/cboard-org/cboard/pull/2600"
+        }
+      },
+      {
         "login": "Subhadip-Paul2006",
         "avatarUrl": "https://avatars.githubusercontent.com/u/189087125?v=4",
         "url": "https://github.com/Subhadip-Paul2006",
@@ -4376,6 +4445,48 @@
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2610"
         }
+      },
+      {
+        "login": "pranaykhodade1922-dot",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/230861847?u=2f2866f614c79b309bf95f9a3a2bb39ffafb2310&v=4",
+        "url": "https://github.com/pranaykhodade1922-dot",
+        "prsMergedCount": 1,
+        "firstMergedPr": {
+          "kind": "pr_merged",
+          "number": 2694,
+          "title": "Fix repeat last spoken shortcut on Windows by replacing Array.prototype.findLast",
+          "summary": "Repeat last spoken works in the Windows app",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2694"
+        }
+      },
+      {
+        "login": "Puneet-S16",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/190635834?u=a1efabf52106ad4a730964625e56fdfa3f8db7ac&v=4",
+        "url": "https://github.com/Puneet-S16",
+        "prsMergedCount": 1,
+        "firstMergedPr": {
+          "kind": "pr_merged",
+          "number": 2693,
+          "title": "fix(telemetry): redact symbol search terms from Application Insights",
+          "summary": "Symbol searches stay out of telemetry",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2693"
+        }
+      },
+      {
+        "login": "slvs26",
+        "avatarUrl": "https://avatars.githubusercontent.com/u/295205420?v=4",
+        "url": "https://github.com/slvs26",
+        "prsMergedCount": 1,
+        "firstMergedPr": {
+          "kind": "pr_merged",
+          "number": 2698,
+          "title": "fix(export): keep boards with no tiles, and print tiles without a colour",
+          "summary": "Exports keep empty boards and print every tile",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2698"
+        }
       }
     ]
   },
@@ -4383,126 +4494,126 @@
     "contributorAbsenceFactor": {
       "mergedHumanPrs": {
         "factor": 1,
-        "total": 212,
-        "top1SharePct": 51.4,
-        "top2SharePct": 72.6,
-        "top5SharePct": 92.9
+        "total": 233,
+        "top1SharePct": 51.9,
+        "top2SharePct": 71.7,
+        "top5SharePct": 91
       },
       "humanCommits": {
         "factor": 2,
-        "total": 948,
-        "top1SharePct": 33.2,
-        "top2SharePct": 58.6,
-        "top5SharePct": 97.3
+        "total": 969,
+        "top1SharePct": 32.6,
+        "top2SharePct": 57.5,
+        "top5SharePct": 96.7
       }
     },
     "coreVsExternalMergedPrs": {
-      "core": 197,
-      "external": 15,
-      "externalSharePct": 7.1
+      "core": 212,
+      "external": 21,
+      "externalSharePct": 9
     },
     "peerReviewCoverage": {
-      "totalMergedHumanPrs": 212,
-      "withFormalPeerReview": 28,
-      "withFormalPeerReviewPct": 13.2,
-      "withAnyPeerInteraction": 50,
-      "externalFormalPeerReview": 6,
-      "externalAnyPeerInteraction": 15,
-      "externalTotal": 15,
+      "totalMergedHumanPrs": 233,
+      "withFormalPeerReview": 31,
+      "withFormalPeerReviewPct": 13.3,
+      "withAnyPeerInteraction": 58,
+      "externalFormalPeerReview": 9,
+      "externalAnyPeerInteraction": 21,
+      "externalTotal": 21,
       "coreFormalPeerReview": 22,
-      "coreTotal": 197
+      "coreTotal": 212
     },
     "timeToMergeHours": {
       "allHuman": {
-        "n": 212,
+        "n": 233,
         "median": 0.6,
-        "p25": 0.2,
-        "p75": 14.2
+        "p25": 0.1,
+        "p75": 12.9
       },
       "core": {
-        "n": 197,
+        "n": 212,
         "median": 0.5
       },
       "external": {
-        "n": 15,
+        "n": 21,
         "median": 22.1
       }
     },
     "timeToFirstHumanResponse": {
       "allHumanPrs": {
-        "total": 314,
-        "responded": 77,
-        "openWithoutResponse": 30,
-        "closedWithoutResponse": 207,
-        "medianHours": 41.2,
-        "p25Hours": 13,
-        "p75Hours": 448
+        "total": 337,
+        "responded": 88,
+        "openWithoutResponse": 28,
+        "closedWithoutResponse": 221,
+        "medianHours": 36.9,
+        "p25Hours": 11.4,
+        "p75Hours": 317.4
       },
       "externalPrs": {
-        "total": 73,
-        "responded": 38,
-        "openWithoutResponse": 25,
+        "total": 78,
+        "responded": 46,
+        "openWithoutResponse": 22,
         "closedWithoutResponse": 10,
         "medianHours": 32.2,
-        "p25Hours": 13.3,
-        "p75Hours": 691.6
+        "p25Hours": 9,
+        "p75Hours": 623.2
       },
       "corePrs": {
-        "total": 241,
-        "responded": 39,
-        "openWithoutResponse": 5,
-        "closedWithoutResponse": 197,
-        "medianHours": 44.9,
+        "total": 259,
+        "responded": 42,
+        "openWithoutResponse": 6,
+        "closedWithoutResponse": 211,
+        "medianHours": 41,
         "p25Hours": 13,
-        "p75Hours": 133.8
+        "p75Hours": 122.8
       },
       "allHumanIssues": {
-        "total": 196,
-        "responded": 57,
-        "within24h": 6,
-        "within7d": 27,
+        "total": 204,
+        "responded": 65,
+        "within24h": 10,
+        "within7d": 31,
         "medianHours": 195.6,
-        "p25Hours": 81.1,
-        "p75Hours": 876.1
+        "p25Hours": 70,
+        "p75Hours": 871.6
       },
       "externalIssues": {
-        "total": 22,
-        "responded": 8,
-        "within24h": 0,
-        "within7d": 4,
-        "medianHours": 179.3,
-        "p25Hours": 37.6,
-        "p75Hours": 223.9
+        "total": 23,
+        "responded": 9,
+        "within24h": 1,
+        "within7d": 5,
+        "medianHours": 163,
+        "p25Hours": 28.4,
+        "p75Hours": 199.4
       }
     },
     "changeRequestClosureRatio": {
-      "humanPrsOpened": 314,
-      "humanPrsClosedOrMerged": 308,
-      "humanPrsMerged": 212,
+      "humanPrsOpened": 337,
+      "humanPrsClosedOrMerged": 337,
+      "humanPrsMerged": 233,
       "ratio": 1
     },
     "issueResolutionDays": {
       "allResolvedBy2026Work": {
-        "n": 102,
-        "median": 5.8,
-        "p25": 1.8,
-        "p75": 128.6
+        "n": 127,
+        "median": 6.6,
+        "p25": 1.9,
+        "p75": 105
       },
       "openedAndResolvedIn2026": {
-        "n": 91,
-        "median": 5
+        "n": 112,
+        "median": 5.8
       }
     },
     "backlog": {
       "issues": {
         "startOfYear": 148,
-        "atCutoff": 209,
-        "netChange": 61
+        "atCutoff": 169,
+        "netChange": 21
       },
       "pullRequests": {
         "startOfYear": 41,
-        "atCutoff": 46,
-        "netChange": 5
+        "atCutoff": 40,
+        "netChange": -1
       }
     }
   },
@@ -4777,6 +4888,55 @@
       "recap": null
     },
     {
+      "login": "alarizpe",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/14143739?v=4",
+      "url": "https://github.com/alarizpe",
+      "isCoreMaintainer": false,
+      "isFirstTime": true,
+      "isFirstEverMergedPr": false,
+      "roles": [
+        "translations",
+        "discussion"
+      ],
+      "commits": 0,
+      "nonMergeCommits": 0,
+      "prsOpenedCount": 0,
+      "prsMergedCount": 0,
+      "prsMergedNumbers": [],
+      "prMergesPerformed": 0,
+      "reviewsSubmitted": 0,
+      "distinctPrsReviewed": 0,
+      "reviewComments": 0,
+      "issuesOpenedCount": 0,
+      "issueComments": 1,
+      "prComments": 0,
+      "releasesPublished": 0,
+      "issue89Comments": 1,
+      "discussionsCount": 0,
+      "activeDaysCount": 1,
+      "firstEventDate": "2026-12-16",
+      "firstEventDesc": "Commented on issue #89",
+      "mostActiveMonth": "2026-12",
+      "topAreas": [
+        "Internationalization & Languages"
+      ],
+      "collaborators": {
+        "reviewed": [],
+        "reviewedBy": [],
+        "mergedBy": []
+      },
+      "highlights": [
+        {
+          "kind": "translation",
+          "number": 89,
+          "title": "Volunteered to proofread translations on #89",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/issues/89"
+        }
+      ],
+      "recap": null
+    },
+    {
       "login": "Anandb71",
       "avatarUrl": "https://avatars.githubusercontent.com/u/169837340?v=4",
       "url": "https://github.com/Anandb71",
@@ -5008,17 +5168,19 @@
       "url": "https://github.com/Basheer009",
       "isCoreMaintainer": false,
       "isFirstTime": true,
-      "isFirstEverMergedPr": false,
+      "isFirstEverMergedPr": true,
       "roles": [
-        "pr",
+        "code",
         "translations",
         "discussion"
       ],
-      "commits": 0,
-      "nonMergeCommits": 0,
+      "commits": 1,
+      "nonMergeCommits": 1,
       "prsOpenedCount": 1,
-      "prsMergedCount": 0,
-      "prsMergedNumbers": [],
+      "prsMergedCount": 1,
+      "prsMergedNumbers": [
+        2388
+      ],
       "prMergesPerformed": 0,
       "reviewsSubmitted": 0,
       "distinctPrsReviewed": 0,
@@ -5029,24 +5191,36 @@
       "releasesPublished": 0,
       "issue89Comments": 3,
       "discussionsCount": 0,
-      "activeDaysCount": 4,
+      "activeDaysCount": 5,
       "firstEventDate": "2026-11-02",
       "firstEventDesc": "Commented on issue #89",
       "mostActiveMonth": "2026-11",
       "topAreas": [
-        "Internationalization & Languages"
+        "Internationalization & Languages",
+        "Communication Boards & Editing",
+        "Testing, CI & Engineering Health"
       ],
       "collaborators": {
         "reviewed": [],
-        "reviewedBy": [],
-        "mergedBy": []
+        "reviewedBy": [
+          {
+            "login": "shayc",
+            "count": 1
+          }
+        ],
+        "mergedBy": [
+          {
+            "login": "shayc",
+            "count": 1
+          }
+        ]
       },
       "highlights": [
         {
-          "kind": "pr_open",
+          "kind": "pr_merged",
           "number": 2388,
           "title": "fix(rtl): mirror the remove button on output bar symbols",
-          "date": "2026-11-02",
+          "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2388"
         },
         {
@@ -5055,6 +5229,68 @@
           "title": "Volunteered to proofread translations on #89",
           "date": "2026-11-02",
           "url": "https://github.com/cboard-org/cboard/issues/89"
+        }
+      ],
+      "recap": {
+        "role": {
+          "name": "First merged PR",
+          "line": "Put the remove button in the right place for right-to-left languages."
+        },
+        "focus": "Right-to-left languages",
+        "stats": null,
+        "highlight": {
+          "kind": "pr_merged",
+          "number": 2388,
+          "title": "fix(rtl): mirror the remove button on output bar symbols",
+          "summary": "Remove buttons that follow right-to-left layouts",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2388"
+        }
+      }
+    },
+    {
+      "login": "breitbarth",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/53199466?v=4",
+      "url": "https://github.com/breitbarth",
+      "isCoreMaintainer": false,
+      "isFirstTime": true,
+      "isFirstEverMergedPr": false,
+      "roles": [
+        "issues",
+        "discussion"
+      ],
+      "commits": 0,
+      "nonMergeCommits": 0,
+      "prsOpenedCount": 0,
+      "prsMergedCount": 0,
+      "prsMergedNumbers": [],
+      "prMergesPerformed": 0,
+      "reviewsSubmitted": 0,
+      "distinctPrsReviewed": 0,
+      "reviewComments": 0,
+      "issuesOpenedCount": 1,
+      "issueComments": 2,
+      "prComments": 0,
+      "releasesPublished": 0,
+      "issue89Comments": 0,
+      "discussionsCount": 0,
+      "activeDaysCount": 3,
+      "firstEventDate": "2026-12-15",
+      "firstEventDesc": "Opened issue #2680: Greyed-out side navigation buttons still respond to Enter and Space",
+      "mostActiveMonth": "2026-12",
+      "topAreas": [],
+      "collaborators": {
+        "reviewed": [],
+        "reviewedBy": [],
+        "mergedBy": []
+      },
+      "highlights": [
+        {
+          "kind": "issue",
+          "number": 2680,
+          "title": "Greyed-out side navigation buttons still respond to Enter and Space",
+          "date": "2026-12-15",
+          "url": "https://github.com/cboard-org/cboard/issues/2680"
         }
       ],
       "recap": null
@@ -5361,7 +5597,12 @@
       "topAreas": [],
       "collaborators": {
         "reviewed": [],
-        "reviewedBy": [],
+        "reviewedBy": [
+          {
+            "login": "shayc",
+            "count": 1
+          }
+        ],
         "mergedBy": []
       },
       "highlights": [
@@ -6122,15 +6363,17 @@
       "url": "https://github.com/jay23606",
       "isCoreMaintainer": false,
       "isFirstTime": true,
-      "isFirstEverMergedPr": false,
+      "isFirstEverMergedPr": true,
       "roles": [
-        "pr"
+        "code"
       ],
-      "commits": 0,
-      "nonMergeCommits": 0,
+      "commits": 1,
+      "nonMergeCommits": 1,
       "prsOpenedCount": 3,
-      "prsMergedCount": 0,
-      "prsMergedNumbers": [],
+      "prsMergedCount": 1,
+      "prsMergedNumbers": [
+        2600
+      ],
       "prMergesPerformed": 0,
       "reviewsSubmitted": 0,
       "distinctPrsReviewed": 0,
@@ -6141,17 +6384,36 @@
       "releasesPublished": 0,
       "issue89Comments": 0,
       "discussionsCount": 0,
-      "activeDaysCount": 1,
+      "activeDaysCount": 2,
       "firstEventDate": "2026-12-13",
       "firstEventDesc": "Opened PR #2598: Fix side navigation icon contrast in enabled, hover and greyed states",
       "mostActiveMonth": "2026-12",
-      "topAreas": [],
+      "topAreas": [
+        "Communication Boards & Editing"
+      ],
       "collaborators": {
         "reviewed": [],
-        "reviewedBy": [],
-        "mergedBy": []
+        "reviewedBy": [
+          {
+            "login": "shayc",
+            "count": 1
+          }
+        ],
+        "mergedBy": [
+          {
+            "login": "shayc",
+            "count": 1
+          }
+        ]
       },
       "highlights": [
+        {
+          "kind": "pr_merged",
+          "number": 2600,
+          "title": "Remove deleted board from defaultBoardsIncluded on board deletion",
+          "date": "2026-12-17",
+          "url": "https://github.com/cboard-org/cboard/pull/2600"
+        },
         {
           "kind": "pr_open",
           "number": 2598,
@@ -6165,16 +6427,24 @@
           "title": "a11y: remove user-scalable=no from viewport meta tag",
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2599"
-        },
-        {
-          "kind": "pr_open",
-          "number": 2600,
-          "title": "Remove deleted board from defaultBoardsIncluded on board deletion",
-          "date": "2026-12-13",
-          "url": "https://github.com/cboard-org/cboard/pull/2600"
         }
       ],
-      "recap": null
+      "recap": {
+        "role": {
+          "name": "First merged PR",
+          "line": "Kept communicators tidy when someone deletes a board."
+        },
+        "focus": "Board management",
+        "stats": null,
+        "highlight": {
+          "kind": "pr_merged",
+          "number": 2600,
+          "title": "Remove deleted board from defaultBoardsIncluded on board deletion",
+          "summary": "Communicators stay tidy when a board is deleted",
+          "date": "2026-12-17",
+          "url": "https://github.com/cboard-org/cboard/pull/2600"
+        }
+      }
     },
     {
       "login": "johns70",
@@ -6299,16 +6569,18 @@
       "url": "https://github.com/kalongol",
       "isCoreMaintainer": false,
       "isFirstTime": true,
-      "isFirstEverMergedPr": false,
+      "isFirstEverMergedPr": true,
       "roles": [
-        "pr",
+        "code",
         "issues"
       ],
-      "commits": 0,
-      "nonMergeCommits": 0,
+      "commits": 1,
+      "nonMergeCommits": 1,
       "prsOpenedCount": 2,
-      "prsMergedCount": 0,
-      "prsMergedNumbers": [],
+      "prsMergedCount": 1,
+      "prsMergedNumbers": [
+        2472
+      ],
       "prMergesPerformed": 0,
       "reviewsSubmitted": 0,
       "distinctPrsReviewed": 0,
@@ -6319,7 +6591,7 @@
       "releasesPublished": 0,
       "issue89Comments": 0,
       "discussionsCount": 0,
-      "activeDaysCount": 1,
+      "activeDaysCount": 2,
       "firstEventDate": "2026-12-07",
       "firstEventDesc": "Opened issue #2471: Importing a corrupt or non-board .obf file adds an empty board",
       "mostActiveMonth": "2026-12",
@@ -6329,14 +6601,19 @@
       "collaborators": {
         "reviewed": [],
         "reviewedBy": [],
-        "mergedBy": []
+        "mergedBy": [
+          {
+            "login": "shayc",
+            "count": 1
+          }
+        ]
       },
       "highlights": [
         {
-          "kind": "pr_open",
+          "kind": "pr_merged",
           "number": 2472,
           "title": "fix(import): reject OBF files that do not contain a board object",
-          "date": "2026-12-07",
+          "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2472"
         },
         {
@@ -6361,7 +6638,22 @@
           "url": "https://github.com/cboard-org/cboard/issues/2473"
         }
       ],
-      "recap": null
+      "recap": {
+        "role": {
+          "name": "First merged PR",
+          "line": "Made board import accept only files that hold a real board."
+        },
+        "focus": "Board import",
+        "stats": null,
+        "highlight": {
+          "kind": "pr_merged",
+          "number": 2472,
+          "title": "fix(import): reject OBF files that do not contain a board object",
+          "summary": "Imports that accept only real boards",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2472"
+        }
+      }
     },
     {
       "login": "KashmirAwana",
@@ -6478,6 +6770,53 @@
       "recap": null
     },
     {
+      "login": "kumarayush08740-rgb",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/338123823?v=4",
+      "url": "https://github.com/kumarayush08740-rgb",
+      "isCoreMaintainer": false,
+      "isFirstTime": true,
+      "isFirstEverMergedPr": false,
+      "roles": [
+        "pr",
+        "discussion"
+      ],
+      "commits": 0,
+      "nonMergeCommits": 0,
+      "prsOpenedCount": 1,
+      "prsMergedCount": 0,
+      "prsMergedNumbers": [],
+      "prMergesPerformed": 0,
+      "reviewsSubmitted": 0,
+      "distinctPrsReviewed": 0,
+      "reviewComments": 0,
+      "issuesOpenedCount": 0,
+      "issueComments": 1,
+      "prComments": 0,
+      "releasesPublished": 0,
+      "issue89Comments": 0,
+      "discussionsCount": 0,
+      "activeDaysCount": 1,
+      "firstEventDate": "2026-12-16",
+      "firstEventDesc": "Commented on issue #2692",
+      "mostActiveMonth": "2026-12",
+      "topAreas": [],
+      "collaborators": {
+        "reviewed": [],
+        "reviewedBy": [],
+        "mergedBy": []
+      },
+      "highlights": [
+        {
+          "kind": "pr_closed",
+          "number": 2695,
+          "title": "fix: replace findLast with reverse loop in OutputContainer",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2695"
+        }
+      ],
+      "recap": null
+    },
+    {
       "login": "lightcoloror",
       "avatarUrl": "https://avatars.githubusercontent.com/u/78890041?v=4",
       "url": "https://github.com/lightcoloror",
@@ -6528,6 +6867,53 @@
           "title": "Add receiver-side text-to-symbol review flow as a reusable communication support primitive",
           "date": "2026-05-22",
           "url": "https://github.com/cboard-org/cboard/issues/2194"
+        }
+      ],
+      "recap": null
+    },
+    {
+      "login": "lkienkle11",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/97899026?v=4",
+      "url": "https://github.com/lkienkle11",
+      "isCoreMaintainer": false,
+      "isFirstTime": true,
+      "isFirstEverMergedPr": false,
+      "roles": [
+        "pr",
+        "discussion"
+      ],
+      "commits": 0,
+      "nonMergeCommits": 0,
+      "prsOpenedCount": 1,
+      "prsMergedCount": 0,
+      "prsMergedNumbers": [],
+      "prMergesPerformed": 0,
+      "reviewsSubmitted": 0,
+      "distinctPrsReviewed": 0,
+      "reviewComments": 0,
+      "issuesOpenedCount": 0,
+      "issueComments": 2,
+      "prComments": 0,
+      "releasesPublished": 0,
+      "issue89Comments": 0,
+      "discussionsCount": 0,
+      "activeDaysCount": 1,
+      "firstEventDate": "2026-12-17",
+      "firstEventDesc": "Commented on issue #2513",
+      "mostActiveMonth": "2026-12",
+      "topAreas": [],
+      "collaborators": {
+        "reviewed": [],
+        "reviewedBy": [],
+        "mergedBy": []
+      },
+      "highlights": [
+        {
+          "kind": "pr_open",
+          "number": 2710,
+          "title": "fix(idb): reopen the offline image cache after it closes",
+          "date": "2026-12-17",
+          "url": "https://github.com/cboard-org/cboard/pull/2710"
         }
       ],
       "recap": null
@@ -7440,6 +7826,152 @@
       "recap": null
     },
     {
+      "login": "pranaykhodade1922-dot",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/230861847?u=2f2866f614c79b309bf95f9a3a2bb39ffafb2310&v=4",
+      "url": "https://github.com/pranaykhodade1922-dot",
+      "isCoreMaintainer": false,
+      "isFirstTime": true,
+      "isFirstEverMergedPr": true,
+      "roles": [
+        "code"
+      ],
+      "commits": 1,
+      "nonMergeCommits": 1,
+      "prsOpenedCount": 1,
+      "prsMergedCount": 1,
+      "prsMergedNumbers": [
+        2694
+      ],
+      "prMergesPerformed": 0,
+      "reviewsSubmitted": 0,
+      "distinctPrsReviewed": 0,
+      "reviewComments": 0,
+      "issuesOpenedCount": 0,
+      "issueComments": 0,
+      "prComments": 0,
+      "releasesPublished": 0,
+      "issue89Comments": 0,
+      "discussionsCount": 0,
+      "activeDaysCount": 1,
+      "firstEventDate": "2026-12-16",
+      "firstEventDesc": "Opened PR #2694: Fix repeat last spoken shortcut on Windows by replacing Array.prototype.findLast",
+      "mostActiveMonth": "2026-12",
+      "topAreas": [
+        "Communication Boards & Editing"
+      ],
+      "collaborators": {
+        "reviewed": [],
+        "reviewedBy": [],
+        "mergedBy": [
+          {
+            "login": "shayc",
+            "count": 1
+          }
+        ]
+      },
+      "highlights": [
+        {
+          "kind": "pr_merged",
+          "number": 2694,
+          "title": "Fix repeat last spoken shortcut on Windows by replacing Array.prototype.findLast",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2694"
+        }
+      ],
+      "recap": {
+        "role": {
+          "name": "First merged PR",
+          "line": "Brought the repeat-last-spoken shortcut to the Windows app."
+        },
+        "focus": "Windows app",
+        "stats": null,
+        "highlight": {
+          "kind": "pr_merged",
+          "number": 2694,
+          "title": "Fix repeat last spoken shortcut on Windows by replacing Array.prototype.findLast",
+          "summary": "Repeat last spoken works in the Windows app",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2694"
+        }
+      }
+    },
+    {
+      "login": "Puneet-S16",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/190635834?u=a1efabf52106ad4a730964625e56fdfa3f8db7ac&v=4",
+      "url": "https://github.com/Puneet-S16",
+      "isCoreMaintainer": false,
+      "isFirstTime": true,
+      "isFirstEverMergedPr": true,
+      "roles": [
+        "code"
+      ],
+      "commits": 1,
+      "nonMergeCommits": 1,
+      "prsOpenedCount": 1,
+      "prsMergedCount": 1,
+      "prsMergedNumbers": [
+        2693
+      ],
+      "prMergesPerformed": 0,
+      "reviewsSubmitted": 0,
+      "distinctPrsReviewed": 0,
+      "reviewComments": 0,
+      "issuesOpenedCount": 0,
+      "issueComments": 0,
+      "prComments": 0,
+      "releasesPublished": 0,
+      "issue89Comments": 0,
+      "discussionsCount": 0,
+      "activeDaysCount": 1,
+      "firstEventDate": "2026-12-16",
+      "firstEventDesc": "Opened PR #2693: fix(telemetry): redact symbol search terms from Application Insights",
+      "mostActiveMonth": "2026-12",
+      "topAreas": [
+        "Communication Boards & Editing",
+        "Privacy, Security & Access"
+      ],
+      "collaborators": {
+        "reviewed": [],
+        "reviewedBy": [
+          {
+            "login": "shayc",
+            "count": 1
+          }
+        ],
+        "mergedBy": [
+          {
+            "login": "shayc",
+            "count": 1
+          }
+        ]
+      },
+      "highlights": [
+        {
+          "kind": "pr_merged",
+          "number": 2693,
+          "title": "fix(telemetry): redact symbol search terms from Application Insights",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2693"
+        }
+      ],
+      "recap": {
+        "role": {
+          "name": "First merged PR",
+          "line": "Kept people’s symbol searches out of app telemetry."
+        },
+        "focus": "Privacy",
+        "stats": null,
+        "highlight": {
+          "kind": "pr_merged",
+          "number": 2693,
+          "title": "fix(telemetry): redact symbol search terms from Application Insights",
+          "summary": "Symbol searches stay out of telemetry",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2693"
+        }
+      }
+    },
+    {
       "login": "RodriSanchez1",
       "avatarUrl": "https://avatars.githubusercontent.com/u/80465873?v=4",
       "url": "https://github.com/RodriSanchez1",
@@ -7453,10 +7985,10 @@
         "translations",
         "discussion"
       ],
-      "commits": 315,
-      "nonMergeCommits": 253,
-      "prsOpenedCount": 49,
-      "prsMergedCount": 45,
+      "commits": 316,
+      "nonMergeCommits": 254,
+      "prsOpenedCount": 51,
+      "prsMergedCount": 46,
       "prsMergedNumbers": [
         2088,
         2090,
@@ -7502,19 +8034,20 @@
         2461,
         2462,
         2463,
-        2466
+        2466,
+        2683
       ],
       "prMergesPerformed": 49,
       "reviewsSubmitted": 31,
       "distinctPrsReviewed": 16,
       "reviewComments": 56,
-      "issuesOpenedCount": 72,
-      "issueComments": 22,
+      "issuesOpenedCount": 73,
+      "issueComments": 25,
       "prComments": 21,
       "releasesPublished": 2,
       "issue89Comments": 4,
       "discussionsCount": 0,
-      "activeDaysCount": 104,
+      "activeDaysCount": 106,
       "firstEventDate": "2026-01-05",
       "firstEventDesc": "Reviewed PR #2086: Fix Cbuilder board import handling and improve subscription alerts",
       "mostActiveMonth": "2026-06",
@@ -7522,7 +8055,7 @@
         "Communication Boards & Editing",
         "Offline, Storage & Sync",
         "Internationalization & Languages",
-        "Privacy, Security & Access"
+        "Testing, CI & Engineering Health"
       ],
       "collaborators": {
         "reviewed": [
@@ -7573,6 +8106,10 @@
           {
             "login": "martinbedouret",
             "count": 2
+          },
+          {
+            "login": "shayc",
+            "count": 1
           }
         ]
       },
@@ -7614,7 +8151,7 @@
         "focus": "Board sync and storage",
         "stats": [
           {
-            "num": "45",
+            "num": "46",
             "label": "PRs merged"
           },
           {
@@ -7789,10 +8326,10 @@
         "translations",
         "discussion"
       ],
-      "commits": 193,
-      "nonMergeCommits": 167,
-      "prsOpenedCount": 143,
-      "prsMergedCount": 109,
+      "commits": 205,
+      "nonMergeCommits": 179,
+      "prsOpenedCount": 158,
+      "prsMergedCount": 121,
       "prsMergedNumbers": [
         2309,
         2310,
@@ -7902,19 +8439,31 @@
         2676,
         2677,
         2678,
-        2679
+        2679,
+        2685,
+        2686,
+        2696,
+        2699,
+        2700,
+        2701,
+        2703,
+        2704,
+        2705,
+        2706,
+        2709,
+        2711
       ],
-      "prMergesPerformed": 120,
-      "reviewsSubmitted": 9,
-      "distinctPrsReviewed": 6,
+      "prMergesPerformed": 139,
+      "reviewsSubmitted": 13,
+      "distinctPrsReviewed": 10,
       "reviewComments": 9,
-      "issuesOpenedCount": 75,
-      "issueComments": 96,
-      "prComments": 95,
+      "issuesOpenedCount": 81,
+      "issueComments": 151,
+      "prComments": 115,
       "releasesPublished": 0,
-      "issue89Comments": 2,
+      "issue89Comments": 3,
       "discussionsCount": 1,
-      "activeDaysCount": 20,
+      "activeDaysCount": 22,
       "firstEventDate": "2026-01-28",
       "firstEventDesc": "Opened PR #2099: [Snyk] Security upgrade lodash from 4.17.21 to 4.17.23",
       "mostActiveMonth": "2026-12",
@@ -7939,11 +8488,11 @@
             "count": 1
           },
           {
-            "login": "MikeFTV",
+            "login": "Basheer009",
             "count": 1
           },
           {
-            "login": "Cat441",
+            "login": "DeepakMeena77",
             "count": 1
           }
         ],
@@ -7998,7 +8547,7 @@
         "focus": "Backups, testing and reliability",
         "stats": [
           {
-            "num": "109",
+            "num": "121",
             "label": "PRs merged"
           },
           {
@@ -8006,7 +8555,7 @@
             "label": "PRs strengthening tests"
           },
           {
-            "num": "9",
+            "num": "13",
             "label": "Code reviews"
           }
         ],
@@ -8066,6 +8615,76 @@
         }
       ],
       "recap": null
+    },
+    {
+      "login": "slvs26",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/295205420?v=4",
+      "url": "https://github.com/slvs26",
+      "isCoreMaintainer": false,
+      "isFirstTime": true,
+      "isFirstEverMergedPr": true,
+      "roles": [
+        "code"
+      ],
+      "commits": 1,
+      "nonMergeCommits": 1,
+      "prsOpenedCount": 1,
+      "prsMergedCount": 1,
+      "prsMergedNumbers": [
+        2698
+      ],
+      "prMergesPerformed": 0,
+      "reviewsSubmitted": 0,
+      "distinctPrsReviewed": 0,
+      "reviewComments": 0,
+      "issuesOpenedCount": 0,
+      "issueComments": 0,
+      "prComments": 0,
+      "releasesPublished": 0,
+      "issue89Comments": 0,
+      "discussionsCount": 0,
+      "activeDaysCount": 1,
+      "firstEventDate": "2026-12-16",
+      "firstEventDesc": "Opened PR #2698: fix(export): keep boards with no tiles, and print tiles without a colour",
+      "mostActiveMonth": "2026-12",
+      "topAreas": [
+        "Communication Boards & Editing"
+      ],
+      "collaborators": {
+        "reviewed": [],
+        "reviewedBy": [],
+        "mergedBy": [
+          {
+            "login": "shayc",
+            "count": 1
+          }
+        ]
+      },
+      "highlights": [
+        {
+          "kind": "pr_merged",
+          "number": 2698,
+          "title": "fix(export): keep boards with no tiles, and print tiles without a colour",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2698"
+        }
+      ],
+      "recap": {
+        "role": {
+          "name": "First merged PR",
+          "line": "Made exports keep empty boards and print every tile."
+        },
+        "focus": "Board export and printing",
+        "stats": null,
+        "highlight": {
+          "kind": "pr_merged",
+          "number": 2698,
+          "title": "fix(export): keep boards with no tiles, and print tiles without a colour",
+          "summary": "Exports keep empty boards and print every tile",
+          "date": "2026-12-16",
+          "url": "https://github.com/cboard-org/cboard/pull/2698"
+        }
+      }
     },
     {
       "login": "Subhadip-Paul2006",
@@ -8454,10 +9073,10 @@
         "issues",
         "discussion"
       ],
-      "commits": 65,
+      "commits": 67,
       "nonMergeCommits": 54,
-      "prsOpenedCount": 10,
-      "prsMergedCount": 8,
+      "prsOpenedCount": 11,
+      "prsMergedCount": 10,
       "prsMergedNumbers": [
         2097,
         2108,
@@ -8466,27 +9085,29 @@
         2152,
         2208,
         2344,
-        2663
+        2663,
+        2669,
+        2681
       ],
-      "prMergesPerformed": 14,
+      "prMergesPerformed": 16,
       "reviewsSubmitted": 25,
       "distinctPrsReviewed": 10,
       "reviewComments": 40,
       "issuesOpenedCount": 3,
-      "issueComments": 13,
+      "issueComments": 17,
       "prComments": 6,
       "releasesPublished": 0,
       "issue89Comments": 0,
       "discussionsCount": 0,
-      "activeDaysCount": 40,
+      "activeDaysCount": 41,
       "firstEventDate": "2026-01-22",
       "firstEventDesc": "Committed \"Implement syncBoards action and update reducer to handle board synchroni\"",
       "mostActiveMonth": "2026-03",
       "topAreas": [
         "Communication Boards & Editing",
         "Offline, Storage & Sync",
-        "Native & Packaged Apps",
-        "Internationalization & Languages"
+        "Testing, CI & Engineering Health",
+        "Native & Packaged Apps"
       ],
       "collaborators": {
         "reviewed": [
@@ -8558,7 +9179,7 @@
         "focus": "Sync architecture and symbols",
         "stats": [
           {
-            "num": "8",
+            "num": "10",
             "label": "PRs merged"
           },
           {
@@ -8762,6 +9383,44 @@
       "recap": null
     },
     {
+      "login": "Yosr-Bejaoui",
+      "avatarUrl": "https://avatars.githubusercontent.com/u/110523865?v=4",
+      "url": "https://github.com/Yosr-Bejaoui",
+      "isCoreMaintainer": false,
+      "isFirstTime": true,
+      "isFirstEverMergedPr": false,
+      "roles": [
+        "discussion"
+      ],
+      "commits": 0,
+      "nonMergeCommits": 0,
+      "prsOpenedCount": 0,
+      "prsMergedCount": 0,
+      "prsMergedNumbers": [],
+      "prMergesPerformed": 0,
+      "reviewsSubmitted": 0,
+      "distinctPrsReviewed": 0,
+      "reviewComments": 0,
+      "issuesOpenedCount": 0,
+      "issueComments": 2,
+      "prComments": 0,
+      "releasesPublished": 0,
+      "issue89Comments": 0,
+      "discussionsCount": 0,
+      "activeDaysCount": 1,
+      "firstEventDate": "2026-12-15",
+      "firstEventDesc": "Commented on issue #2680",
+      "mostActiveMonth": "2026-12",
+      "topAreas": [],
+      "collaborators": {
+        "reviewed": [],
+        "reviewedBy": [],
+        "mergedBy": []
+      },
+      "highlights": [],
+      "recap": null
+    },
+    {
       "login": "yucheng-du",
       "avatarUrl": "https://avatars.githubusercontent.com/u/256645790?v=4",
       "url": "https://github.com/yucheng-du",
@@ -8826,7 +9485,7 @@
       "discussionsCount": 0,
       "activeDaysCount": 1,
       "firstEventDate": "2026-10-29",
-      "firstEventDesc": "Opened issue #2383: (ja): Request to review and correct the Japanese translation on Crowdin",
+      "firstEventDesc": "Opened issue #2383: Request to review and correct the Japanese translation on Crowdin",
       "mostActiveMonth": "2026-10",
       "topAreas": [
         "Internationalization & Languages"
@@ -8840,7 +9499,7 @@
         {
           "kind": "issue",
           "number": 2383,
-          "title": "(ja): Request to review and correct the Japanese translation on Crowdin",
+          "title": "Request to review and correct the Japanese translation on Crowdin",
           "date": "2026-10-29",
           "url": "https://github.com/cboard-org/cboard/issues/2383"
         }

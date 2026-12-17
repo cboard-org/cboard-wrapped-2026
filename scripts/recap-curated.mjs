@@ -24,11 +24,11 @@ export const RECAP_CURATED = {
     focus: 'Backups, testing and reliability',
     highlight: { number: 2667, summary: 'Backups that keep every picture' },
     stats: [
-      { num: '109', label: 'PRs merged' },
+      { num: '121', label: 'PRs merged' },
       // Test-suite PRs: 2556 2564 2567 2568 2570 2571 2572 2574 2575 2576 2577 2578 2580 2607 2609 2614 2615 2620
       // 2621 2622 2623 2624 2625 2627 2628 2629 2630 2631 2632 2633 2634 2635 2649 2650 2652 2654
       { num: '36', label: 'PRs strengthening tests' },
-      { num: '9', label: 'Code reviews' }
+      { num: '13', label: 'Code reviews' }
     ]
   },
   RodriSanchez1: {
@@ -36,7 +36,7 @@ export const RECAP_CURATED = {
     focus: 'Board sync and storage',
     highlight: { number: 2114, summary: 'Boards that follow you across devices' },
     stats: [
-      { num: '45', label: 'PRs merged' },
+      { num: '46', label: 'PRs merged' },
       // Issues closed by these PRs
       { num: '28', label: 'Issues resolved' },
       { num: '31', label: 'Code reviews' }
@@ -66,7 +66,7 @@ export const RECAP_CURATED = {
     // Merged into the sync branch that shipped through #2114.
     highlight: { number: 2120, summary: 'A cleaner architecture for board sync' },
     stats: [
-      { num: '8', label: 'PRs merged' },
+      { num: '10', label: 'PRs merged' },
       { num: '25', label: 'Code reviews' }
     ]
   },
@@ -114,5 +114,35 @@ export const RECAP_CURATED = {
     role: { name: 'First merged PR', line: 'Kept sync status accurate and the project’s dependencies and CI healthy.' },
     focus: 'Sync and project health',
     highlight: { number: 2610, summary: 'The sync button shows the right status after a restart' }
+  },
+  Basheer009: {
+    role: { name: 'First merged PR', line: 'Put the remove button in the right place for right-to-left languages.' },
+    focus: 'Right-to-left languages',
+    highlight: { number: 2388, summary: 'Remove buttons that follow right-to-left layouts' }
+  },
+  kalongol: {
+    role: { name: 'First merged PR', line: 'Made board import accept only files that hold a real board.' },
+    focus: 'Board import',
+    highlight: { number: 2472, summary: 'Imports that accept only real boards' }
+  },
+  jay23606: {
+    role: { name: 'First merged PR', line: 'Kept communicators tidy when someone deletes a board.' },
+    focus: 'Board management',
+    highlight: { number: 2600, summary: 'Communicators stay tidy when a board is deleted' }
+  },
+  'Puneet-S16': {
+    role: { name: 'First merged PR', line: 'Kept people’s symbol searches out of app telemetry.' },
+    focus: 'Privacy',
+    highlight: { number: 2693, summary: 'Symbol searches stay out of telemetry' }
+  },
+  'pranaykhodade1922-dot': {
+    role: { name: 'First merged PR', line: 'Brought the repeat-last-spoken shortcut to the Windows app.' },
+    focus: 'Windows app',
+    highlight: { number: 2694, summary: 'Repeat last spoken works in the Windows app' }
+  },
+  slvs26: {
+    role: { name: 'First merged PR', line: 'Made exports keep empty boards and print every tile.' },
+    focus: 'Board export and printing',
+    highlight: { number: 2698, summary: 'Exports keep empty boards and print every tile' }
   }
 };
