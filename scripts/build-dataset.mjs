@@ -1248,7 +1248,7 @@ const fmtDay = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { m
 // The description below names what these PRs improved; re-check it if the authors change.
 const expectedWaveAuthors = [
   'pando-b', 'TafsirFaiyaz', 'Cat441', 'MikeFTV', '1sh22', 'Subhadip-Paul2006',
-  'Puneet-S16', 'pranaykhodade1922-dot', 'slvs26', 'Basheer009', 'kalongol', 'jay23606'
+  'Puneet-S16', 'pranaykhodade1922-dot', 'slvs26', 'Basheer009', 'kalongol', 'jay23606', 'lkienkle11'
 ];
 if (waveAuthors.length !== expectedWaveAuthors.length || !expectedWaveAuthors.every((a) => waveAuthors.includes(a))) {
   throw new Error(`Newcomer wave copy assumes ${expectedWaveAuthors.join(', ')}; got ${waveAuthors.join(', ')}`);
@@ -1270,7 +1270,7 @@ const greatestHits = [
     statLabel: `${wavePrs.length} merged PRs · ${fmtDay(waveFirstDay)}–${fmtDay(waveLastDay).replace(/^[A-Za-z]+ /, '')}`,
     title: `${capWord(waveAuthors.length)} new contributors in ${numberWords[waveDays] || waveDays} days`,
     description:
-      `${waveAuthors.map((a) => '@' + a).join(', ').replace(/, ([^,]*)$/, ' and $1')} landed their first Cboard PRs in just ${numberWords[waveDays] || waveDays} days, improving saving, sign-in, symbol downloads, printing, board import, export and deletion, right-to-left layouts, search privacy and the Windows app.`,
+      `${waveAuthors.map((a) => '@' + a).join(', ').replace(/, ([^,]*)$/, ' and $1')} landed their first Cboard PRs in just ${numberWords[waveDays] || waveDays} days, improving saving, sign-in, symbol downloads, offline pictures, printing, board import, export and deletion, right-to-left layouts, search privacy and the Windows app.`,
     newcomers: waveAuthors.length,
     days: waveDays,
     url: waveSearchUrl,

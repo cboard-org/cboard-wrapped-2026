@@ -28,7 +28,7 @@ export const RECAP_CURATED = {
       // Test-suite PRs: 2556 2564 2567 2568 2570 2571 2572 2574 2575 2576 2577 2578 2580 2607 2609 2614 2615 2620
       // 2621 2622 2623 2624 2625 2627 2628 2629 2630 2631 2632 2633 2634 2635 2649 2650 2652 2654
       { num: '36', label: 'PRs strengthening tests' },
-      { num: '13', label: 'Code reviews' }
+      { num: '14', label: 'Code reviews' }
     ]
   },
   RodriSanchez1: {
@@ -144,5 +144,10 @@ export const RECAP_CURATED = {
     role: { name: 'First merged PR', line: 'Made exports keep empty boards and print every tile.' },
     focus: 'Board export and printing',
     highlight: { number: 2698, summary: 'Exports keep empty boards and print every tile' }
+  },
+  lkienkle11: {
+    role: { name: 'First merged PR', line: 'Kept offline pictures loading when the image cache restarts.' },
+    focus: 'Offline pictures',
+    highlight: { number: 2710, summary: 'Offline pictures keep loading when the cache restarts' }
   }
 };

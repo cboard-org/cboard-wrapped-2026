@@ -9,8 +9,8 @@ Cboard is an open-source augmentative and alternative communication (AAC) app th
 Cboard turns 10 in February 2027. Before then, we put together a recap of what our open-source community did in 2026 (through December 17):
 
 - **79 people** took part, through code, reviews, accessibility audits, issue reports and translation proofreading
-- **15 contributors** had their first Cboard pull request merged
-- **233 pull requests merged** and **10 releases** published
+- **16 contributors** had their first Cboard pull request merged
+- **234 pull requests merged** and **10 releases** published
 - **Eye Control:** people can now select symbols by blinking at an ordinary camera, on the web and in the Android app
 - **Offline:** boards can grow beyond the browser's small storage limit, and symbol pictures stay available without an internet connection
 - **Board sync and backups:** boards follow people across their devices, and OpenBoard (.obz) backups now keep every image

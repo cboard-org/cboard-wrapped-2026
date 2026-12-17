@@ -7,8 +7,8 @@ The full dataset behind the page is available as [`data/wrapped-2026.json`](./da
 ## 1. Scope & Reporting Window
 
 - **Repository:** Exclusively [`cboard-org/cboard`](https://github.com/cboard-org/cboard).
-- **Reporting window (UTC):** `2026-01-01T00:00:00Z` through `2026-12-17T14:37:23Z` (351 calendar days, **Year-to-Date**).
-- **Baseline & snapshot commits (`master`):** `3b2dcfeca5fd24e3eb0be5222906820e9b52530e` (last commit before 2026-01-01 UTC) through `e876aa0f14b909878ef6924a760a167c27bf6ac2`.
+- **Reporting window (UTC):** `2026-01-01T00:00:00Z` through `2026-12-17T15:17:24Z` (351 calendar days, **Year-to-Date**).
+- **Baseline & snapshot commits (`master`):** `3b2dcfeca5fd24e3eb0be5222906820e9b52530e` (last commit before 2026-01-01 UTC) through `20480ce04461a3efdf34fbd40112c74c8a78c5a5`.
 - **Historical context:** Pre-2026 repository records (complete PR index, complete issue index, and pre-2026 git log) are consulted strictly to establish whether a contributor participated before 2026, whether a merged PR was a contributor’s first-ever merged Cboard PR, the age of resolved issues, and open backlog counts on January 1, 2026.
 - **Out of scope:** Other Cboard repositories (public or private), Crowdin translation counts, Discord activity, app-store download/crash analytics, and production user telemetry.
 
@@ -44,16 +44,16 @@ Every account active in 2026 was audited manually. Accounts with `type === 'Bot'
 | --- | --- |
 | **Unique human contributors (79)** | Distinct non-bot GitHub users who performed at least one 2026 action in the window: authored a 2026 commit on `master`, opened or had a PR merged, merged a PR, submitted a PR review, opened an issue, posted an issue/PR/review comment, published a release, or participated in a GitHub Discussion. Authors whose pre-2026 PRs were only closed by someone else during 2026 stale cleanup are **not** counted unless they acted in 2026. |
 | **First-time vs. returning contributors (73 / 6)** | Checked against actual pre-2026 timestamps (`< 2026-01-01T00:00:00Z`) across all PRs, issues, pre-2026 comments/reviews, and git commit history. Importantly, commenting for the first time in 2026 on an older issue (such as 2017’s `#89`) is classified as **first-time**, not returning. |
-| **First-ever merged PR contributors (15)** | Human contributors with ≥1 merged PR in 2026 and **0** merged PRs on `cboard-org/cboard` before `2026-01-01T00:00:00Z`. |
-| **Commits on `master` (969 human; 820 non-merge)** | Commits reachable from the cutoff commit whose `committerDate` falls inside the UTC window (`969` human + `9` bot = `978`, matching `git rev-list --count --since=2026-01-01T00:00:00Z`). |
-| **Code reviews (90)** | GitHub PR reviews submitted in the window by a human on **someone else’s** PR. Replying in a review thread on your own PR also creates a GitHub “review”; those 64 replies are not counted as reviews. The Review role and filter use the same rule (5 reviewers). |
-| **Issues closed vs. resolved (183 / 127)** | GitHub issues (strictly excluding PRs) closed during 2026: `44` closed as `NOT_PLANNED` (35) or `DUPLICATE` (9); `139` closed as `COMPLETED`. During manual inspection of the December 11 and December 17 backlog triage, `12` `COMPLETED` issues (`#758`, `#950`, `#1296`, `#1337`, `#1420`, `#1461`, `#1508`, `#1579`, `#1580`, `#1810`, `#1843`, `#2001`) were explicitly noted as having been resolved in prior years (2019–2025) and are separated as **historical housekeeping closures**, leaving **127** issues resolved by 2026 work. |
+| **First-ever merged PR contributors (16)** | Human contributors with ≥1 merged PR in 2026 and **0** merged PRs on `cboard-org/cboard` before `2026-01-01T00:00:00Z`. |
+| **Commits on `master` (970 human; 821 non-merge)** | Commits reachable from the cutoff commit whose `committerDate` falls inside the UTC window (`970` human + `9` bot = `979`, matching `git rev-list --count --since=2026-01-01T00:00:00Z`). |
+| **Code reviews (91)** | GitHub PR reviews submitted in the window by a human on **someone else’s** PR. Replying in a review thread on your own PR also creates a GitHub “review”; those 64 replies are not counted as reviews. The Review role and filter use the same rule (5 reviewers). |
+| **Issues closed vs. resolved (184 / 128)** | GitHub issues (strictly excluding PRs) closed during 2026: `44` closed as `NOT_PLANNED` (35) or `DUPLICATE` (9); `140` closed as `COMPLETED`. During manual inspection of the December 11 and December 17 backlog triage, `12` `COMPLETED` issues (`#758`, `#950`, `#1296`, `#1337`, `#1420`, `#1461`, `#1508`, `#1579`, `#1580`, `#1810`, `#1843`, `#2001`) were explicitly noted as having been resolved in prior years (2019–2025) and are separated as **historical housekeeping closures**, leaving **128** issues resolved by 2026 work. |
 | **Open backlog (Jan 1 → Dec 17)** | Reconstructed from each issue/PR’s `createdAt`, `CLOSED_EVENT`, and `REOPENED_EVENT` timeline timestamps so reopened items are counted accurately at both boundaries. |
-| **PR change types & product areas** | Deterministic rule-based classification combining PR titles, conventional commit prefixes, labels, and changed file paths. **Change types** are mutually exclusive (sum = 233); **Product areas** are multi-label (a single PR can touch multiple areas). |
-| **Dependency changes (14 added / 15 removed / 28 updated)** | `dependencies` and `devDependencies` in `package.json` compared between the baseline commit (`3b2dcfec`) and the snapshot commit (`e876aa0f`). |
+| **PR change types & product areas** | Deterministic rule-based classification combining PR titles, conventional commit prefixes, labels, and changed file paths. **Change types** are mutually exclusive (sum = 234); **Product areas** are multi-label (a single PR can touch multiple areas). |
+| **Dependency changes (14 added / 15 removed / 28 updated)** | `dependencies` and `devDependencies` in `package.json` compared between the baseline commit (`3b2dcfec`) and the snapshot commit (`20480ce0`). |
 | **CHAOSS Contributor Absence Factor** | Minimum number of distinct human contributors accounting for ≥50% of merged human PRs (1) or human commits (2). |
 | **CHAOSS Time to First Human Response** | Elapsed hours from item creation to the first comment, review, or merge event by a **different human** (strictly excluding bots and self-comments). Reported as medians and interquartile ranges (IQR) rather than means. |
-| **CHAOSS Peer Review Coverage** | Share of merged human PRs with at least one GitHub Review submitted by a different human (`31/233 = 13.3%`), reported alongside broader peer interaction (reviews, comments, or merges by another human: `21/21` for merged community PRs). |
+| **CHAOSS Peer Review Coverage** | Share of merged human PRs with at least one GitHub Review submitted by a different human (`32/234 = 13.7%`), reported alongside broader peer interaction (reviews, comments, or merges by another human: `22/22` for merged community PRs). |
 
 ### Feature credits ("Built by")
 
@@ -67,7 +67,7 @@ Reviews, tests and documentation alone are not credited as building a feature. B
 
 ## 5. Independent Verification
 
-`scripts/verify-dataset.mjs` asserts 19 invariants including secret/email hygiene, zero bots in human lists, exact arithmetic rollups across monthly and category breakdowns, and exact cross-checks against local `git rev-list` (`978` total / `829` non-merge) and independent live GitHub Search queries (`236` total merged PRs, `204` opened issues).
+`scripts/verify-dataset.mjs` asserts 19 invariants including secret/email hygiene, zero bots in human lists, exact arithmetic rollups across monthly and category breakdowns, and exact cross-checks against local `git rev-list` (`979` total / `830` non-merge) and independent live GitHub Search queries (`237` total merged PRs, `204` opened issues).
 
 ## 6. Metrics Intentionally Avoided
 
@@ -75,7 +75,7 @@ We deliberately omit lines-of-code rankings, commit-count leaderboards, individu
 
 ## 7. Known Limitations
 
-1. **Year-to-date cutoff:** This snapshot ends `2026-12-17T14:37:23Z`. Re-run `npm run refresh` after `2026-12-31T23:59:59Z` to publish the complete calendar year.
+1. **Year-to-date cutoff:** This snapshot ends `2026-12-17T15:17:24Z`. Re-run `npm run refresh` after `2026-12-31T23:59:59Z` to publish the complete calendar year.
 2. **Fork counts:** GitHub’s REST forks endpoint returns only currently existing public forks; forks created and later deleted in 2026 are not observable.
 3. **GitHub Releases ≠ verified store rollouts:** The 10 GitHub releases represent tagged repository releases, not verified Google Play, App Store, or Microsoft Store rollout dates.
 4. **Off-GitHub community work:** Crowdin translation volume, Discord support, user advocacy, and speech-therapist feedback are vital to Cboard but live outside `cboard-org/cboard` GitHub data.
