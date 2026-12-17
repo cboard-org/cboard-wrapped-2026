@@ -1263,9 +1263,14 @@ const capWord = (n) => { const w = numberWords[n] || String(n); return w[0].toUp
 
 // Busiest-day quiz fact; the rest of the page does not show it.
 const quizBusiestDay = busiestDay;
-const quizBusiestDayNewcomers = firstEverMergedPrClass.filter(
-  (c) => (c.recap?.highlight || c.highlights.find((h) => h.kind === 'pr_merged'))?.date === quizBusiestDay.date
-).length;
+// Count by each newcomer's earliest merged PR, not their recap highlight (which may be a later PR).
+const quizBusiestDayNewcomers = firstEverMergedPrClass.filter((c) => {
+  const firstMerge = humanPrsMerged
+    .filter((p) => p.author.login === c.login)
+    .map((p) => p.mergedAt)
+    .sort()[0];
+  return firstMerge && toUtcDay(firstMerge) === quizBusiestDay.date;
+}).length;
 if (!quizBusiestDay.date.startsWith('2026-12') || quizBusiestDayNewcomers < 2) {
   throw new Error(`Quiz q2 copy assumes a December busiest day with newcomers; got ${quizBusiestDay.date} (${quizBusiestDayNewcomers})`);
 }
