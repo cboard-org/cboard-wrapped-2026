@@ -4198,7 +4198,7 @@
       },
       {
         "id": "q2",
-        "question": "How many contributions landed on Cboard’s busiest day of 2026?",
+        "question": "How much GitHub activity did Cboard see on its busiest day of 2026?",
         "options": [
           {
             "id": "a",
@@ -4224,29 +4224,29 @@
       },
       {
         "id": "q3",
-        "question": "Which part of Cboard’s code changed in the most merged PRs?",
+        "question": "How many lines of code did Cboard remove to meet Google Play’s photo permission rules?",
         "options": [
           {
             "id": "a",
-            "label": "Text-to-speech"
+            "label": "1 line"
           },
           {
             "id": "b",
-            "label": "Creating, editing and syncing boards"
+            "label": "12 lines"
           },
           {
             "id": "c",
-            "label": "Settings screens"
+            "label": "140 lines"
           },
           {
             "id": "d",
-            "label": "Translations"
+            "label": "900 lines"
           }
         ],
-        "correctId": "b",
-        "explanation": "Board.actions.js, which creates, edits, saves and syncs boards, changed in 25 merged PRs. The four most-changed files all handle boards.",
-        "linkLabel": "See the file",
-        "linkUrl": "https://github.com/cboard-org/cboard/blob/master/src/components/Board/Board.actions.js"
+        "correctId": "a",
+        "explanation": "@martinbedouret removed a single line to drop an unnecessary Android photo permission.",
+        "linkLabel": "See the one-line change",
+        "linkUrl": "https://github.com/cboard-org/cboard/pull/2355"
       },
       {
         "id": "q4",

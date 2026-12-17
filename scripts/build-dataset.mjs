@@ -1261,16 +1261,11 @@ const waveSearchUrl =
 const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 const capWord = (n) => { const w = numberWords[n] || String(n); return w[0].toUpperCase() + w.slice(1); };
 
-// Quiz facts the rest of the page does not show, so the Greatest Hits keep their surprises.
+// Busiest-day quiz fact; the rest of the page does not show it.
 const quizBusiestDay = busiestDay;
 const quizBusiestDayNewcomers = firstEverMergedPrClass.filter(
   (c) => (c.recap?.highlight || c.highlights.find((h) => h.kind === 'pr_merged'))?.date === quizBusiestDay.date
 ).length;
-const quizTopFile = topModifiedFiles[0];
-if (!/^src\/components\/Board\/Board\.actions\.js$/.test(quizTopFile.path) ||
-    !topModifiedFiles.slice(0, 4).every((f) => f.path.startsWith('src/components/Board/'))) {
-  throw new Error(`Quiz q3 copy assumes Board.actions.js leads and the top four files are board code; got ${topModifiedFiles.slice(0, 4).map((f) => f.path).join(', ')}`);
-}
 if (!quizBusiestDay.date.startsWith('2026-12') || quizBusiestDayNewcomers < 2) {
   throw new Error(`Quiz q2 copy assumes a December busiest day with newcomers; got ${quizBusiestDay.date} (${quizBusiestDayNewcomers})`);
 }
@@ -1625,7 +1620,7 @@ const dataset = {
       },
       {
         id: 'q2',
-        question: 'How many contributions landed on Cboard’s busiest day of 2026?',
+        question: 'How much GitHub activity did Cboard see on its busiest day of 2026?',
         options: [
           { id: 'a', label: '30' },
           { id: 'b', label: '60' },
@@ -1639,17 +1634,17 @@ const dataset = {
       },
       {
         id: 'q3',
-        question: 'Which part of Cboard’s code changed in the most merged PRs?',
+        question: 'How many lines of code did Cboard remove to meet Google Play’s photo permission rules?',
         options: [
-          { id: 'a', label: 'Text-to-speech' },
-          { id: 'b', label: 'Creating, editing and syncing boards' },
-          { id: 'c', label: 'Settings screens' },
-          { id: 'd', label: 'Translations' }
+          { id: 'a', label: '1 line' },
+          { id: 'b', label: '12 lines' },
+          { id: 'c', label: '140 lines' },
+          { id: 'd', label: '900 lines' }
         ],
-        correctId: 'b',
-        explanation: `${quizTopFile.path.split('/').pop()}, which creates, edits, saves and syncs boards, changed in ${quizTopFile.mergedPrs} merged PRs. The four most-changed files all handle boards.`,
-        linkLabel: 'See the file',
-        linkUrl: `https://github.com/cboard-org/cboard/blob/master/${quizTopFile.path}`
+        correctId: 'a',
+        explanation: '@martinbedouret removed a single line to drop an unnecessary Android photo permission.',
+        linkLabel: 'See the one-line change',
+        linkUrl: 'https://github.com/cboard-org/cboard/pull/2355'
       },
       {
         id: 'q4',
