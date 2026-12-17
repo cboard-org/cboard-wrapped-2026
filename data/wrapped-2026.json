@@ -3907,7 +3907,7 @@
     "milestones": [
       {
         "title": "Retired Enzyme and snapshot testing",
-        "detail": "Ported component tests to React Testing Library, removed Enzyme, react-test-renderer, and jest-mock-axios, and added ESLint rules enforcing meaningful assertions.",
+        "detail": "Component tests now use React Testing Library, and lint rules keep their assertions meaningful.",
         "links": [
           {
             "label": "#2578",
@@ -3925,7 +3925,7 @@
       },
       {
         "title": "Modernized developer tooling",
-        "detail": "Replaced Yarn v1 with npm, upgraded Node.js to 26 LTS, adopted Prettier 3 with a clean .git-blame-ignore-revs baseline, and upgraded Playwright.",
+        "detail": "Moved from Yarn v1 to npm on Node.js 26 LTS, with Prettier 3 formatting the whole codebase.",
         "links": [
           {
             "label": "#2312",
@@ -3943,7 +3943,7 @@
       },
       {
         "title": "Stronger CI and contributor workflows",
-        "detail": "Added PR production build checks, i18n message key verification in CI, SECURITY.md, issue/PR templates, sync architecture docs, and AGENTS.md.",
+        "detail": "Every PR now runs a production build and a translation-key check, and contributors get templates and clearer guides.",
         "links": [
           {
             "label": "#2539",
@@ -3961,7 +3961,7 @@
       },
       {
         "title": "Cleaned up unused code",
-        "detail": "Removed unused files, exports and scripts, retired older docs, consolidated tests, and trimmed dependencies the app no longer needs.",
+        "detail": "Removed unused code, old docs, duplicate tests and dependencies the app no longer needs.",
         "links": [
           {
             "label": "#2609",
@@ -4014,7 +4014,7 @@
       "stat": "9 years later",
       "statLabel": "",
       "title": "Volunteers proofreading translations",
-      "description": "Five volunteers came to a 2017 thread to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese and Italian on Crowdin.",
+      "description": "Five volunteers joined a 2017 translation thread to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese and Italian on Crowdin.",
       "url": "https://github.com/cboard-org/cboard/issues/89",
       "primaryLabel": "Read the thread",
       "accent": "green"
@@ -4172,7 +4172,7 @@
     "quiz": [
       {
         "id": "q1",
-        "question": "Who built offline symbols for Global Symbols?",
+        "question": "Who made Global Symbols work offline?",
         "options": [
           {
             "id": "a",
@@ -4192,61 +4192,61 @@
           }
         ],
         "correctId": "b",
-        "explanation": "@eturino asked for offline symbols, then built them with @RodriSanchez1.",
+        "explanation": "@eturino asked for offline symbols, then built them with @RodriSanchez1. It was their first merged Cboard PR.",
         "linkLabel": "See the PR",
         "linkUrl": "https://github.com/cboard-org/cboard/pull/2244"
       },
       {
         "id": "q2",
-        "question": "Volunteers were still working on a translation issue opened how many years ago?",
+        "question": "How many contributions landed on Cboard’s busiest day of 2026?",
         "options": [
           {
             "id": "a",
-            "label": "2 years"
+            "label": "30"
           },
           {
             "id": "b",
-            "label": "4 years"
+            "label": "60"
           },
           {
             "id": "c",
-            "label": "6 years"
+            "label": "130"
           },
           {
             "id": "d",
-            "label": "9 years"
+            "label": "300"
           }
         ],
-        "correctId": "d",
-        "explanation": "In 2026, five volunteers signed up on a thread opened in 2017 to proofread five languages.",
-        "linkLabel": "Read the thread",
-        "linkUrl": "https://github.com/cboard-org/cboard/issues/89"
+        "correctId": "c",
+        "explanation": "On December 13, people made 64 commits and 35 pull requests, plus reviews, comments and issues. Four newcomers had their first PR merged that day.",
+        "linkLabel": "See the activity calendar",
+        "linkUrl": "#rhythm"
       },
       {
         "id": "q3",
-        "question": "How many lines of code did Cboard remove to meet Google Play’s photo permission rules?",
+        "question": "Which part of Cboard’s code changed in the most merged PRs?",
         "options": [
           {
             "id": "a",
-            "label": "1 line"
+            "label": "Text-to-speech"
           },
           {
             "id": "b",
-            "label": "12 lines"
+            "label": "Creating, editing and syncing boards"
           },
           {
             "id": "c",
-            "label": "140 lines"
+            "label": "Settings screens"
           },
           {
             "id": "d",
-            "label": "900 lines"
+            "label": "Translations"
           }
         ],
-        "correctId": "a",
-        "explanation": "@martinbedouret removed a single line to drop an unnecessary Android photo permission.",
-        "linkLabel": "See the one-line change",
-        "linkUrl": "https://github.com/cboard-org/cboard/pull/2355"
+        "correctId": "b",
+        "explanation": "Board.actions.js, which creates, edits, saves and syncs boards, changed in 25 merged PRs. The four most-changed files all handle boards.",
+        "linkLabel": "See the file",
+        "linkUrl": "https://github.com/cboard-org/cboard/blob/master/src/components/Board/Board.actions.js"
       },
       {
         "id": "q4",
@@ -4270,7 +4270,7 @@
           }
         ],
         "correctId": "c",
-        "explanation": "Sixteen people got their first Cboard PR merged in 2026.",
+        "explanation": "Sixteen people got their first Cboard PR merged in 2026, thirteen of them in six days in December.",
         "linkLabel": "See the first merged PRs",
         "linkUrl": "#recognition"
       }

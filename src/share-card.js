@@ -202,7 +202,7 @@ export function loadContributorAvatar(contributor, timeoutMs = 4000) {
 function tileFill(roleName) {
   if (roleName === 'Translator') return '#B9F0C5';
   if (roleName === 'Issue reporter') return '#BBDEFB';
-  if (roleName === 'Reviewer' || roleName === 'Voice in the conversation') return '#E1C6FF';
+  if (roleName === 'Reviewer' || roleName === 'Community member') return '#E1C6FF';
   return '#FFF176';
 }
 

@@ -1261,6 +1261,20 @@ const waveSearchUrl =
 const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 const capWord = (n) => { const w = numberWords[n] || String(n); return w[0].toUpperCase() + w.slice(1); };
 
+// Quiz facts the rest of the page does not show, so the Greatest Hits keep their surprises.
+const quizBusiestDay = busiestDay;
+const quizBusiestDayNewcomers = firstEverMergedPrClass.filter(
+  (c) => (c.recap?.highlight || c.highlights.find((h) => h.kind === 'pr_merged'))?.date === quizBusiestDay.date
+).length;
+const quizTopFile = topModifiedFiles[0];
+if (!/^src\/components\/Board\/Board\.actions\.js$/.test(quizTopFile.path) ||
+    !topModifiedFiles.slice(0, 4).every((f) => f.path.startsWith('src/components/Board/'))) {
+  throw new Error(`Quiz q3 copy assumes Board.actions.js leads and the top four files are board code; got ${topModifiedFiles.slice(0, 4).map((f) => f.path).join(', ')}`);
+}
+if (!quizBusiestDay.date.startsWith('2026-12') || quizBusiestDayNewcomers < 2) {
+  throw new Error(`Quiz q2 copy assumes a December busiest day with newcomers; got ${quizBusiestDay.date} (${quizBusiestDayNewcomers})`);
+}
+
 const greatestHits = [
   {
     id: 'newcomer-wave',
@@ -1300,7 +1314,7 @@ const greatestHits = [
     statLabel: '',
     title: 'Volunteers proofreading translations',
     description:
-      'Five volunteers came to a 2017 thread to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese and Italian on Crowdin.',
+      'Five volunteers joined a 2017 translation thread to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese and Italian on Crowdin.',
     url: iss89.url,
     primaryLabel: 'Read the thread',
     accent: 'green'
@@ -1545,7 +1559,7 @@ const dataset = {
     milestones: [
       {
         title: 'Retired Enzyme and snapshot testing',
-        detail: 'Ported component tests to React Testing Library, removed Enzyme, react-test-renderer, and jest-mock-axios, and added ESLint rules enforcing meaningful assertions.',
+        detail: 'Component tests now use React Testing Library, and lint rules keep their assertions meaningful.',
         links: [
           { label: '#2578', url: 'https://github.com/cboard-org/cboard/pull/2578' },
           { label: '#2580', url: 'https://github.com/cboard-org/cboard/pull/2580' },
@@ -1554,7 +1568,7 @@ const dataset = {
       },
       {
         title: 'Modernized developer tooling',
-        detail: 'Replaced Yarn v1 with npm, upgraded Node.js to 26 LTS, adopted Prettier 3 with a clean .git-blame-ignore-revs baseline, and upgraded Playwright.',
+        detail: 'Moved from Yarn v1 to npm on Node.js 26 LTS, with Prettier 3 formatting the whole codebase.',
         links: [
           { label: '#2312', url: 'https://github.com/cboard-org/cboard/pull/2312' },
           { label: '#2316', url: 'https://github.com/cboard-org/cboard/pull/2316' },
@@ -1563,7 +1577,7 @@ const dataset = {
       },
       {
         title: 'Stronger CI and contributor workflows',
-        detail: 'Added PR production build checks, i18n message key verification in CI, SECURITY.md, issue/PR templates, sync architecture docs, and AGENTS.md.',
+        detail: 'Every PR now runs a production build and a translation-key check, and contributors get templates and clearer guides.',
         links: [
           { label: '#2539', url: 'https://github.com/cboard-org/cboard/pull/2539' },
           { label: '#2675', url: 'https://github.com/cboard-org/cboard/pull/2675' },
@@ -1572,7 +1586,7 @@ const dataset = {
       },
       {
         title: 'Cleaned up unused code',
-        detail: 'Removed unused files, exports and scripts, retired older docs, consolidated tests, and trimmed dependencies the app no longer needs.',
+        detail: 'Removed unused code, old docs, duplicate tests and dependencies the app no longer needs.',
         links: [
           { label: '#2609', url: 'https://github.com/cboard-org/cboard/pull/2609' },
           { label: '#2677', url: 'https://github.com/cboard-org/cboard/pull/2677' },
@@ -1597,7 +1611,7 @@ const dataset = {
     quiz: [
       {
         id: 'q1',
-        question: 'Who built offline symbols for Global Symbols?',
+        question: 'Who made Global Symbols work offline?',
         options: [
           { id: 'a', label: 'The core team' },
           { id: 'b', label: 'The person who asked for it' },
@@ -1605,37 +1619,37 @@ const dataset = {
           { id: 'd', label: 'A translation volunteer' }
         ],
         correctId: 'b',
-        explanation: '@eturino asked for offline symbols, then built them with @RodriSanchez1.',
+        explanation: '@eturino asked for offline symbols, then built them with @RodriSanchez1. It was their first merged Cboard PR.',
         linkLabel: 'See the PR',
         linkUrl: 'https://github.com/cboard-org/cboard/pull/2244'
       },
       {
         id: 'q2',
-        question: 'Volunteers were still working on a translation issue opened how many years ago?',
+        question: 'How many contributions landed on Cboard’s busiest day of 2026?',
         options: [
-          { id: 'a', label: '2 years' },
-          { id: 'b', label: '4 years' },
-          { id: 'c', label: '6 years' },
-          { id: 'd', label: '9 years' }
+          { id: 'a', label: '30' },
+          { id: 'b', label: '60' },
+          { id: 'c', label: String(quizBusiestDay.total) },
+          { id: 'd', label: '300' }
         ],
-        correctId: 'd',
-        explanation: 'In 2026, five volunteers signed up on a thread opened in 2017 to proofread five languages.',
-        linkLabel: 'Read the thread',
-        linkUrl: 'https://github.com/cboard-org/cboard/issues/89'
+        correctId: 'c',
+        explanation: `On ${fmtDay(quizBusiestDay.date).replace(/^Dec /, 'December ')}, people made ${quizBusiestDay.commits} commits and ${quizBusiestDay.prs} pull requests, plus reviews, comments and issues. ${capWord(quizBusiestDayNewcomers)} newcomers had their first PR merged that day.`,
+        linkLabel: 'See the activity calendar',
+        linkUrl: '#rhythm'
       },
       {
         id: 'q3',
-        question: 'How many lines of code did Cboard remove to meet Google Play’s photo permission rules?',
+        question: 'Which part of Cboard’s code changed in the most merged PRs?',
         options: [
-          { id: 'a', label: '1 line' },
-          { id: 'b', label: '12 lines' },
-          { id: 'c', label: '140 lines' },
-          { id: 'd', label: '900 lines' }
+          { id: 'a', label: 'Text-to-speech' },
+          { id: 'b', label: 'Creating, editing and syncing boards' },
+          { id: 'c', label: 'Settings screens' },
+          { id: 'd', label: 'Translations' }
         ],
-        correctId: 'a',
-        explanation: '@martinbedouret removed a single line to drop an unnecessary Android photo permission.',
-        linkLabel: 'See the one-line change',
-        linkUrl: 'https://github.com/cboard-org/cboard/pull/2355'
+        correctId: 'b',
+        explanation: `${quizTopFile.path.split('/').pop()}, which creates, edits, saves and syncs boards, changed in ${quizTopFile.mergedPrs} merged PRs. The four most-changed files all handle boards.`,
+        linkLabel: 'See the file',
+        linkUrl: `https://github.com/cboard-org/cboard/blob/master/${quizTopFile.path}`
       },
       {
         id: 'q4',
@@ -1647,7 +1661,7 @@ const dataset = {
           { id: 'd', label: '24 people' }
         ],
         correctId: 'c',
-        explanation: `${capWord(firstEverMergedPrClass.length)} people got their first Cboard PR merged in 2026.`,
+        explanation: `${capWord(firstEverMergedPrClass.length)} people got their first Cboard PR merged in 2026, ${numberWords[waveAuthors.length] || waveAuthors.length} of them in ${numberWords[waveDays] || waveDays} days in December.`,
         linkLabel: 'See the first merged PRs',
         linkUrl: '#recognition'
       }

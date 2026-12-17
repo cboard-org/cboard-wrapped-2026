@@ -217,10 +217,10 @@ function pickRole(c) {
   // PRs before issues, so the role matches the "PRs opened" number shown beside it.
   if (c.prsOpenedCount === 1) return { name: 'Contributor', line: 'Opened a pull request to improve Cboard.' };
   if (c.prsOpenedCount > 1) return { name: 'Contributor', line: 'Opened pull requests to improve Cboard.' };
-  if (c.issuesOpenedCount > 0) return { name: 'Issue reporter', line: 'Flagged problems and ideas so they could be worked on.' };
-  if (comments === 1) return { name: 'Voice in the conversation', line: 'Added their voice to a Cboard discussion.' };
-  if (comments > 1) return { name: 'Voice in the conversation', line: 'Shared ideas and feedback on issues and pull requests.' };
-  return { name: 'Participant', line: 'Took part in Cboard’s 2026.' };
+  if (c.issuesOpenedCount > 0) return { name: 'Issue reporter', line: 'Reported issues and suggested improvements.' };
+  if (comments === 1) return { name: 'Community member', line: 'Joined a Cboard discussion.' };
+  if (comments > 1) return { name: 'Community member', line: 'Shared ideas and feedback on issues and pull requests.' };
+  return { name: 'Participant', line: 'Contributed to Cboard in 2026.' };
 }
 
 /** Plain-language facts for one person's recap. No rankings: every contribution counts the same. */
@@ -323,7 +323,7 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
     if (matches.length === 0) {
       openList(
         `<li class="combo-empty" role="presentation">No 2026 contributor matches “${escapeHtml(q)}”.<br />
-          <a href="${GOOD_FIRST_ISSUES}" target="_blank" rel="noopener noreferrer">Be in next year’s: browse good first issues ↗</a></li>`,
+          <a href="${GOOD_FIRST_ISSUES}" target="_blank" rel="noopener noreferrer">Join us next year: browse good first issues ↗</a></li>`,
         'No matches.',
         -1
       );
