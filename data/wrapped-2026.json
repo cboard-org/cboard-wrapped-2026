@@ -3850,6 +3850,8 @@
       "benefit": "OpenBoard (.obz) backups now carry every tile image between web, Android, iOS, and Windows, and the installed apps feel steadier, from on-screen keyboards to Google Play’s photo picker.",
       "contributors": [
         "shayc",
+        "paytida",
+        "yasiraj",
         "martinbedouret",
         "tomivm",
         "emjlinn"
@@ -5545,9 +5547,9 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Put the remove button in the right place for right-to-left languages."
+          "line": "Proofread Cboard’s Arabic, then fixed a button for right-to-left languages."
         },
-        "focus": "Right-to-left languages",
+        "focus": "Arabic and right-to-left languages",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -6002,7 +6004,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Gave the navigation buttons names for screen readers, then improved voice settings and recording."
+          "line": "Named the navigation buttons for screen readers and improved voice recording."
         },
         "focus": "Accessibility and stability",
         "stats": null,
@@ -6302,7 +6304,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Asked for offline Global Symbols, then built the feature."
+          "line": "Asked for offline Global Symbols, then built it with @RodriSanchez1."
         },
         "focus": "Offline symbols",
         "stats": null,
@@ -6419,7 +6421,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made sure you can still pick from your saved boards when the server is down."
+          "line": "Made sure you can still choose which board a folder opens when the server is down."
         },
         "focus": "Board loading",
         "stats": null,
@@ -6819,7 +6821,22 @@
           "url": "https://github.com/cboard-org/cboard/issues/2306"
         }
       ],
-      "recap": null
+      "recap": {
+        "role": {
+          "name": "Accessibility",
+          "line": "Audited the board view for accessibility and reported seven improvements."
+        },
+        "focus": "Accessibility",
+        "stats": null,
+        "highlight": {
+          "kind": "issue",
+          "number": 2439,
+          "title": "A11y: header and side buttons have no visible focus indicator (WCAG 2.4.7)",
+          "summary": "Keyboard focus you can see around the board",
+          "date": "2026-11-30",
+          "url": "https://github.com/cboard-org/cboard/issues/2439"
+        }
+      }
     },
     {
       "login": "hiSandog",
@@ -7059,7 +7076,7 @@
       "discussionsCount": 0,
       "activeDaysCount": 1,
       "firstEventDate": "2026-02-26",
-      "firstEventDesc": "Opened issue #2117: task #628",
+      "firstEventDesc": "Opened issue #2117",
       "mostActiveMonth": "2026-02",
       "topAreas": [],
       "collaborators": {
@@ -7067,15 +7084,7 @@
         "reviewedBy": [],
         "mergedBy": []
       },
-      "highlights": [
-        {
-          "kind": "issue",
-          "number": 2117,
-          "title": "task #628",
-          "date": "2026-02-26",
-          "url": "https://github.com/cboard-org/cboard/issues/2117"
-        }
-      ],
+      "highlights": [],
       "recap": null
     },
     {
@@ -7538,7 +7547,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Fixed offline pictures, then came back to make copying boards more reliable."
+          "line": "Kept offline pictures loading, then came back to make copying boards more reliable."
         },
         "focus": "Offline pictures",
         "stats": null,
@@ -7994,7 +8003,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made sure a single-board backup imports, even if a folder it links to is gone."
+          "line": "Made sure a single-board backup imports, even if it links to a deleted board."
         },
         "focus": "Board backups",
         "stats": null,
@@ -8229,7 +8238,22 @@
           "url": "https://github.com/cboard-org/cboard/issues/89"
         }
       ],
-      "recap": null
+      "recap": {
+        "role": {
+          "name": "Translator",
+          "line": "Proofread all of Cboard’s Italian, with over 5,000 corrections."
+        },
+        "focus": "Italian translation",
+        "stats": null,
+        "highlight": {
+          "kind": "translation",
+          "number": 89,
+          "title": "Proof read machine translations",
+          "summary": "A full proofread of the Italian translation",
+          "date": "2026-11-06",
+          "url": "https://github.com/cboard-org/cboard/issues/89"
+        }
+      }
     },
     {
       "login": "NandiniSingh0023",
@@ -8527,7 +8551,22 @@
           "url": "https://github.com/cboard-org/cboard/pull/2430"
         }
       ],
-      "recap": null
+      "recap": {
+        "role": {
+          "name": "Co-author",
+          "line": "Co-wrote the fix that keeps pictures in backups."
+        },
+        "focus": "Board backups",
+        "stats": null,
+        "highlight": {
+          "kind": "pr_merged",
+          "number": 2667,
+          "title": "fix(Settings): restore tile images from OBZ backups",
+          "summary": "Backups that keep every picture",
+          "date": "2026-12-15",
+          "url": "https://github.com/cboard-org/cboard/pull/2667"
+        }
+      }
     },
     {
       "login": "peteti-avinash",
@@ -8781,7 +8820,22 @@
         "mergedBy": []
       },
       "highlights": [],
-      "recap": null
+      "recap": {
+        "role": {
+          "name": "Tester",
+          "line": "Tested other people’s fixes and caught two more problems, both now fixed."
+        },
+        "focus": "Testing",
+        "stats": null,
+        "highlight": {
+          "kind": "issue",
+          "number": 2755,
+          "title": "Slashes, colons and other characters in board names can break mobile exports",
+          "summary": "Mobile exports that handle symbols in board names",
+          "date": "2026-12-23",
+          "url": "https://github.com/cboard-org/cboard/issues/2755"
+        }
+      }
     },
     {
       "login": "RodriSanchez1",
@@ -9446,7 +9500,7 @@
       "recap": {
         "role": {
           "name": "Reliability",
-          "line": "Improved backup reliability and modernized component testing."
+          "line": "Modernized Cboard’s tests and teamed up on backups that keep every picture."
         },
         "focus": "Backups, testing and reliability",
         "stats": [
@@ -9870,7 +9924,22 @@
           "url": "https://github.com/cboard-org/cboard/issues/89"
         }
       ],
-      "recap": null
+      "recap": {
+        "role": {
+          "name": "Translator",
+          "line": "Proofread 1,000 of Cboard’s Japanese translations."
+        },
+        "focus": "Japanese translation",
+        "stats": null,
+        "highlight": {
+          "kind": "pr_closed",
+          "number": 2341,
+          "title": "docs: proofread Japanese translations (items 1-1000)",
+          "summary": "A proofread of 1,000 Japanese translations",
+          "date": "2026-09-09",
+          "url": "https://github.com/cboard-org/cboard/pull/2341"
+        }
+      }
     },
     {
       "login": "thr1sha",
@@ -10334,7 +10403,22 @@
           "url": "https://github.com/cboard-org/cboard/pull/2434"
         }
       ],
-      "recap": null
+      "recap": {
+        "role": {
+          "name": "Co-author",
+          "line": "Co-wrote the fix that keeps pictures in backups."
+        },
+        "focus": "Board backups",
+        "stats": null,
+        "highlight": {
+          "kind": "pr_merged",
+          "number": 2667,
+          "title": "fix(Settings): restore tile images from OBZ backups",
+          "summary": "Backups that keep every picture",
+          "date": "2026-12-15",
+          "url": "https://github.com/cboard-org/cboard/pull/2667"
+        }
+      }
     },
     {
       "login": "Yosr-Bejaoui",
@@ -10393,7 +10477,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Helped keyboard users skip past buttons they can’t use."
+          "line": "Made keyboard navigation skip greyed-out buttons."
         },
         "focus": "Keyboard access",
         "stats": null,

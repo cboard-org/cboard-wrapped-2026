@@ -1045,6 +1045,8 @@ const chaoss = {
 // ============================================================================
 // PRs kept out of public contributor highlights (still counted in totals).
 const HIGHLIGHT_EXCLUDED_PRS = new Set([2658]);
+// Issues whose title means nothing to a reader ("task #628").
+const HIGHLIGHT_EXCLUDED_ISSUES = new Set([2117]);
 
 function buildContributorHighlights(raw) {
   const items = [];
@@ -1070,7 +1072,10 @@ function buildContributorHighlights(raw) {
   }
   // Issues opened
   if (items.length < 4) {
-    const issObjs = raw.issuesOpened.map((n) => issueDeepMap.get(n)).filter(Boolean);
+    const issObjs = raw.issuesOpened
+      .filter((n) => !HIGHLIGHT_EXCLUDED_ISSUES.has(n))
+      .map((n) => issueDeepMap.get(n))
+      .filter(Boolean);
     for (const i of issObjs.slice(0, 4 - items.length)) {
       items.push({ kind: 'issue', number: i.number, title: i.title, date: toUtcDay(i.createdAt), url: i.url });
     }
@@ -1118,29 +1123,38 @@ function withPrSummary(item) {
 }
 
 /** Hand-picked recap (scripts/recap-curated.mjs), with the highlight's title, URL and date taken from GitHub data. */
-function buildCuratedRecap(login) {
+function buildCuratedRecap(raw) {
+  const { login } = raw;
   const entry = RECAP_CURATED[login];
   if (!entry) return null;
-  const pr = prDeepMap.get(entry.highlight.number);
-  if (!pr || !pr.mergedAt) throw new Error(`Curated highlight #${entry.highlight.number} for ${login} is not a merged PR`);
+  const { number, kind = 'pr_merged' } = entry.highlight;
+  const isPr = kind === 'pr_merged' || kind === 'pr_closed';
+  const item = (isPr ? prDeepMap : issueDeepMap).get(number);
+  if (!item || (kind === 'pr_merged' && !item.mergedAt)) {
+    throw new Error(`Curated highlight #${number} for ${login} is not a ${kind}`);
+  }
+  // Translators joined the 2017 thread #89 in 2026, so its own date would mislead.
+  const date = kind === 'pr_merged' ? item.mergedAt : kind === 'translation' ? raw.firstEventAt : item.createdAt;
   if (entry.stats && entry.stats.length > 4) throw new Error(`Curated recap for ${login} has more than 4 stats`);
   return {
     role: entry.role,
     focus: entry.focus || null,
     stats: entry.stats || null,
     highlight: {
-      kind: 'pr_merged',
-      number: pr.number,
-      title: pr.title,
+      kind,
+      number,
+      title: item.title,
       summary: entry.highlight.summary,
-      date: toUtcDay(pr.mergedAt),
-      url: pr.url
+      date: toUtcDay(date),
+      url: item.url
     }
   };
 }
 
 function summarizeEventDesc(desc) {
   if (!desc) return desc;
+  const issue = desc.match(/^(.*issue #(\d+)): .*$/);
+  if (issue && HIGHLIGHT_EXCLUDED_ISSUES.has(Number(issue[2]))) return issue[1];
   return desc.replace(/^(.*PR #(\d+)): .*$/, (whole, prefix, num) =>
     PR_SUMMARIES[num] ? `${prefix}: ${PR_SUMMARIES[num]}` : whole
   );
@@ -1201,7 +1215,7 @@ const contributorsList = [...humansMap.values()]
         mergedBy: [...raw.mergedBy.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([login, count]) => ({ login, count }))
       },
       highlights: buildContributorHighlights(raw).map(withPrSummary),
-      recap: buildCuratedRecap(raw.login)
+      recap: buildCuratedRecap(raw)
     };
   })
   .sort((a, b) => a.login.toLowerCase().localeCompare(b.login.toLowerCase()));
@@ -1541,7 +1555,7 @@ const dataset = {
       title: 'Backups that keep every picture',
       benefit:
         'OpenBoard (.obz) backups now carry every tile image between web, Android, iOS, and Windows, and the installed apps feel steadier, from on-screen keyboards to Google Play’s photo picker.',
-      contributors: ['shayc', 'martinbedouret', 'tomivm', 'emjlinn'],
+      contributors: ['shayc', 'paytida', 'yasiraj', 'martinbedouret', 'tomivm', 'emjlinn'],
       links: [
         { label: 'PR #2667', url: 'https://github.com/cboard-org/cboard/pull/2667' },
         { label: 'PR #2322', url: 'https://github.com/cboard-org/cboard/pull/2322' },

@@ -211,7 +211,7 @@ function featuredNumbers(data) {
 function pickRole(c) {
   const comments = c.issueComments + c.prComments + c.reviewComments;
   if (c.isFirstEverMergedPr) return { name: 'First merged PR', line: 'Landed a first-ever Cboard pull request this year.' };
-  if (c.issue89Comments > 0 && c.prsMergedCount === 0) return { name: 'Translator', line: 'Helped Cboard speak more languages.' };
+  if (c.issue89Comments > 0 && c.prsMergedCount === 0) return { name: 'Translator', line: 'Volunteered to proofread a Cboard translation.' };
   if (c.prsMergedCount >= 10) return { name: 'Builder', line: 'Shipped a large share of the code that went out in 2026.' };
   if (c.reviewsSubmitted > c.prsMergedCount && c.reviewsSubmitted > 0) return { name: 'Reviewer', line: 'Helped other people’s code land safely.' };
   if (c.prsMergedCount > 0) return { name: 'Contributor', line: 'Got code merged into Cboard.' };

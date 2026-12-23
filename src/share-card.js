@@ -144,7 +144,7 @@ export function renderLinkPreviewCard(canvas, data) {
  * when they are someone's whole contribution, and nothing is ranked or compared.
  */
 export function personalStats(contributor) {
-  // Hand-picked impact numbers for people who merged code (scripts/recap-curated.mjs).
+  // Hand-picked impact numbers (scripts/recap-curated.mjs).
   if (contributor.recap?.stats) return contributor.recap.stats.slice(0, 4);
 
   const pl = (n, s, p) => (n === 1 ? s : p);
@@ -228,7 +228,8 @@ function readableTitle(title) {
 /** The one concrete thing the card leads with, grounded in the highlight. */
 export function cardStatement(highlight) {
   if (!highlight) return null;
-  if (highlight.kind === 'translation') return 'Volunteered to proofread Cboard’s translations';
+  // The role line already says this; leading with it too would repeat the sentence.
+  if (highlight.kind === 'translation') return null;
   return highlight.summary || readableTitle(highlight.title);
 }
 

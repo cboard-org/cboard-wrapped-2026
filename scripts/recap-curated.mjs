@@ -1,15 +1,17 @@
 /**
- * Hand-picked personal recaps for the people who merged code in 2026.
+ * Hand-picked personal recaps: everyone who merged code in 2026, plus people whose work
+ * reached Cboard another way (co-authored commits, proofreading, audits, testing).
  *
- * Each entry was chosen by reading every merged PR (description, linked issues,
- * files) and judging its impact on people who use Cboard and on maintainers.
+ * Each entry was chosen by reading the person's PRs, issues or comments and judging
+ * the impact on people who use Cboard and on maintainers.
  * Comment counts, line counts and reverted PRs are never used to pick a highlight.
  *
  * Fields:
  *   role:      { name, line } shown on the recap, story and PNG. On the PNG the name captions the
  *              portrait and the line is the one achievement sentence, so it must stand alone.
  *   focus:     replaces the automatic "Mostly worked on" area
- *   highlight: { number, summary } a merged PR; title, URL and date are filled in from GitHub data
+ *   highlight: { number, summary } a merged PR; title, URL and date are filled in from GitHub data.
+ *              Anything else must name its kind: 'pr_closed', 'issue' or 'translation'
  *   stats:     optional [{ num, label }] replacing the automatic numbers (max 4)
  *
  * Code reviews count only reviews of other people's PRs (replies on your own PR are not reviews).
@@ -20,7 +22,7 @@
 
 export const RECAP_CURATED = {
   shayc: {
-    role: { name: 'Reliability', line: 'Improved backup reliability and modernized component testing.' },
+    role: { name: 'Reliability', line: 'Modernized Cboard’s tests and teamed up on backups that keep every picture.' },
     focus: 'Backups, testing and reliability',
     highlight: { number: 2667, summary: 'Backups that keep every picture' },
     stats: [
@@ -72,7 +74,7 @@ export const RECAP_CURATED = {
     ]
   },
   eturino: {
-    role: { name: 'First merged PR', line: 'Asked for offline Global Symbols, then built the feature.' },
+    role: { name: 'First merged PR', line: 'Asked for offline Global Symbols, then built it with @RodriSanchez1.' },
     focus: 'Offline symbols',
     highlight: { number: 2244, summary: 'Symbols stay visible offline' }
   },
@@ -117,8 +119,8 @@ export const RECAP_CURATED = {
     highlight: { number: 2610, summary: 'The sync button shows the right status after a restart' }
   },
   Basheer009: {
-    role: { name: 'First merged PR', line: 'Put the remove button in the right place for right-to-left languages.' },
-    focus: 'Right-to-left languages',
+    role: { name: 'First merged PR', line: 'Proofread Cboard’s Arabic, then fixed a button for right-to-left languages.' },
+    focus: 'Arabic and right-to-left languages',
     highlight: { number: 2388, summary: 'Remove buttons that follow right-to-left layouts' }
   },
   kalongol: {
@@ -147,7 +149,7 @@ export const RECAP_CURATED = {
     highlight: { number: 2698, summary: 'Exports keep empty boards and print every tile' }
   },
   lkienkle11: {
-    role: { name: 'First merged PR', line: 'Fixed offline pictures, then came back to make copying boards more reliable.' },
+    role: { name: 'First merged PR', line: 'Kept offline pictures loading, then came back to make copying boards more reliable.' },
     focus: 'Offline pictures',
     highlight: { number: 2710, summary: 'Offline pictures keep loading when the cache restarts' }
   },
@@ -157,17 +159,17 @@ export const RECAP_CURATED = {
     highlight: { number: 2727, summary: 'Folders that open the right board after a sync' }
   },
   'Yosr-Bejaoui': {
-    role: { name: 'First merged PR', line: 'Helped keyboard users skip past buttons they can’t use.' },
+    role: { name: 'First merged PR', line: 'Made keyboard navigation skip greyed-out buttons.' },
     focus: 'Keyboard access',
     highlight: { number: 2729, summary: 'Keyboard navigation that skips unavailable buttons' }
   },
   DeepakMeena77: {
-    role: { name: 'First merged PR', line: 'Gave the navigation buttons names for screen readers, then improved voice settings and recording.' },
+    role: { name: 'First merged PR', line: 'Named the navigation buttons for screen readers and improved voice recording.' },
     focus: 'Accessibility and stability',
     highlight: { number: 2451, summary: 'Navigation buttons with names for screen readers' }
   },
   mdabydeen: {
-    role: { name: 'First merged PR', line: 'Made sure a single-board backup imports, even if a folder it links to is gone.' },
+    role: { name: 'First merged PR', line: 'Made sure a single-board backup imports, even if it links to a deleted board.' },
     focus: 'Board backups',
     highlight: { number: 2723, summary: 'Single-board backups that import cleanly' }
   },
@@ -177,7 +179,7 @@ export const RECAP_CURATED = {
     highlight: { number: 2733, summary: 'Scanning and Speech settings with names for screen readers' }
   },
   FawwazLawal: {
-    role: { name: 'First merged PR', line: 'Made sure you can still pick from your saved boards when the server is down.' },
+    role: { name: 'First merged PR', line: 'Made sure you can still choose which board a folder opens when the server is down.' },
     focus: 'Board loading',
     highlight: { number: 2734, summary: 'A folder picker that can list boards saved on the device' }
   },
@@ -190,5 +192,40 @@ export const RECAP_CURATED = {
     role: { name: 'First merged PR', line: 'Made it easy to just try again when a board import doesn’t work.' },
     focus: 'Board import',
     highlight: { number: 2757, summary: 'Try a board import again without leaving the page' }
+  },
+  // Co-authors of #2667; their own PRs (#2430, #2434) were closed because it carries their work.
+  paytida: {
+    role: { name: 'Co-author', line: 'Co-wrote the fix that keeps pictures in backups.' },
+    focus: 'Board backups',
+    highlight: { number: 2667, summary: 'Backups that keep every picture' }
+  },
+  yasiraj: {
+    role: { name: 'Co-author', line: 'Co-wrote the fix that keeps pictures in backups.' },
+    focus: 'Board backups',
+    highlight: { number: 2667, summary: 'Backups that keep every picture' }
+  },
+  // Their Nov 13 update on #89: full Italian pass done, over 5,000 strings corrected.
+  mrCabez: {
+    role: { name: 'Translator', line: 'Proofread all of Cboard’s Italian, with over 5,000 corrections.' },
+    focus: 'Italian translation',
+    highlight: { number: 89, kind: 'translation', summary: 'A full proofread of the Italian translation' }
+  },
+  // #2341 covers items 1-1000; it was closed because the file was uploaded to Crowdin instead.
+  'tasu-tasuku': {
+    role: { name: 'Translator', line: 'Proofread 1,000 of Cboard’s Japanese translations.' },
+    focus: 'Japanese translation',
+    highlight: { number: 2341, kind: 'pr_closed', summary: 'A proofread of 1,000 Japanese translations' }
+  },
+  // WCAG 2.1 AA audit: #2437-#2443. #2439 and #2443 are fixed.
+  hectoritr: {
+    role: { name: 'Accessibility', line: 'Audited the board view for accessibility and reported seven improvements.' },
+    focus: 'Accessibility',
+    highlight: { number: 2439, kind: 'issue', summary: 'Keyboard focus you can see around the board' }
+  },
+  // Found #2755 (reported on #2751, fixed in #2756) and choosing the same import file twice (fixed in #2757).
+  rafinskipg: {
+    role: { name: 'Tester', line: 'Tested other people’s fixes and caught two more problems, both now fixed.' },
+    focus: 'Testing',
+    highlight: { number: 2755, kind: 'issue', summary: 'Mobile exports that handle symbols in board names' }
   }
 };
