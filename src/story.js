@@ -6,9 +6,9 @@
  * Slides auto-advance unless the person prefers reduced motion; a Pause button is always shown.
  */
 
-import { escapeHtml } from './charts.js';
-import { attachAvatarFallbacks, contributorInsights, linkMentions, longDate, recapLink } from './personal.js?v=6';
-import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js?v=6';
+import { escapeHtml } from './charts.js?v=8';
+import { attachAvatarFallbacks, contributorInsights, longDate, recapLink } from './personal.js?v=8';
+import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js?v=8';
 
 const DURATION = 6500;
 const HOLD_MS = 220;
@@ -34,10 +34,8 @@ function communitySlides(data) {
   const credits = data.greatestHits.find((g) => g.id === 'nine-year-thread')?.proofreaders || {};
   const proofreaders = data.contributors.filter((c) => Object.prototype.hasOwnProperty.call(credits, c.login));
   const firsts = data.recognition.firstEverMergedPrClass;
-  const months = data.rhythm.monthly;
-  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const peak = Math.max(1, ...months.map((m) => m.prsMerged));
-  const end = new Date(data.meta.windowEndUtc).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  const lead = data.greatestHits.find((hit) => hit.id === 'community-breakthrough');
+  const author = data.contributors.find((c) => c.login === lead?.login);
 
   const slides = [
     {
@@ -56,47 +54,44 @@ function communitySlides(data) {
         ${document.querySelector('#mission-grid .mission-symbol')?.outerHTML || ''}
         <p class="story-kicker">What’s new</p>
         <p class="story-title">${escapeHtml(mission.title)}</p>
-        <p class="story-body">${escapeHtml(mission.benefit)}</p>
-        <p class="story-meta">Thanks to ${mission.contributors.map((u) => recapLink(u)).join(', ')}</p>`
+        <p class="story-body">${escapeHtml(mission.benefit)}</p>`,
+      links: `Thanks to ${mission.contributors.map((u) => recapLink(u)).join(', ')}`
     },
     proofreaders.length && {
       tone: 'dark',
       label: 'Volunteer proofreaders',
-      duration: 9000,
       html: `
-        <p class="story-mega story-accent">${countUp(proofreaders.length)}</p>
-        <p class="story-lead">people volunteered to proofread Cboard’s translations.</p>
-        <ul class="story-people story-people--languages">
-          ${proofreaders.map((c) => `
-            <li>${avatar(c, 36)}<span>@${escapeHtml(c.login)}</span><span>${escapeHtml(credits[c.login])}</span></li>`).join('')}
-        </ul>`
-    },
-    {
-      tone: 'sky',
-      label: 'The year in numbers',
-      html: `
-        <p class="story-kicker">The year in numbers</p>
-        <p class="story-mega">${countUp(h.humanPrsMerged)}</p>
-        <p class="story-lead">pull requests merged.</p>
-        <div class="story-bars" role="img" aria-label="${months.map((m, i) => monthNames[i] + ' ' + m.prsMerged).join(', ')}">
-          ${months.map(({ prsMerged }, i) => `
-            <div class="story-bar${prsMerged === peak ? ' is-peak' : ''}" style="--h:${100 * prsMerged / peak}%">
-              <span class="story-bar-label">${monthNames[i][0]}</span>
-            </div>`).join('')}
+        <div class="story-languages">
+          <p class="story-mega story-accent">${countUp(proofreaders.length)}</p>
+          <div class="story-greetings" aria-hidden="true">
+            <span lang="ja">こんにちは</span>
+            <span lang="ar" dir="rtl">مرحبًا</span>
+          </div>
         </div>
-        <p class="story-meta">Jan 1 – ${escapeHtml(end)}</p>`
+        <p class="story-lead">people volunteered to proofread Cboard’s translations.</p>`
     },
-    // Keep the names plain so tapping anywhere still advances the story.
+    lead && {
+      tone: 'sky',
+      label: lead.title,
+      html: `
+        ${author ? avatar(author, 128, 'story-avatar--feature') : ''}
+        <p class="story-title">${escapeHtml(lead.stat)}</p>
+        <p class="story-body">${escapeHtml(lead.description)}</p>`,
+      links: author ? `Meet ${recapLink(author.login)}` : ''
+    },
     firsts.length && {
       tone: 'green',
       label: 'First merged pull requests',
-      duration: 12000,
       html: `
-        <p class="story-mega">${countUp(firsts.length)}</p>
-        <p class="story-lead">people had their first Cboard pull request merged.</p>
-        <ul class="story-people">
-          ${firsts.map((c) => `<li>${avatar(c, 36)}<span>@${escapeHtml(c.login)}</span></li>`).join('')}
-        </ul>`
+        <div class="story-firsts">
+          <p class="story-mega">${countUp(firsts.length)}</p>
+          <svg viewBox="0 0 360 232" fill="none" aria-hidden="true">
+            <path d="M72 16l9 21M38 40l17 14M24 77l20 3M310 157l21 6M298 178l17 17M277 191l8 21" stroke="#216a45" stroke-width="6" stroke-linecap="round"/>
+            <path d="M293 9q0 29-24 29 24 0 24 29 0-29 24-29-24 0-24-29M42 148q0 24-20 24 20 0 20 24 0-24 20-24-20 0-20-24" fill="#5d3bcb"/>
+            <path d="M325 58q0 13-11 13 11 0 11 13 0-13 11-13-11 0-11-13M81 180q0 13-11 13 11 0 11 13 0-13 11-13-11 0-11-13" fill="#216a45"/>
+          </svg>
+        </div>
+        <p class="story-lead">people had their first Cboard pull request merged.</p>`
     },
     {
       tone: 'yellow',
@@ -113,7 +108,7 @@ function communitySlides(data) {
       label: 'Thank you',
       final: true,
       html: `
-        <p class="story-title story-title--sm">Thank you for helping people be heard.</p>
+        <p class="story-title story-title--sm">Thank you for building Cboard with us.</p>
         <div class="story-actions">
           <button type="button" class="story-btn story-btn--primary" data-story-action="find-recap">Contributor recaps</button>
           <a class="story-btn" href="#mission" data-story-action="explore">Explore the full year</a>
@@ -129,11 +124,20 @@ function personalSlides(data, c) {
   const [lead, ...rest] = insights.stats;
   const hl = insights.highlight;
   const kind = { pr_merged: 'Merged PR', pr_open: 'Open PR', pr_closed: 'Proposal', issue: 'Issue', comment: 'Comment on', discussion: 'Discussion', translation: 'Translation on' };
+  const moment = c.recap?.story;
+  const text = moment?.body || insights.role.line;
+  const related = new Set(Array.from(text.matchAll(/@([a-z\d-]+)/gi), match => match[1]));
+  related.delete(c.login);
+  const links = Array.from(related, login => recapLink(login));
+  if (hl) {
+    links.unshift(`<a href="${escapeHtml(hl.url)}" target="_blank" rel="noopener noreferrer">${kind[hl.kind] || 'Contribution'} #${hl.number}<span class="sr-only"> on GitHub</span>&nbsp;↗</a>`);
+  }
 
   const slides = [
     {
       tone: 'hero',
       label: 'Intro',
+      duration: 3200,
       html: `
         ${avatar(c, 120, 'story-avatar--hero')}
         <p class="story-title"><span class="story-fit">@${escapeHtml(c.login)}</span></p>
@@ -142,15 +146,15 @@ function personalSlides(data, c) {
     {
       tone: 'lavender',
       label: 'Contribution',
+      duration: moment ? 9000 : DURATION,
+      links: links.join(''),
       html: `
         <p class="story-kicker">${escapeHtml(insights.role.name)}</p>
-        <p class="story-title story-title--sm">${linkMentions(insights.role.line)}</p>
+        <p class="story-title story-title--sm">${escapeHtml(moment?.title || text)}</p>
+        ${moment ? `<p class="story-body">${escapeHtml(text)}</p>` : ''}
         ${hl ? `
-          <p class="story-meta">${escapeHtml(kind[hl.kind] || 'Contribution')} #${hl.number} · ${longDate(hl.date)}</p>
-          ${hl.availability ? `<p class="story-meta">${escapeHtml(hl.availability)}</p>` : ''}
-          <div class="story-actions">
-            <a class="story-btn" href="${escapeHtml(hl.url)}" target="_blank" rel="noopener noreferrer">Read on GitHub ↗</a>
-          </div>` : ''}`
+          <p class="story-meta">${longDate(hl.date)}</p>
+          ${hl.availability ? `<p class="story-meta">${escapeHtml(hl.availability)}</p>` : ''}` : ''}`
     },
     lead && {
       tone: 'yellow',
@@ -216,9 +220,12 @@ export function initStoryMode(data, { onFindRecap } = {}) {
           <button type="button" class="story-icon-btn" data-story-pause aria-label="Pause story">❚❚</button>
           <button type="button" class="story-icon-btn" data-story-close aria-label="Close story">✕</button>
         </div>
-        <button type="button" class="story-zone story-zone--prev" aria-label="Previous slide"></button>
-        <button type="button" class="story-zone story-zone--next" aria-label="Next slide"></button>
-        <div class="story-slide" role="group" aria-live="polite"></div>
+        <div class="story-stage">
+          <button type="button" class="story-zone story-zone--prev" aria-label="Previous slide"></button>
+          <button type="button" class="story-zone story-zone--next" aria-label="Next slide"></button>
+          <div class="story-slide" role="group" aria-live="polite"></div>
+        </div>
+        <div class="story-links"></div>
         <p class="story-hint" aria-hidden="true">
           <span class="story-hint-touch">Tap left or right to navigate · Hold to pause</span>
           <span class="story-hint-keys">← → to navigate · Space to pause</span>
@@ -262,8 +269,6 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     root.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-story-action]');
       if (btn) handleAction(btn.dataset.storyAction, btn);
-      // A scrollable list sits above the tap zones on short screens.
-      else if (e.target.closest('.story-people')) go(idx + 1);
     });
 
     window.addEventListener('resize', () => {
@@ -318,7 +323,7 @@ export function initStoryMode(data, { onFindRecap } = {}) {
   const duration = () => slides[idx].duration || DURATION;
   const autoAdvances = () => !reduceMotion() && idx < slides.length - 1;
   /** True while keyboard focus is on a link or button inside the slide: the story waits so focus isn't lost. */
-  const focusInSlide = () => root.querySelector('.story-slide').contains(document.activeElement);
+  const focusInSlide = () => document.activeElement?.closest('.story-slide, .story-links');
 
   const paintProgress = () => {
     const fills = root.querySelectorAll('.story-progress-fill');
@@ -340,12 +345,6 @@ export function initStoryMode(data, { onFindRecap } = {}) {
   };
 
   const fitSlide = (el) => {
-    // Only add a keyboard stop when the list needs scrolling.
-    const people = el.querySelector('.story-people');
-    if (people) {
-      if (people.scrollHeight > people.clientHeight) people.tabIndex = 0;
-      else people.removeAttribute('tabindex');
-    }
     // Keep a featured GitHub handle on one line.
     el.querySelectorAll('.story-fit').forEach((span) => {
       span.style.fontSize = '';
@@ -378,11 +377,13 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     const slide = slides[idx];
     const frame = root.querySelector('.story-frame');
     frame.dataset.tone = slide.tone;
+    frame.scrollTop = 0;
     const el = root.querySelector('.story-slide');
     // If focus was on something in the old slide, keep it in the dialog instead of letting it drop to the page.
-    const hadFocus = el.contains(document.activeElement);
+    const hadFocus = focusInSlide();
     el.setAttribute('aria-label', `${slide.label}, ${idx + 1} of ${slides.length}`);
     el.innerHTML = `<div class="story-content">${slide.html}</div>`;
+    root.querySelector('.story-links').innerHTML = slide.links || '';
     [...el.querySelector('.story-content').children].forEach((child, i) => child.style.setProperty('--i', i));
     attachAvatarFallbacks(el);
     fitSlide(el);

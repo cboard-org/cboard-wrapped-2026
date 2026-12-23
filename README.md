@@ -6,7 +6,7 @@ A static, dependency-free recap of 2026 in [`cboard-org/cboard`](https://github.
 
 ## What's on the page
 
-- What's new in Cboard, a four-question quiz, contributor stories and monthly activity with optional engineering details
+- What's new in Cboard, contributor stories, a three-question quiz, ways to contribute and monthly activity with optional engineering details
 - A short story mode ("Play our story")
 - Every contributor, each with a personal recap and a downloadable 1200×630 card (`?contributor=<login>`)
 - Accessible throughout: keyboard support, data tables behind every chart, non-colour heatmap cues, light and dark themes, reduced motion

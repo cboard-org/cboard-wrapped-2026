@@ -3,8 +3,8 @@
  * Inclusive of both heavy code maintainers and single-comment translators / issue reporters.
  */
 
-import { escapeHtml } from './charts.js';
-import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js?v=6';
+import { escapeHtml } from './charts.js?v=8';
+import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js?v=8';
 
 export function recapLink(login, className = '') {
   const name = escapeHtml(login);
@@ -16,9 +16,8 @@ export function linkMentions(text) {
   return escapeHtml(text).replace(/@([a-z\d-]+)/gi, (_, login) => recapLink(login));
 }
 
-/** "2026-09-11" -> "September 11, 2026" */
-export function longDate(date) {
-  return new Date(date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+export function longDate(date, dateStyle = 'long') {
+  return new Date(date).toLocaleDateString('en-US', { dateStyle, timeZone: 'UTC' });
 }
 
 function makeFallbackAvatar(login) {
@@ -50,7 +49,23 @@ function summarizeRoleLine(c) {
   return parts.slice(0, 2).join(' · ') || '2026 participant';
 }
 
+function renderContributorHeart(contributors) {
+  const heart = document.querySelector('.anniversary-heart');
+  const rows = [6, 10, 12, 13, 13, 11, 9, 7, 5, 3, 1];
+  const fits = contributors.length === rows.reduce((n, count) => n + count, 0);
+  const faces = contributors.map(({login, avatarUrl}) =>
+    `<img src="${escapeHtml(avatarUrl)}" width="36" height="36" loading="lazy" decoding="async" aria-hidden="true" alt="" data-fallback-login="${escapeHtml(login)}">`
+  );
+  heart.setAttribute('aria-label', `${fits ? 'A heart made from the' : 'The'} GitHub avatars of all ${faces.length} Cboard contributors in 2026.`);
+  // If the roster changes, show everyone in a grid until the shape is rebalanced.
+  heart.innerHTML = fits
+    ? rows.map(n => `<div>${faces.splice(0, n).join('')}</div>`).join('')
+    : `<div>${faces.join('')}</div>`;
+  attachAvatarFallbacks(heart);
+}
+
 export function renderRecognitionAndWall(data, onSelectContributor) {
+  renderContributorHeart(data.contributors);
   // Core maintainers: maintainers with a curated recap, alphabetical (no ranking).
   const coreGrid = document.getElementById('core-team-grid');
   if (coreGrid) {
@@ -304,7 +319,7 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
   const renderList = () => {
     const q = normalize(inputEl.value);
     if (!q) {
-      // Empty box: offer the same recaps as the suggestions below.
+      // Offer a few paths into the community when the search box is empty.
       matches = suggestions;
       openList(
         `<li class="combo-heading" role="presentation">Meet a contributor</li>${matches.map(optionHtml).join('')}`,
@@ -398,29 +413,17 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
     }, 120)
   );
 
-  // ----- Empty state -----
   const renderEmpty = (missingLogin = null) => {
-    hostEl.innerHTML = `
-      <div class="personal-empty">
-        ${missingLogin ? `<p class="personal-empty-notice">There’s no 2026 recap for @${escapeHtml(missingLogin)}.</p>` : ''}
-        <h3 class="personal-empty-title" id="suggestion-heading">Meet a contributor</h3>
-        <ul class="personal-suggestions" aria-labelledby="suggestion-heading">
-          ${suggestions
-            .map(
-              (s) => `<li><button type="button" class="personal-suggestion" data-suggest="${escapeHtml(s.login)}">
-                <img src="${escapeHtml(s.avatarUrl)}" alt="" class="avatar" width="32" height="32" loading="lazy" data-fallback-login="${escapeHtml(s.login)}" />
-                <span>@${escapeHtml(s.login)}</span>
-              </button></li>`
-            )
-            .join('')}
-        </ul>
-      </div>
-    `;
-    hostEl.querySelectorAll('[data-suggest]').forEach((b) =>
-      b.addEventListener('click', () => renderRecap(b.dataset.suggest, true))
-    );
-    attachAvatarFallbacks(hostEl);
+    hostEl.innerHTML = missingLogin
+      ? `<p class="personal-empty-notice">There’s no 2026 recap for @${escapeHtml(missingLogin)}.</p>`
+      : '';
   };
+
+  document.getElementById('meet-contributor').addEventListener('click', () => {
+    const others = data.contributors.filter(c => c.login !== currentLogin);
+    if (!others.length) return;
+    renderRecap(others[Math.floor(Math.random() * others.length)].login);
+  });
 
   // ----- Recap card -----
   function renderRecap(login, scrollIntoView = false, updateUrl = true) {
@@ -431,7 +434,10 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
     inputEl.value = c.login;
     statusEl.textContent = `Showing @${c.login}’s recap.`;
     const directLink = recapUrl(c.login);
-    if (updateUrl) window.history.replaceState(null, '', directLink);
+    if (updateUrl && directLink !== location.href) {
+      if (scrollIntoView) history.pushState(null, '', directLink);
+      else history.replaceState(null, '', directLink);
+    }
 
     const insights = contributorInsights(c, data);
     const { stats, highlight } = insights;
@@ -446,71 +452,101 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
     };
     const highlightLabel = highlight && `${kindLabel[highlight.kind] || 'Contribution'} #${highlight.number}`;
     const highlightTitle = highlight && `${highlightLabel} — ${highlight.summary || highlight.title}`;
+    const availability = highlight?.availability?.replace(/^Merged, coming/, 'Coming');
 
     hostEl.innerHTML = `
       <article class="personal-card">
-        <div class="personal-identity">
-          <img src="${escapeHtml(c.avatarUrl)}" alt="" class="avatar avatar--lg"
-            width="68" height="68" data-fallback-login="${escapeHtml(c.login)}" />
-          <div>
-            <h3><a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">@${escapeHtml(c.login)}</a></h3>
-            <p class="personal-role"><span class="personal-role-name">${escapeHtml(insights.role.name)}</span> ${linkMentions(insights.role.line)}</p>
+        <div class="personal-profile">
+          <img src="${escapeHtml(c.avatarUrl)}" alt="" class="avatar"
+            width="150" height="150" data-fallback-login="${escapeHtml(c.login)}" />
+          <div class="personal-identity">
+            <h3 class="${c.login.length > 15 ? 'long-handle' : ''}"><a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">@${escapeHtml(c.login)}</a></h3>
+            <p class="personal-byline">
+              <span>${escapeHtml(insights.role.name)}</span>
+              ${stats.map(({ num, label }) => `
+                <span>${Number(num).toLocaleString('en-US')} ${escapeHtml(label.toLowerCase().replace(/\bpr(s?)\b/g, 'PR$1'))}</span>`).join('')}
+            </p>
           </div>
-        </div>
-        ${stats.length ? `<div class="personal-stats-grid">
-          ${stats.map((stat) => `
-            <div class="personal-stat-box">
-              <div class="personal-stat-num">${Number(stat.num).toLocaleString('en-US')}</div>
-              <div class="personal-stat-label">${escapeHtml(stat.label)}</div>
-            </div>
-          `).join('')}
-        </div>` : ''}
-        <div class="personal-highlight">
-          ${highlight
-            ? `<a href="${escapeHtml(highlight.url)}" aria-label="${escapeHtml(highlightTitle)}" target="_blank" rel="noopener noreferrer">
-                 ${escapeHtml(!c.recap ? highlightTitle : highlightLabel)} ↗
-               </a>
-               <time datetime="${escapeHtml(highlight.date)}">${longDate(highlight.date)}</time>${highlight.availability ? `
-               <span class="pr-availability">${escapeHtml(highlight.availability)}</span>` : ''}`
-            : escapeHtml(c.firstEventDesc || 'Participated in cboard-org/cboard discussions in 2026.')}
+          <p class="personal-role">${linkMentions(insights.role.line)}</p>
+          <div class="personal-highlight">
+            ${highlight
+              ? `<a href="${escapeHtml(highlight.url)}" aria-label="${escapeHtml(highlightTitle)}" target="_blank" rel="noopener noreferrer">
+                   ${escapeHtml(c.recap ? highlightLabel : highlightTitle)}&nbsp;↗
+                 </a>
+                 <time datetime="${escapeHtml(highlight.date)}">${longDate(highlight.date, 'medium')}</time>
+                 ${availability ? `<span>${escapeHtml(availability)}</span>` : ''}`
+              : escapeHtml(c.firstEventDesc || 'Participated in cboard-org/cboard discussions in 2026.')}
+          </div>
         </div>
         <div class="personal-actions">
           ${onPlayStory ? '<button type="button" class="btn btn--primary btn-play" id="play-personal-story">Play story</button>' : ''}
-          <button type="button" class="btn ${onPlayStory ? 'btn--secondary' : 'btn--primary'}" id="download-personal-png">Download card</button>
-          <button type="button" class="btn btn--secondary" id="copy-personal-link">Copy link</button>
+          <button type="button" class="personal-tool" id="download-personal-png">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            Download card
+          </button>
+          <button type="button" class="personal-tool" id="copy-personal-link">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 15 6-6m-5-2 2.5-2.5a5 5 0 1 1 7 7L17 14m-3 3-2.5 2.5a5 5 0 1 1-7-7L7 10"/></svg>
+            Copy link
+          </button>
         </div>
-        <p class="share-feedback" id="personal-feedback" aria-live="polite"></p>
+        <p class="sr-only" id="personal-feedback" aria-live="polite"></p>
       </article>
     `;
 
     attachAvatarFallbacks(hostEl);
 
     const feedbackEl = document.getElementById('personal-feedback');
-    document.getElementById('download-personal-png').addEventListener('click', async () => {
+    const confirmAction = (button, message) => {
+      feedbackEl.className = 'sr-only';
+      feedbackEl.textContent = message;
+      button.classList.add('is-confirmed');
+      setTimeout(() => button.classList.remove('is-confirmed'), 2000);
+    };
+    const download = document.getElementById('download-personal-png');
+    download.addEventListener('click', async () => {
       await loadContributorAvatar(c);
       const offscreen = document.createElement('canvas');
       renderPersonalShareCard(offscreen, c, data.meta, insights);
       downloadCanvasPng(offscreen, `cboard-wrapped-2026-${c.login}.png`);
-      feedbackEl.textContent = `Downloaded personal card for @${c.login} (1200×630 PNG).`;
+      confirmAction(download, `Downloaded personal card for @${c.login} (1200×630 PNG).`);
     });
 
     document.getElementById('play-personal-story')?.addEventListener('click', () => onPlayStory(c.login));
 
-    document.getElementById('copy-personal-link').addEventListener('click', async () => {
+    const copy = document.getElementById('copy-personal-link');
+    copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(directLink);
-        feedbackEl.textContent = `Copied direct link to @${c.login}’s 2026 Wrapped.`;
+        confirmAction(copy, `Copied direct link to @${c.login}’s 2026 Wrapped.`);
       } catch {
+        feedbackEl.className = 'share-feedback';
         feedbackEl.textContent = directLink;
       }
     });
 
     if (scrollIntoView) {
       const section = document.getElementById('personal');
-      section?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      section?.scrollIntoView({ behavior: 'instant' });
       hostEl.querySelector('h3 a')?.focus({ preventScroll: true });
     }
   }
+
+  // Let the browser restore the scroll position on Back and Forward.
+  window.addEventListener('popstate', () => {
+    const login = new URLSearchParams(location.search).get('contributor');
+    if (login === currentLogin) return;
+    const person = login && byLower.get(normalize(login));
+    if (person) {
+      renderRecap(person.login, false, false);
+      if (location.hash === '#personal') hostEl.querySelector('h3 a')?.focus({ preventScroll: true });
+    } else {
+      currentLogin = null;
+      closeList();
+      inputEl.value = '';
+      statusEl.textContent = '';
+      renderEmpty();
+    }
+  });
 
   // Preserve old contributor-only links and normalize stale chapter fragments.
   const requested = (new URLSearchParams(location.search).get('contributor') || '').trim().replace(/^@/, '');

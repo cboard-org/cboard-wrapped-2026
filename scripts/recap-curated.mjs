@@ -11,6 +11,8 @@
  *   role:      { name, line } shown on the recap, story and PNG. On the PNG the name captions the
  *              portrait. Write a short credit under the name for anyone reading the recap.
  *              A single linked example can support a broader summary of the year.
+ *   story:     optional { title, body } for a specific moment in the highlighted thread.
+ *              Mention collaborators by their exact public handle to link their recaps.
  *   focus:     short topic for the maintainer list and the public dataset
  *   highlight: { number, summary } a merged PR; title, URL and date are filled in from GitHub data.
  *              Anything else must name its kind: 'pr' (not merged; open or closed is read from
@@ -28,6 +30,10 @@ export const RECAP_CURATED = {
   shayc: {
     // First merges credited to shayc by GitHub mergedBy on 21 of the 24 first pull requests.
     role: { name: 'Maintainer', line: 'Overhauled Cboard’s tests, improved board backups and merged 21 contributors’ first pull requests.' },
+    story: {
+      title: 'Two tiles called “Hi”',
+      body: 'In a backup test, both tiles say “Hi” but have different photos. @shayc combined work by @paytida and @yasiraj so each photo stays with its tile.'
+    },
     focus: 'testing, board backups and contributor support',
     highlight: { number: 2667, summary: 'Restoring the right picture to each tile' },
     stats: [
@@ -41,6 +47,10 @@ export const RECAP_CURATED = {
   },
   RodriSanchez1: {
     role: { name: 'Sync lead', line: 'Helped sync boards across devices and built a dashboard to manage them in one place.' },
+    story: {
+      title: 'From one device to another',
+      body: 'In April, @RodriSanchez1 brought together @tomivm’s work tracking board edits and @magush27’s button for checking sync progress.'
+    },
     focus: 'board sync, storage and the dashboard',
     highlight: { number: 2114, summary: 'Boards that follow you across devices' },
     stats: [
@@ -61,6 +71,10 @@ export const RECAP_CURATED = {
   },
   magush27: {
     role: { name: 'Sync & safety', line: 'Made it easier to see when boards are syncing and added a PIN to protect edits.' },
+    story: {
+      title: 'Offline, or still saving?',
+      body: '@magush27 and @RodriSanchez1 worked out how one small button could tell people whether their latest edits were waiting to sync.'
+    },
     focus: 'sync and caregiver tools',
     highlight: { number: 2101, summary: 'A way to see when board changes are still waiting to sync' },
     stats: [
@@ -70,6 +84,10 @@ export const RECAP_CURATED = {
   },
   tomivm: {
     role: { name: 'Sync architecture', line: 'Helped design board sync and added Cboard Symbols as a fourth picture library.' },
+    story: {
+      title: 'Which boards need to sync?',
+      body: '@tomivm separated the record of pending edits from the boards themselves. That change went into the April sync update led by @RodriSanchez1.'
+    },
     focus: 'sync architecture and symbols',
     // Merged into the sync branch that shipped through #2114.
     highlight: { number: 2120, summary: 'Tracking which boards need to sync' },
@@ -80,11 +98,19 @@ export const RECAP_CURATED = {
   },
   eturino: {
     role: { name: 'First merged PR', line: 'Asked for offline support for Global Symbols, then built it with @RodriSanchez1.' },
+    story: {
+      title: 'One day in June',
+      body: 'On June 28, @eturino asked for Global Symbols to work offline and submitted a fix. By September, Cboard could save the pictures on the device.'
+    },
     focus: 'offline symbols',
     highlight: { number: 2244, summary: 'Global Symbols available offline' }
   },
   MikeFTV: {
     role: { name: 'First merged PR', line: 'Protected saved boards on devices that take longer to load them.' },
+    story: {
+      title: 'A little more time',
+      body: '@MikeFTV took on a case @shayc flagged. Even when storage takes longer than five seconds to respond, the saved boards stay put.'
+    },
     focus: 'saving and storage',
     highlight: { number: 2581, summary: 'Keeping saved boards intact during a slow start' }
   },
@@ -95,41 +121,73 @@ export const RECAP_CURATED = {
   },
   emjlinn: {
     role: { name: 'First merged PR', line: 'Gave each export option its own button for one board or all boards.' },
+    story: {
+      title: 'One board or all of them?',
+      body: '@RodriSanchez1 asked for a clearer choice on the Export screen. Three days later, @emjlinn’s first Cboard pull request gave each option its own button.'
+    },
     focus: 'board export',
     highlight: { number: 2149, summary: 'A clearer choice between one board and all boards' }
   },
   ctalegre: {
     role: { name: 'First merged PR', line: 'Brought dark mode to Cboard’s guided tours.' },
+    story: {
+      title: 'A five-year-old request',
+      body: 'In 2021, @tomivm asked for dark mode in the guided tour. In November, @ctalegre’s first Cboard pull request made it happen.'
+    },
     focus: 'guided tours',
     highlight: { number: 2435, summary: 'Dark mode for the guided tour' }
   },
   '1sh22': {
     role: { name: 'New contributor', line: 'Improved symbol imports and made it easier to move between tiles with the arrow keys.' },
+    story: {
+      title: 'One key, two jobs',
+      body: 'On a board, the arrow keys move between tiles. In a text field, they move the cursor. @1sh22 made sure the keys follow the focus.'
+    },
     focus: 'keyboard navigation and symbol imports',
     highlight: { number: 2603, summary: 'Arrow keys that work on the board and in text fields' }
   },
   TafsirFaiyaz: {
     role: { name: 'First merged PR', line: 'Made the language download dialog easier to use with a keyboard or screen reader.' },
+    story: {
+      title: 'One dialog, two fixes',
+      body: '@TafsirFaiyaz made Escape close the language dialog and gave screen readers its title. Both changes came from a report by @shayc.'
+    },
     focus: 'accessibility',
     highlight: { number: 2583, summary: 'Keyboard and screen reader access in the language dialog' }
   },
   Cat441: {
     role: { name: 'New contributor', line: 'Made printing and uploading recorded sounds more reliable.' },
+    story: {
+      title: 'A second try at printing',
+      body: '@shayc asked for a way to retry a print job. @Cat441 made the Print button ready for another click if the first attempt fails.'
+    },
     focus: 'printing and tile sounds',
     highlight: { number: 2611, summary: 'An easier way to retry printing' }
   },
   'Subhadip-Paul2006': {
     role: { name: 'First merged PR', line: 'Improved sync status and made it easier to see which button has keyboard focus.' },
+    story: {
+      title: 'Picking up after a restart',
+      body: '@MikeFTV protected saved boards. Working from the same report, @Subhadip-Paul2006 made sure the sync button reflects what’s still pending.'
+    },
     focus: 'sync and project health',
     highlight: { number: 2610, summary: 'Sync status after a restart' }
   },
   Basheer009: {
     role: { name: 'First merged PR', line: 'Proofread Cboard’s Arabic and moved the × on pictures for right-to-left readers.' },
+    story: {
+      title: 'Which corner gets the ×?',
+      body: '@RodriSanchez1 raised the question in 2023. @Basheer009 moved the remove button to the left for right-to-left languages like Arabic.'
+    },
     focus: 'Arabic and right-to-left languages',
     highlight: { number: 2388, summary: 'An × that sits on the correct corner of the picture' }
   },
   kalongol: {
     role: { name: 'First merged PR', line: 'Added a check that a file contains a board before Cboard imports it.' },
+    story: {
+      title: 'What counts as a board?',
+      body: '@kalongol filed a report and opened a fix the same day. It checks the file before adding a new board to the collection.'
+    },
     focus: 'board import',
     highlight: { number: 2472, summary: 'Checking board files before import' }
   },
@@ -144,12 +202,20 @@ export const RECAP_CURATED = {
     highlight: { number: 2693, summary: 'More privacy for symbol searches' }
   },
   'pranaykhodade1922-dot': {
-    role: { name: 'First merged PR', line: 'Made Ctrl+Y repeat the last spoken message on Windows.' },
+    role: { name: 'First merged PR', line: 'Made Ctrl+Y repeat the last spoken tile in Cboard for Windows.' },
+    story: {
+      title: 'Two ways to say it again',
+      body: 'On Windows, Ctrl+Y and Ctrl+Shift+Z both repeat the last spoken tile. @pranaykhodade1922-dot fixed both shortcuts in one go.'
+    },
     focus: 'Windows app',
-    highlight: { number: 2694, summary: 'Repeat a message with Ctrl+Y' }
+    highlight: { number: 2694, summary: 'Repeat the last spoken tile with Ctrl+Y' }
   },
   slvs26: {
     role: { name: 'First merged PR', line: 'Kept empty boards in backups and made sure every tile prints.' },
+    story: {
+      title: 'Even an empty board has a job',
+      body: 'A folder can point to a board before anyone adds a tile. @slvs26 kept that board in the backup so the folder still leads somewhere.'
+    },
     focus: 'board export and printing',
     highlight: { number: 2698, summary: 'Backups that keep empty boards and their links' }
   },
@@ -165,11 +231,19 @@ export const RECAP_CURATED = {
   },
   'Yosr-Bejaoui': {
     role: { name: 'First merged PR', line: 'Made the Tab key skip disabled buttons after @breitbarth spotted the issue.' },
+    story: {
+      title: 'Holding down Space',
+      body: '@Yosr-Bejaoui tested a detail from @breitbarth’s report. The new test holds down Space just as a save begins, to check that the board stays put.'
+    },
     focus: 'keyboard access',
     highlight: { number: 2729, summary: 'Tab skips greyed-out navigation buttons' }
   },
   DeepakMeena77: {
     role: { name: 'New contributor', line: 'Improved voice recording and gave four buttons spoken labels like “Go back” and “Scroll up.”' },
+    story: {
+      title: '“Go back” was already translated',
+      body: '@hectoritr suggested reusing Cboard’s translations. @DeepakMeena77 found two button names in the app and added two more.'
+    },
     focus: 'accessibility and stability',
     highlight: { number: 2451, summary: 'Four navigation buttons with spoken labels' }
   },
@@ -190,22 +264,38 @@ export const RECAP_CURATED = {
   },
   'Abdullah-5603': {
     role: { name: 'First merged PR', line: 'Made sure “Home/Food” and “School/Food” each get their own backup.' },
+    story: {
+      title: 'Both boards, one second',
+      body: '@Abdullah-5603 kept “Home/Food” and “School/Food” separate. @rafinskipg tested saving them in the very same second.'
+    },
     focus: 'mobile export',
     highlight: { number: 2756, summary: 'Separate backups for boards with slashes in their names' }
   },
   'peteti-avinash': {
     role: { name: 'First merged PR', line: 'Made it easier to retry a board import with the same file.' },
+    story: {
+      title: 'Same file, second try',
+      body: '@rafinskipg spotted a snag when importing the same file twice, then came back to test @peteti-avinash’s fix.'
+    },
     focus: 'board import',
     highlight: { number: 2757, summary: 'A second try with the same file' }
   },
   // Co-authors of #2667; their own PRs (#2430, #2434) were closed because it carries their work.
   paytida: {
     role: { name: 'Co-author', line: 'Helped restore the right picture to each tile in older backups.' },
+    story: {
+      title: 'An extra slash',
+      body: 'Older backups could store a picture under a path with two slashes. @shayc used @paytida’s approach to find those pictures again.'
+    },
     focus: 'board backups',
     highlight: { number: 2667, summary: 'Recovering pictures from older backups' }
   },
   yasiraj: {
     role: { name: 'Co-author', line: 'Kept both photos in a backup even when two tiles have the same name.' },
+    story: {
+      title: 'Same name, different photos',
+      body: '@yasiraj tested a board with two tiles that shared a name. @shayc included that test in the backup fix.'
+    },
     focus: 'board backups',
     highlight: { number: 2667, summary: 'Different photos for tiles with the same label' }
   },
@@ -218,24 +308,40 @@ export const RECAP_CURATED = {
   // #2341 covers items 1-1000; it was closed because the file was uploaded to Crowdin instead.
   'tasu-tasuku': {
     role: { name: 'Translator', line: 'Reviewed 1,000 Japanese translations in batches of 100 so others could follow along.' },
+    story: {
+      title: 'From GitHub to Crowdin',
+      body: 'After @tasu-tasuku reviewed 1,000 Japanese translations, @RodriSanchez1 took the file straight to Cboard’s translation platform.'
+    },
     focus: 'Japanese translation',
     highlight: { number: 2341, kind: 'pr', summary: 'Japanese corrections shared with the translation team' }
   },
   // WCAG 2.1 AA audit: #2437-#2443. #2439 and #2443 are fixed.
   hectoritr: {
     role: { name: 'Accessibility', line: 'Audited board accessibility, from keyboard navigation to what screen readers announce.' },
+    story: {
+      title: 'What does this arrow say?',
+      body: '@hectoritr flagged four buttons that needed names. @DeepakMeena77 added labels like “Go back” and “Scroll up” for screen readers.'
+    },
     focus: 'accessibility',
     highlight: { number: 2443, kind: 'issue', summary: 'Screen reader labels for four navigation buttons' }
   },
   // Found #2755 (reported on #2751, fixed in #2756) and choosing the same import file twice (fixed in #2757).
   rafinskipg: {
     role: { name: 'Tester', line: 'Caught two backup issues and tested both fixes, from saving boards to restoring them.' },
+    story: {
+      title: '102 extra checks',
+      body: 'After @Abdullah-5603 fixed how Cboard names backups, @rafinskipg ran 102 more export checks. Every one passed.'
+    },
     focus: 'testing',
     highlight: { number: 2751, kind: 'comment', summary: 'Testing separate backups for similarly named boards' }
   },
   // ----- Proposals, reports, offers and comments. Lines say what the person did, without implying it was merged. -----
   '12somyasahu': {
     role: { name: 'Contributor', line: 'Proposed a one-word change to keep other boards syncing after a deletion.' },
+    story: {
+      title: '“return” → “continue”',
+      body: '@RodriSanchez1 noticed that deleting one board could interrupt a sync. @12somyasahu proposed a one-word change to let the rest finish.'
+    },
     highlight: { number: 2131, kind: 'pr', summary: 'One word to keep the rest of the boards syncing' }
   },
   Adarsha231: {
@@ -272,6 +378,10 @@ export const RECAP_CURATED = {
   },
   AWEsome639: {
     role: { name: 'Community member', line: 'Shared a way to check translations, drawing on experience with an app in 18 languages.' },
+    story: {
+      title: 'A comment that changed the plan',
+      body: 'A tip from @AWEsome639 led @shayc to check for missing text in the file sent to translators, before it reaches them.'
+    },
     highlight: { number: 2527, kind: 'comment', summary: 'A simpler way to catch missing translations' }
   },
   Baagheera: {
@@ -280,6 +390,10 @@ export const RECAP_CURATED = {
   },
   breitbarth: {
     role: { name: 'Issue reporter', line: 'Showed how keyboard users could reach Back without stopping on a disabled button.' },
+    story: {
+      title: 'One fewer Tab press',
+      body: '@breitbarth showed that Tab could skip an unavailable Home button and go straight to Back. Four days later, @Yosr-Bejaoui’s fix was merged.'
+    },
     highlight: { number: 2680, kind: 'issue', summary: 'Keyboard navigation for disabled buttons' }
   },
   CannibalKush: {
@@ -296,6 +410,10 @@ export const RECAP_CURATED = {
   },
   devbasilmartin: {
     role: { name: 'Contributor', line: 'Proposed a “Skip to board” link so keyboard users could go straight to the first tile.' },
+    story: {
+      title: 'A shortcut to “yes”',
+      body: '@tomivm asked for a quicker route to the board. In @devbasilmartin’s proposal, Tab and Enter take you straight to the first tile.'
+    },
     highlight: { number: 2452, kind: 'pr', summary: 'A “Skip to board” link for keyboard users' }
   },
   fallen76: {
@@ -316,6 +434,10 @@ export const RECAP_CURATED = {
   },
   givi588: {
     role: { name: 'Community member', line: 'Offered to check that VoiceOver and Cboard wouldn’t say the same thing twice.' },
+    story: {
+      title: 'Say it once',
+      body: 'When @hectoritr asked about screen reader feedback, @givi588 offered to check whether VoiceOver and Cboard would both speak the same tile.'
+    },
     highlight: { number: 2442, kind: 'comment', summary: 'A check on how VoiceOver and Cboard work together' }
   },
   goosfrabba: {
@@ -324,6 +446,10 @@ export const RECAP_CURATED = {
   },
   gsel001: {
     role: { name: 'Contributor', line: 'Built a prototype for adding prerecorded sounds to tiles.' },
+    story: {
+      title: 'Next to the microphone',
+      body: '@magush27 raised the question of voice playback offline. @gsel001 built a prototype that lets you attach a recording right in the tile editor.'
+    },
     highlight: { number: 2431, kind: 'pr', summary: 'A recording that plays on the first tap offline' }
   },
   handyhermit: {
@@ -363,11 +489,19 @@ export const RECAP_CURATED = {
     highlight: { number: 1061, kind: 'comment', summary: 'An offer to work on adding tiles' }
   },
   'kumarayush08740-rgb': {
-    role: { name: 'Contributor', line: 'Proposed a way to repeat the last message on Windows without retyping it.' },
-    highlight: { number: 2695, kind: 'pr', summary: 'A test for repeating the last message' }
+    role: { name: 'Contributor', line: 'Wrote a test for repeating the last spoken tile on Windows while typing the next word.' },
+    story: {
+      title: '“I want…”',
+      body: 'What if you press Ctrl+Y halfway through typing the next word? @kumarayush08740-rgb wrote a test to make sure Cboard still repeats “want.”'
+    },
+    highlight: { number: 2695, kind: 'pr', summary: 'Testing the repeat shortcut while typing' }
   },
   lightcoloror: {
     role: { name: 'Contributor', line: 'Proposed turning typed replies into symbols so both people could speak in pictures.' },
+    story: {
+      title: 'Pictures in both directions',
+      body: 'In @lightcoloror’s prototype, a conversation partner can type a reply, swap a picture or two and send the message back in symbols.'
+    },
     highlight: { number: 2191, kind: 'pr', summary: 'Pictures for both sides of a conversation' }
   },
   Luizz97: {
@@ -380,6 +514,10 @@ export const RECAP_CURATED = {
   },
   mixa2010: {
     role: { name: 'Contributor', line: 'Proposed letting several tiles share a single copy of a picture in memory.' },
+    story: {
+      title: 'One picture, many tiles',
+      body: '@RodriSanchez1 asked how to avoid fetching the same picture over and over. @mixa2010 proposed sharing one lookup across all the tiles that use it.'
+    },
     highlight: { number: 2381, kind: 'pr', summary: 'Repeated symbols load once' }
   },
   MrC8559: {
@@ -392,6 +530,10 @@ export const RECAP_CURATED = {
   },
   NginxL: {
     role: { name: 'Contributor', line: 'Proposed headings to help screen reader users move around Cboard Access.' },
+    story: {
+      title: 'Straight to the board',
+      body: '@hectoritr’s audit called for landmarks. @NginxL proposed marking the board and its navigation so screen reader users could jump between them.'
+    },
     highlight: { number: 2469, kind: 'pr', summary: 'Headings and landmarks for Cboard Access' }
   },
   Nickalverst: {
@@ -408,6 +550,10 @@ export const RECAP_CURATED = {
   },
   sahithinalamothu: {
     role: { name: 'Contributor', line: 'Teamed up with classmates to make boards easier to navigate with a screen reader.' },
+    story: {
+      title: '“Selected symbols”',
+      body: 'After @hectoritr’s audit, @sahithinalamothu and classmates proposed a name for the strip of pictures so screen readers could announce it.'
+    },
     highlight: { number: 2557, kind: 'pr', summary: 'Headings and a name for the selected pictures' }
   },
   saisathwikpeddireddy: {
@@ -448,6 +594,10 @@ export const RECAP_CURATED = {
   },
   'yucheng-du': {
     role: { name: 'Community member', line: 'Tracked down why the guided tour’s spotlight missed the Boards tab.' },
+    story: {
+      title: '64 pixels off',
+      body: '@jonathanwxh-cell spotted a misplaced spotlight in the tour. @yucheng-du measured the gap and traced it to how Cboard located the Boards tab.'
+    },
     highlight: { number: 2368, kind: 'comment', summary: 'A more precise spotlight for the guided tour' }
   },
   zigzagdev: {

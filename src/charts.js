@@ -47,9 +47,9 @@ export function renderMonthlyChart(containerEl, monthly, metricKey) {
   const maxVal = Math.max(1, ...values);
 
   const W = 760;
-  const H = 238;
+  const H = 198;
   const padTop = 34;
-  const padBottom = 46;
+  const padBottom = 36;
   const padLeft = 18;
   const padRight = 18;
   const plotW = W - padLeft - padRight;
@@ -101,18 +101,13 @@ export function renderMonthlyChart(containerEl, monthly, metricKey) {
           >${val}</text>
           <text
             x="${cx.toFixed(1)}"
-            y="${H - 22}"
+            y="${H - 12}"
             text-anchor="middle"
             font-family="var(--font-body)"
             font-size="12"
             font-weight="700"
             fill="var(--ink-secondary)"
           >${escapeHtml(m.label)}${m.isPartial ? '*' : ''}</text>
-          ${
-            hasRelease
-              ? `<circle cx="${cx.toFixed(1)}" cy="${H - 8}" r="4" fill="var(--brand)" aria-hidden="true" />`
-              : ''
-          }
         </g>
       `;
     })
@@ -126,17 +121,16 @@ export function renderMonthlyChart(containerEl, monthly, metricKey) {
         <span style="width: ${100 * values[index] / maxVal}%; background: var(${cfg.colorVar})"></span>
       </span>
       <strong>${values[index]}</strong>
-      <span class="release-dot">${m.releases.length ? '●' : ''}</span>
     </div>
   `).join('');
 
   containerEl.innerHTML = `
-    <div class="monthly-rows" role="img" aria-label="${escapeHtml(cfg.label)}. Peak value: ${maxVal} ${cfg.unit}. Dots mark releases.">${rows}</div>
+    <div class="monthly-rows" role="img" aria-label="${escapeHtml(cfg.label)}. Peak value: ${maxVal} ${cfg.unit}.">${rows}</div>
     <svg
       class="monthly-svg"
       viewBox="0 0 ${W} ${H}"
       role="img"
-      aria-label="${escapeHtml(cfg.label)}. Peak value: ${maxVal} ${cfg.unit}. Dots below months mark GitHub releases."
+      aria-label="${escapeHtml(cfg.label)}. Peak value: ${maxVal} ${cfg.unit}."
     >
       ${gridLines}
       ${bars}

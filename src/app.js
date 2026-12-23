@@ -3,10 +3,10 @@
  * Loads precomputed ./data/wrapped-2026.json (zero runtime GitHub API calls).
  */
 
-import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js';
+import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js?v=8';
 // Raise ?v= here, in story.js and in index.html together, so a cached file never meets a newer one.
-import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=6';
-import { initStoryMode } from './story.js?v=6';
+import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=8';
+import { initStoryMode } from './story.js?v=8';
 
 function fmt(n) {
   return Number(n).toLocaleString('en-US');
@@ -93,40 +93,12 @@ function renderRhythm(data) {
     cutoffEl.textContent = `Data through ${endDay}`;
   }
   document.getElementById('monthly-chart-footnote').textContent = data.meta.isYearToDate
-    ? `* ${endMonth} 1–${end.getUTCDate()} · Dots mark releases`
-    : 'Dots mark releases';
+    ? `* ${endMonth} 1–${end.getUTCDate()}` : '';
 
-  const { humanPrsMerged, humanReviews, uniqueReviewers, newStars } = data.headline;
   document.getElementById('year-summary').textContent =
-    `${fmt(humanPrsMerged)} pull requests merged · ${fmt(data.headline.issuesResolvedBy2026Work)} issues resolved`;
-  const lastQuarter = r.monthly.slice(9).reduce((sum, m) => sum + m.prsMerged, 0);
-  const starPeak = r.peakMonthByStars;
-  const starMonth = new Date(`${starPeak.month}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
-  const takeaways = {
-    activeHumans: `${fmt(r.monthly[0].activeHumans)} people contributed in January and ${fmt(r.monthly[11].activeHumans)} in December.`,
-    prsMerged: `${fmt(lastQuarter)} of ${fmt(humanPrsMerged)} pull requests merged from October to December.`,
-    reviews: `${fmt(uniqueReviewers)} people submitted ${fmt(humanReviews)} code reviews.`,
-    stars: `${fmt(starPeak.count)} of ${fmt(newStars)} new GitHub stars came in ${starMonth}.`
-  };
-
-  const chartWrap = document.getElementById('monthly-chart-wrap');
-  const tabs = document.getElementById('monthly-metric-tabs');
-  let activeMetric = 'activeHumans';
-  renderMonthlyChart(chartWrap, r.monthly, activeMetric);
-  subtitle.textContent = takeaways[activeMetric];
-
-  tabs.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-metric]');
-    if (!btn) return;
-    activeMetric = btn.dataset.metric;
-    tabs.querySelectorAll('button[data-metric]').forEach((b) => {
-      const on = b === btn;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    renderMonthlyChart(chartWrap, r.monthly, activeMetric);
-    subtitle.textContent = takeaways[activeMetric];
-  });
+    `${fmt(data.headline.humanPrsMerged)} pull requests merged · ${fmt(data.headline.issuesResolvedBy2026Work)} issues resolved`;
+  subtitle.textContent = `${fmt(r.monthly[0].activeHumans)} people contributed in January and ${fmt(r.monthly[11].activeHumans)} in December.`;
+  renderMonthlyChart(document.getElementById('monthly-chart-wrap'), r.monthly, 'activeHumans');
 
   // Releases timeline rail
   const railEl = document.getElementById('releases-rail');
@@ -153,6 +125,18 @@ function renderRhythm(data) {
 }
 
 function renderMission(data) {
+  const titles = {
+    'eye-control': 'Blink to choose a symbol',
+    'offline-resilience': 'Use Global Symbols offline',
+    'board-sync': 'Sync boards across devices'
+  };
+  const details = document.getElementById('mission-details');
+  details.addEventListener('click', () => {
+    const brief = grid.classList.toggle('brief');
+    details.setAttribute('aria-expanded', String(!brief));
+    details.textContent = brief ? 'Show details' : 'Hide details';
+    grid.querySelectorAll('p').forEach(p=>p.hidden = brief);
+  });
   const grid = document.getElementById('mission-grid');
   const symbols = {
     'eye-control': 'blink_,_to',
@@ -164,8 +148,8 @@ function renderMission(data) {
       (m) => `
       <article class="mission-card">
         ${symbols[m.id] ? `<img class="mission-symbol" src="./assets/mulberry/${symbols[m.id]}.svg" alt="" width="96" height="96" />` : ''}
-        <h3>${escapeHtml(m.title)}</h3>
-        <p>${escapeHtml(m.benefit)}</p>
+        <h3>${escapeHtml(titles[m.id])}</h3>
+        <p hidden>${escapeHtml(m.benefit)}</p>
         <div class="mission-contributors">
           Built by ${m.contributors.map((u) => recapLink(u)).join(', ')}
         </div>
@@ -265,34 +249,69 @@ function renderInvisibleWork(data) {
 
 function renderQuiz({ trivia: { quiz } }) {
   const grid = document.getElementById('quiz-grid');
+  const title = document.getElementById('trivia-heading');
+  const initialTitle = title.textContent;
+  const replay = document.getElementById('quiz-replay');
   const score = document.getElementById('quiz-score');
   const progress = document.getElementById('quiz-progress');
   progress.max = quiz.length;
   let index = 0;
   let correct = 0;
 
-  function showQuestion() {
-    const q = quiz[index];
-    score.textContent = `Question ${index + 1} of ${quiz.length}`;
-    progress.value = index;
-    grid.innerHTML = `
-      <h3 class="quiz-question" tabindex="-1">${escapeHtml(q.question)}</h3>
-      <div class="quiz-options">
-        ${q.options.map((opt) => `
-          <button type="button" class="quiz-opt-btn" data-opt="${escapeHtml(opt.id)}">
-            <span>${escapeHtml(opt.label)}</span>
-          </button>`).join('')}
-      </div>
-      <div class="quiz-feedback" tabindex="-1" hidden></div>`;
+  // All rounds share the same grid rows so the longest content sets the size.
+  function roundMarkup(q, i) {
+    return `
+      <div class="quiz-round" inert>
+        <h3 class="quiz-question" tabindex="-1">${escapeHtml(q.question)}</h3>
+        <div class="quiz-options">
+          ${q.tiles ? `<span class="quiz-tiles">${q.tiles.map(tile => `
+            <span><img src="./assets/mulberry/${escapeHtml(tile.file)}" alt="" width="54" height="54">${escapeHtml(tile.label)}</span>`).join('')}</span>` : ''}
+          ${q.options.map((opt) => `
+            <button type="button" class="quiz-opt-btn" data-opt="${escapeHtml(opt.id)}">
+              <span>${escapeHtml(opt.label)}</span>
+            </button>`).join('')}
+        </div>
+        <div class="quiz-feedback" tabindex="-1" inert>
+          <p><strong><span inert>Spot on!</span><span inert>Not quite.</span></strong> ${linkMentions(q.explanation)}</p>
+          <div class="quiz-actions">
+            <a class="artifact-link" href="${escapeHtml(q.linkUrl)}" target="_blank" rel="noopener noreferrer">
+              ${escapeHtml(q.linkLabel)}&nbsp;↗
+            </a>
+            ${i === quiz.length - 1
+              ? '<span class="quiz-result"></span>'
+              : '<button type="button" class="btn btn--primary" data-quiz-next>Next question</button>'}
+          </div>
+        </div>
+      </div>`;
   }
 
-  showQuestion();
+  function showQuestion(moveFocus = true) {
+    if (index === 0) grid.innerHTML = quiz.map(roundMarkup).join('');
+    else grid.children[index - 1].setAttribute('inert', '');
+    grid.children[index].removeAttribute('inert');
+    score.textContent = `Question ${index + 1} of ${quiz.length} · ${quiz[index].period}`;
+    progress.value = index;
+    if (moveFocus) {
+      const heading = grid.children[index].querySelector('.quiz-question');
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  showQuestion(false);
+  replay.addEventListener('click', () => {
+    index = 0;
+    correct = 0;
+    title.textContent = initialTitle;
+    replay.hidden = true;
+    score.classList.remove('sr-only');
+    showQuestion();
+  });
+
   grid.addEventListener('click', (e) => {
     if (e.target.closest('[data-quiz-next]')) {
-      index = (index + 1) % quiz.length;
-      if (index === 0) correct = 0;
+      index++;
       showQuestion();
-      grid.querySelector('.quiz-question').focus();
       return;
     }
 
@@ -302,13 +321,21 @@ function renderQuiz({ trivia: { quiz } }) {
     const isRight = btn.dataset.opt === q.correctId;
     if (isRight) correct++;
     progress.value = index + 1;
-    const done = progress.value === quiz.length;
-    if (done) score.textContent = `${correct} of ${quiz.length} correct`;
+    const round = grid.children[index];
+    if (progress.value === quiz.length) {
+      // Finish where Next used to be. Only a separate, deliberate replay can restart the quiz.
+      const result = `${correct} of ${quiz.length} correct`;
+      title.textContent = 'Quiz complete';
+      score.classList.add('sr-only');
+      score.textContent = `Quiz complete. ${result}.`;
+      round.querySelector('.quiz-result').textContent = result;
+      replay.hidden = false;
+    }
 
     // A mark and a spoken label, so the result does not rely on colour alone.
     const mark = (b, symbol, label) =>
       b.insertAdjacentHTML('beforeend', `<span class="quiz-mark" aria-hidden="true">${symbol}</span><span class="sr-only">${label}</span>`);
-    grid.querySelectorAll('button.quiz-opt-btn').forEach((b) => {
+    round.querySelectorAll('button.quiz-opt-btn').forEach((b) => {
       b.disabled = true;
       if (b.dataset.opt === q.correctId) {
         b.classList.add('is-correct');
@@ -319,25 +346,12 @@ function renderQuiz({ trivia: { quiz } }) {
       }
     });
 
-    const fb = grid.querySelector('.quiz-feedback');
-    fb.hidden = false;
-    const isExternal = /^https?:\/\//.test(q.linkUrl);
-    fb.innerHTML = `
-      <p><strong>${isRight ? 'Spot on!' : 'Not quite.'}</strong> ${linkMentions(q.explanation)}</p>
-      <a class="artifact-link" href="${escapeHtml(q.linkUrl)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>
-        ${escapeHtml(q.linkLabel)}${isExternal ? ' ↗' : ''}
-      </a>
-      <button type="button" class="btn btn--primary" data-quiz-next>${done ? 'Play again' : 'Next question'}</button>
-    `;
-    // Reveal the linked list before the browser scrolls to it.
-    if (q.linkUrl.startsWith('#')) {
-      const target = document.getElementById(q.linkUrl.slice(1));
-      if (target instanceof HTMLDetailsElement) {
-        fb.querySelector('.artifact-link').addEventListener('click', () => { target.open = true; });
-      }
-    }
+    const fb = round.querySelector('.quiz-feedback');
+    fb.querySelectorAll('strong span')[isRight ? 0 : 1].removeAttribute('inert');
+    fb.removeAttribute('inert');
     // The options are now disabled, so move focus to the answer instead of losing it to the page.
-    fb.focus();
+    fb.focus({ preventScroll: true });
+    if (e.detail === 0) fb.scrollIntoView({ block: 'nearest' });
   });
 }
 
@@ -351,6 +365,11 @@ function renderStories(data) {
         <p>${linkMentions(hit.description)}</p>
         <div class="artifact-links">
           <a class="artifact-link" aria-label="${escapeHtml(hit.primaryLabel)} — ${escapeHtml(hit.title)}" href="${escapeHtml(hit.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(hit.primaryLabel)} ↗</a>
+          ${hit.proofreaders ? `
+            <details class="hit-credits">
+              <summary>Meet the proofreaders</summary>
+              <ul>${Object.entries(hit.proofreaders).map(([login, language]) => `<li>${recapLink(login)} <span>${escapeHtml(language)}</span></li>`).join('')}</ul>
+            </details>` : ''}
         </div>
       </article>`)
     .join('');
@@ -374,7 +393,7 @@ async function boot() {
   const statusEl = document.getElementById('app-status');
 
   try {
-    const res = await fetch('./data/wrapped-2026.json');
+    const res = await fetch('./data/wrapped-2026.json?v=8');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     // Everything below runs before the next paint, so the page appears already filled.
@@ -382,8 +401,8 @@ async function boot() {
 
     document.getElementById('community-size').textContent = fmt(data.headline.uniqueHumanContributors) + ' people';
     renderMission(data);
-    renderQuiz(data);
     renderStories(data);
+    renderQuiz(data);
     renderRhythm(data);
     renderInvisibleWork(data);
 

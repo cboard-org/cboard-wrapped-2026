@@ -4064,10 +4064,11 @@
       "stat": "Asked for it. Then built it.",
       "statLabel": "",
       "title": "From requesting a feature to building it",
-      "description": "@eturino asked for pictures from Global Symbols to work offline. Then they teamed up with @RodriSanchez1 to make it happen.",
+      "description": "@eturino wanted Global Symbols to work offline. That idea became their first merged pull request at Cboard.",
       "url": "https://github.com/cboard-org/cboard/issues/2243",
       "primaryLabel": "Read the request",
-      "accent": "sky"
+      "accent": "sky",
+      "login": "eturino"
     },
     {
       "id": "nine-year-thread",
@@ -4076,7 +4077,7 @@
       "stat": "9 years later",
       "statLabel": "",
       "title": "Volunteers proofreading translations",
-      "description": "Seven volunteers joined a 2017 translation thread to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese, Italian, Spanish and Indonesian.",
+      "description": "Seven volunteers joined a translation thread from 2017. @tasu-tasuku proofread 1,000 Japanese translations, 100 at a time.",
       "languages": [
         "Japanese",
         "Hungarian",
@@ -4252,107 +4253,86 @@
     "quiz": [
       {
         "id": "q1",
-        "question": "You type “Let’s go outside.” What did one contributor suggest Cboard could show you?",
+        "question": "How does Cboard’s new eye control tell a deliberate blink from an ordinary one?",
         "options": [
           {
             "id": "a",
-            "label": "A weather forecast"
+            "label": "It waits for two blinks"
           },
           {
             "id": "b",
-            "label": "Pictures to match your words"
+            "label": "It follows your gaze"
           },
           {
             "id": "c",
-            "label": "A translation of your message"
+            "label": "It looks for a nod"
           },
           {
             "id": "d",
-            "label": "A list of outdoor games"
-          }
-        ],
-        "correctId": "b",
-        "explanation": "@lightcoloror proposed turning typed replies into pictures. You could choose the symbols that best say what you mean.",
-        "linkLabel": "Read the idea",
-        "linkUrl": "https://github.com/cboard-org/cboard/issues/2194"
-      },
-      {
-        "id": "q2",
-        "question": "Which word sparked a conversation about how friendly Cboard should sound in Spanish?",
-        "options": [
-          {
-            "id": "a",
-            "label": "Hello"
-          },
-          {
-            "id": "b",
-            "label": "Please"
-          },
-          {
-            "id": "c",
-            "label": "Thanks"
-          },
-          {
-            "id": "d",
-            "label": "You"
+            "label": "It times the blink"
           }
         ],
         "correctId": "d",
-        "explanation": "@alarizpe asked whether to use “tú” or “usted.” Both mean “you.” @shayc suggested “tú” for a friendlier tone.",
-        "linkLabel": "Read the conversation",
-        "linkUrl": "https://github.com/cboard-org/cboard/issues/89#issuecomment-7776430254"
+        "explanation": "By default, a half-second blink selects a symbol. @martinbedouret made the timing adjustable.",
+        "linkLabel": "See how it works",
+        "linkUrl": "https://github.com/cboard-org/cboard/pull/2330",
+        "period": "September"
       },
       {
-        "id": "q3",
-        "question": "A volunteer proofreading Arabic also moved something from right to left. What was it?",
+        "id": "q2",
+        "question": "What did an automatic translation of Cboard’s blog turn the name “Martin” into?",
         "options": [
           {
             "id": "a",
-            "label": "The little × on a picture"
+            "label": "A flower"
           },
           {
             "id": "b",
-            "label": "The search bar"
+            "label": "A fish"
           },
           {
             "id": "c",
-            "label": "The volume slider"
+            "label": "A bird"
           },
           {
             "id": "d",
-            "label": "The settings menu"
-          }
-        ],
-        "correctId": "a",
-        "explanation": "@Basheer009 moved the × to the left corner in right-to-left languages like Arabic and Hebrew. That makes it clearer which picture it removes.",
-        "linkLabel": "See the before and after",
-        "linkUrl": "https://github.com/cboard-org/cboard/pull/2388"
-      },
-      {
-        "id": "q4",
-        "question": "How many people had their first Cboard pull request merged in 2026?",
-        "options": [
-          {
-            "id": "a",
-            "label": "3 people"
-          },
-          {
-            "id": "b",
-            "label": "9 people"
-          },
-          {
-            "id": "c",
-            "label": "24 people"
-          },
-          {
-            "id": "d",
-            "label": "40 people"
+            "label": "A fruit"
           }
         ],
         "correctId": "c",
-        "explanation": "Twenty-one of them had a PR merged between December 12 and 23.",
-        "linkLabel": "See the first merged PRs",
-        "linkUrl": "#first-pull-requests"
+        "explanation": "A bird! While proofreading the Italian, @mrCabez spotted “balestruccio” (a house martin) and restored the author’s name.",
+        "linkLabel": "Read the note",
+        "linkUrl": "https://github.com/cboard-org/cboard/issues/89#issuecomment-6849028375",
+        "period": "November"
+      },
+      {
+        "id": "q3",
+        "period": "December",
+        "question": "You tap these two tiles in order. What does Ctrl+Y repeat on Windows?",
+        "tiles": [
+          {
+            "label": "I want",
+            "file": "want_,_to.svg"
+          },
+          {
+            "label": "pizza",
+            "file": "pizza_2.svg"
+          }
+        ],
+        "options": [
+          {
+            "id": "a",
+            "label": "Just “pizza”"
+          },
+          {
+            "id": "b",
+            "label": "The whole phrase “I want pizza”"
+          }
+        ],
+        "correctId": "a",
+        "explanation": "“Pizza!” The shortcut repeats the last spoken tile. @pranaykhodade1922-dot fixed it in their first Cboard pull request.",
+        "linkLabel": "See the December fix",
+        "linkUrl": "https://github.com/cboard-org/cboard/pull/2694"
       }
     ]
   },
@@ -4568,7 +4548,7 @@
           "kind": "pr_merged",
           "number": 2694,
           "title": "Fix repeat last spoken shortcut on Windows by replacing Array.prototype.findLast",
-          "summary": "Repeat a message with Ctrl+Y",
+          "summary": "Repeat the last spoken tile with Ctrl+Y",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2694"
         }
@@ -4887,6 +4867,10 @@
           "name": "Contributor",
           "line": "Proposed a one-word change to keep other boards syncing after a deletion."
         },
+        "story": {
+          "title": "“return” → “continue”",
+          "body": "@RodriSanchez1 noticed that deleting one board could interrupt a sync. @12somyasahu proposed a one-word change to let the rest finish."
+        },
         "focus": null,
         "stats": null,
         "highlight": {
@@ -4969,6 +4953,10 @@
           "name": "New contributor",
           "line": "Improved symbol imports and made it easier to move between tiles with the arrow keys."
         },
+        "story": {
+          "title": "One key, two jobs",
+          "body": "On a board, the arrow keys move between tiles. In a text field, they move the cursor. @1sh22 made sure the keys follow the focus."
+        },
         "focus": "keyboard navigation and symbol imports",
         "stats": null,
         "highlight": {
@@ -5044,6 +5032,10 @@
         "role": {
           "name": "First merged PR",
           "line": "Made sure “Home/Food” and “School/Food” each get their own backup."
+        },
+        "story": {
+          "title": "Both boards, one second",
+          "body": "@Abdullah-5603 kept “Home/Food” and “School/Food” separate. @rafinskipg tested saving them in the very same second."
         },
         "focus": "mobile export",
         "stats": null,
@@ -5599,6 +5591,10 @@
           "name": "Community member",
           "line": "Shared a way to check translations, drawing on experience with an app in 18 languages."
         },
+        "story": {
+          "title": "A comment that changed the plan",
+          "body": "A tip from @AWEsome639 led @shayc to check for missing text in the file sent to translators, before it reaches them."
+        },
         "focus": null,
         "stats": null,
         "highlight": {
@@ -5746,6 +5742,10 @@
           "name": "First merged PR",
           "line": "Proofread Cboard’s Arabic and moved the × on pictures for right-to-left readers."
         },
+        "story": {
+          "title": "Which corner gets the ×?",
+          "body": "@RodriSanchez1 raised the question in 2023. @Basheer009 moved the remove button to the left for right-to-left languages like Arabic."
+        },
         "focus": "Arabic and right-to-left languages",
         "stats": null,
         "highlight": {
@@ -5808,6 +5808,10 @@
         "role": {
           "name": "Issue reporter",
           "line": "Showed how keyboard users could reach Back without stopping on a disabled button."
+        },
+        "story": {
+          "title": "One fewer Tab press",
+          "body": "@breitbarth showed that Tab could skip an unavailable Home button and go straight to Back. Four days later, @Yosr-Bejaoui’s fix was merged."
         },
         "focus": null,
         "stats": null,
@@ -5963,6 +5967,10 @@
           "name": "New contributor",
           "line": "Made printing and uploading recorded sounds more reliable."
         },
+        "story": {
+          "title": "A second try at printing",
+          "body": "@shayc asked for a way to retry a print job. @Cat441 made the Print button ready for another click if the first attempt fails."
+        },
         "focus": "printing and tile sounds",
         "stats": null,
         "highlight": {
@@ -6107,6 +6115,10 @@
         "role": {
           "name": "First merged PR",
           "line": "Brought dark mode to Cboard’s guided tours."
+        },
+        "story": {
+          "title": "A five-year-old request",
+          "body": "In 2021, @tomivm asked for dark mode in the guided tour. In November, @ctalegre’s first Cboard pull request made it happen."
         },
         "focus": "guided tours",
         "stats": null,
@@ -6265,6 +6277,10 @@
           "name": "New contributor",
           "line": "Improved voice recording and gave four buttons spoken labels like “Go back” and “Scroll up.”"
         },
+        "story": {
+          "title": "“Go back” was already translated",
+          "body": "@hectoritr suggested reusing Cboard’s translations. @DeepakMeena77 found two button names in the app and added two more."
+        },
         "focus": "accessibility and stability",
         "stats": null,
         "highlight": {
@@ -6327,6 +6343,10 @@
         "role": {
           "name": "Contributor",
           "line": "Proposed a “Skip to board” link so keyboard users could go straight to the first tile."
+        },
+        "story": {
+          "title": "A shortcut to “yes”",
+          "body": "@tomivm asked for a quicker route to the board. In @devbasilmartin’s proposal, Tab and Enter take you straight to the first tile."
         },
         "focus": null,
         "stats": null,
@@ -6484,6 +6504,10 @@
           "name": "First merged PR",
           "line": "Gave each export option its own button for one board or all boards."
         },
+        "story": {
+          "title": "One board or all of them?",
+          "body": "@RodriSanchez1 asked for a clearer choice on the Export screen. Three days later, @emjlinn’s first Cboard pull request gave each option its own button."
+        },
         "focus": "board export",
         "stats": null,
         "highlight": {
@@ -6581,6 +6605,10 @@
         "role": {
           "name": "First merged PR",
           "line": "Asked for offline support for Global Symbols, then built it with @RodriSanchez1."
+        },
+        "story": {
+          "title": "One day in June",
+          "body": "On June 28, @eturino asked for Global Symbols to work offline and submitted a fix. By September, Cboard could save the pictures on the device."
         },
         "focus": "offline symbols",
         "stats": null,
@@ -6944,6 +6972,10 @@
           "name": "Community member",
           "line": "Offered to check that VoiceOver and Cboard wouldn’t say the same thing twice."
         },
+        "story": {
+          "title": "Say it once",
+          "body": "When @hectoritr asked about screen reader feedback, @givi588 offered to check whether VoiceOver and Cboard would both speak the same tile."
+        },
         "focus": null,
         "stats": null,
         "highlight": {
@@ -7074,6 +7106,10 @@
         "role": {
           "name": "Contributor",
           "line": "Built a prototype for adding prerecorded sounds to tiles."
+        },
+        "story": {
+          "title": "Next to the microphone",
+          "body": "@magush27 raised the question of voice playback offline. @gsel001 built a prototype that lets you attach a recording right in the tile editor."
         },
         "focus": null,
         "stats": null,
@@ -7222,6 +7258,10 @@
         "role": {
           "name": "Accessibility",
           "line": "Audited board accessibility, from keyboard navigation to what screen readers announce."
+        },
+        "story": {
+          "title": "What does this arrow say?",
+          "body": "@hectoritr flagged four buttons that needed names. @DeepakMeena77 added labels like “Go back” and “Scroll up” for screen readers."
         },
         "focus": "accessibility",
         "stats": null,
@@ -7711,6 +7751,10 @@
           "name": "First merged PR",
           "line": "Added a check that a file contains a board before Cboard imports it."
         },
+        "story": {
+          "title": "What counts as a board?",
+          "body": "@kalongol filed a report and opened a fix the same day. It checks the file before adding a new board to the collection."
+        },
         "focus": "board import",
         "stats": null,
         "highlight": {
@@ -7931,7 +7975,11 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed a way to repeat the last message on Windows without retyping it."
+          "line": "Wrote a test for repeating the last spoken tile on Windows while typing the next word."
+        },
+        "story": {
+          "title": "“I want…”",
+          "body": "What if you press Ctrl+Y halfway through typing the next word? @kumarayush08740-rgb wrote a test to make sure Cboard still repeats “want.”"
         },
         "focus": null,
         "stats": null,
@@ -7939,7 +7987,7 @@
           "kind": "pr_closed",
           "number": 2695,
           "title": "fix: replace findLast with reverse loop in OutputContainer",
-          "summary": "A test for repeating the last message",
+          "summary": "Testing the repeat shortcut while typing",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2695"
         }
@@ -8002,6 +8050,10 @@
         "role": {
           "name": "Contributor",
           "line": "Proposed turning typed replies into symbols so both people could speak in pictures."
+        },
+        "story": {
+          "title": "Pictures in both directions",
+          "body": "In @lightcoloror’s prototype, a conversation partner can type a reply, swap a picture or two and send the message back in symbols."
         },
         "focus": null,
         "stats": null,
@@ -8311,6 +8363,10 @@
         "role": {
           "name": "Sync & safety",
           "line": "Made it easier to see when boards are syncing and added a PIN to protect edits."
+        },
+        "story": {
+          "title": "Offline, or still saving?",
+          "body": "@magush27 and @RodriSanchez1 worked out how one small button could tell people whether their latest edits were waiting to sync."
         },
         "focus": "sync and caregiver tools",
         "stats": [
@@ -8665,6 +8721,10 @@
           "name": "First merged PR",
           "line": "Protected saved boards on devices that take longer to load them."
         },
+        "story": {
+          "title": "A little more time",
+          "body": "@MikeFTV took on a case @shayc flagged. Even when storage takes longer than five seconds to respond, the saved boards stay put."
+        },
         "focus": "saving and storage",
         "stats": null,
         "highlight": {
@@ -8725,6 +8785,10 @@
         "role": {
           "name": "Contributor",
           "line": "Proposed letting several tiles share a single copy of a picture in memory."
+        },
+        "story": {
+          "title": "One picture, many tiles",
+          "body": "@RodriSanchez1 asked how to avoid fetching the same picture over and over. @mixa2010 proposed sharing one lookup across all the tiles that use it."
         },
         "focus": null,
         "stats": null,
@@ -8967,6 +9031,10 @@
         "role": {
           "name": "Contributor",
           "line": "Proposed headings to help screen reader users move around Cboard Access."
+        },
+        "story": {
+          "title": "Straight to the board",
+          "body": "@hectoritr’s audit called for landmarks. @NginxL proposed marking the board and its navigation so screen reader users could jump between them."
         },
         "focus": null,
         "stats": null,
@@ -9227,6 +9295,10 @@
           "name": "Co-author",
           "line": "Helped restore the right picture to each tile in older backups."
         },
+        "story": {
+          "title": "An extra slash",
+          "body": "Older backups could store a picture under a path with two slashes. @shayc used @paytida’s approach to find those pictures again."
+        },
         "focus": "board backups",
         "stats": null,
         "highlight": {
@@ -9297,6 +9369,10 @@
           "name": "First merged PR",
           "line": "Made it easier to retry a board import with the same file."
         },
+        "story": {
+          "title": "Same file, second try",
+          "body": "@rafinskipg spotted a snag when importing the same file twice, then came back to test @peteti-avinash’s fix."
+        },
         "focus": "board import",
         "stats": null,
         "highlight": {
@@ -9366,7 +9442,11 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made Ctrl+Y repeat the last spoken message on Windows."
+          "line": "Made Ctrl+Y repeat the last spoken tile in Cboard for Windows."
+        },
+        "story": {
+          "title": "Two ways to say it again",
+          "body": "On Windows, Ctrl+Y and Ctrl+Shift+Z both repeat the last spoken tile. @pranaykhodade1922-dot fixed both shortcuts in one go."
         },
         "focus": "Windows app",
         "stats": null,
@@ -9374,7 +9454,7 @@
           "kind": "pr_merged",
           "number": 2694,
           "title": "Fix repeat last spoken shortcut on Windows by replacing Array.prototype.findLast",
-          "summary": "Repeat a message with Ctrl+Y",
+          "summary": "Repeat the last spoken tile with Ctrl+Y",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2694"
         }
@@ -9496,6 +9576,10 @@
         "role": {
           "name": "Tester",
           "line": "Caught two backup issues and tested both fixes, from saving boards to restoring them."
+        },
+        "story": {
+          "title": "102 extra checks",
+          "body": "After @Abdullah-5603 fixed how Cboard names backups, @rafinskipg ran 102 more export checks. Every one passed."
         },
         "focus": "testing",
         "stats": null,
@@ -9691,6 +9775,10 @@
           "name": "Sync lead",
           "line": "Helped sync boards across devices and built a dashboard to manage them in one place."
         },
+        "story": {
+          "title": "From one device to another",
+          "body": "In April, @RodriSanchez1 brought together @tomivm’s work tracking board edits and @magush27’s button for checking sync progress."
+        },
         "focus": "board sync, storage and the dashboard",
         "stats": [
           {
@@ -9826,6 +9914,10 @@
         "role": {
           "name": "Contributor",
           "line": "Teamed up with classmates to make boards easier to navigate with a screen reader."
+        },
+        "story": {
+          "title": "“Selected symbols”",
+          "body": "After @hectoritr’s audit, @sahithinalamothu and classmates proposed a name for the strip of pictures so screen readers could announce it."
         },
         "focus": null,
         "stats": null,
@@ -10220,6 +10312,10 @@
           "name": "Maintainer",
           "line": "Overhauled Cboard’s tests, improved board backups and merged 21 contributors’ first pull requests."
         },
+        "story": {
+          "title": "Two tiles called “Hi”",
+          "body": "In a backup test, both tiles say “Hi” but have different photos. @shayc combined work by @paytida and @yasiraj so each photo stays with its tile."
+        },
         "focus": "testing, board backups and contributor support",
         "stats": [
           {
@@ -10365,6 +10461,10 @@
           "name": "First merged PR",
           "line": "Kept empty boards in backups and made sure every tile prints."
         },
+        "story": {
+          "title": "Even an empty board has a job",
+          "body": "A folder can point to a board before anyone adds a tile. @slvs26 kept that board in the backup so the folder still leads somewhere."
+        },
         "focus": "board export and printing",
         "stats": null,
         "highlight": {
@@ -10471,6 +10571,10 @@
         "role": {
           "name": "First merged PR",
           "line": "Improved sync status and made it easier to see which button has keyboard focus."
+        },
+        "story": {
+          "title": "Picking up after a restart",
+          "body": "@MikeFTV protected saved boards. Working from the same report, @Subhadip-Paul2006 made sure the sync button reflects what’s still pending."
         },
         "focus": "sync and project health",
         "stats": null,
@@ -10606,6 +10710,10 @@
           "name": "First merged PR",
           "line": "Made the language download dialog easier to use with a keyboard or screen reader."
         },
+        "story": {
+          "title": "One dialog, two fixes",
+          "body": "@TafsirFaiyaz made Escape close the language dialog and gave screen readers its title. Both changes came from a report by @shayc."
+        },
         "focus": "accessibility",
         "stats": null,
         "highlight": {
@@ -10677,6 +10785,10 @@
         "role": {
           "name": "Translator",
           "line": "Reviewed 1,000 Japanese translations in batches of 100 so others could follow along."
+        },
+        "story": {
+          "title": "From GitHub to Crowdin",
+          "body": "After @tasu-tasuku reviewed 1,000 Japanese translations, @RodriSanchez1 took the file straight to Cboard’s translation platform."
         },
         "focus": "Japanese translation",
         "stats": null,
@@ -10931,6 +11043,10 @@
         "role": {
           "name": "Sync architecture",
           "line": "Helped design board sync and added Cboard Symbols as a fourth picture library."
+        },
+        "story": {
+          "title": "Which boards need to sync?",
+          "body": "@tomivm separated the record of pending edits from the boards themselves. That change went into the April sync update led by @RodriSanchez1."
         },
         "focus": "sync architecture and symbols",
         "stats": [
@@ -11247,6 +11363,10 @@
           "name": "Co-author",
           "line": "Kept both photos in a backup even when two tiles have the same name."
         },
+        "story": {
+          "title": "Same name, different photos",
+          "body": "@yasiraj tested a board with two tiles that shared a name. @shayc included that test in the backup fix."
+        },
         "focus": "board backups",
         "stats": null,
         "highlight": {
@@ -11318,6 +11438,10 @@
           "name": "First merged PR",
           "line": "Made the Tab key skip disabled buttons after @breitbarth spotted the issue."
         },
+        "story": {
+          "title": "Holding down Space",
+          "body": "@Yosr-Bejaoui tested a detail from @breitbarth’s report. The new test holds down Space just as a save begins, to check that the board stays put."
+        },
         "focus": "keyboard access",
         "stats": null,
         "highlight": {
@@ -11371,6 +11495,10 @@
         "role": {
           "name": "Community member",
           "line": "Tracked down why the guided tour’s spotlight missed the Boards tab."
+        },
+        "story": {
+          "title": "64 pixels off",
+          "body": "@jonathanwxh-cell spotted a misplaced spotlight in the tour. @yucheng-du measured the gap and traced it to how Cboard located the Boards tab."
         },
         "focus": null,
         "stats": null,

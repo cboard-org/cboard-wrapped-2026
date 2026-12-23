@@ -115,6 +115,9 @@ check('Calendar active days match rhythm.activeHumanDays', calendarActiveDays ==
 const loginSet = new Set(data.contributors.map((c) => c.login));
 const missingRec = [
   ...data.recognition.firstEverMergedPrClass.map((c) => c.login),
+  ...data.contributors.flatMap((c) =>
+    Array.from((c.recap?.story?.body || c.recap?.role.line || '').matchAll(/@([a-z\d-]+)/gi), match => match[1])
+  ),
   ...data.missionHighlights.flatMap((highlight) => highlight.contributors)
 ].filter((login) => !loginSet.has(login));
 check('All recognized contributors exist in 2026 roster', missingRec.length === 0, missingRec.join(', '));

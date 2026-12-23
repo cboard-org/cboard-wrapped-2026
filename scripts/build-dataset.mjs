@@ -1151,6 +1151,7 @@ function buildCuratedRecap(raw) {
   if (entry.stats && entry.stats.length > 4) throw new Error(`Curated recap for ${login} has more than 4 stats`);
   return {
     role: entry.role,
+    ...(entry.story && { story: entry.story }),
     focus: entry.focus || null,
     stats: entry.stats || null,
     highlight: {
@@ -1352,10 +1353,11 @@ const greatestHits = [
     statLabel: '',
     title: 'From requesting a feature to building it',
     description:
-      '@eturino asked for pictures from Global Symbols to work offline. Then they teamed up with @RodriSanchez1 to make it happen.',
+      '@eturino wanted Global Symbols to work offline. That idea became their first merged pull request at Cboard.',
     url: iss2243.url,
     primaryLabel: 'Read the request',
-    accent: 'sky'
+    accent: 'sky',
+    login: 'eturino'
   },
   {
     id: 'nine-year-thread',
@@ -1365,7 +1367,7 @@ const greatestHits = [
     statLabel: '',
     title: 'Volunteers proofreading translations',
     description:
-      `${capWord(volunteers.length)} volunteers joined a 2017 translation thread to proofread ${proofreadLanguages.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
+      `${capWord(volunteers.length)} volunteers joined a translation thread from 2017. @tasu-tasuku proofread 1,000 Japanese translations, 100 at a time.`,
     languages: proofreadLanguages,
     url: iss89.url,
     primaryLabel: 'Read the thread',
@@ -1665,59 +1667,50 @@ const dataset = {
     quiz: [
       {
         id: 'q1',
-        question: 'You type “Let’s go outside.” What did one contributor suggest Cboard could show you?',
+        question: 'How does Cboard’s new eye control tell a deliberate blink from an ordinary one?',
         options: [
-          { id: 'a', label: 'A weather forecast' },
-          { id: 'b', label: 'Pictures to match your words' },
-          { id: 'c', label: 'A translation of your message' },
-          { id: 'd', label: 'A list of outdoor games' }
+          { id: 'a', label: 'It waits for two blinks' },
+          { id: 'b', label: 'It follows your gaze' },
+          { id: 'c', label: 'It looks for a nod' },
+          { id: 'd', label: 'It times the blink' }
         ],
-        correctId: 'b',
-        explanation: '@lightcoloror proposed turning typed replies into pictures. You could choose the symbols that best say what you mean.',
-        linkLabel: 'Read the idea',
-        linkUrl: 'https://github.com/cboard-org/cboard/issues/2194'
+        correctId: 'd',
+        explanation: 'By default, a half-second blink selects a symbol. @martinbedouret made the timing adjustable.',
+        linkLabel: 'See how it works',
+        linkUrl: 'https://github.com/cboard-org/cboard/pull/2330',
+        period: 'September'
       },
       {
         id: 'q2',
-        question: 'Which word sparked a conversation about how friendly Cboard should sound in Spanish?',
+        question: 'What did an automatic translation of Cboard’s blog turn the name “Martin” into?',
         options: [
-          { id: 'a', label: 'Hello' },
-          { id: 'b', label: 'Please' },
-          { id: 'c', label: 'Thanks' },
-          { id: 'd', label: 'You' }
+          { id: 'a', label: 'A flower' },
+          { id: 'b', label: 'A fish' },
+          { id: 'c', label: 'A bird' },
+          { id: 'd', label: 'A fruit' }
         ],
-        correctId: 'd',
-        explanation: '@alarizpe asked whether to use “tú” or “usted.” Both mean “you.” @shayc suggested “tú” for a friendlier tone.',
-        linkLabel: 'Read the conversation',
-        linkUrl: 'https://github.com/cboard-org/cboard/issues/89#issuecomment-7776430254'
+        correctId: 'c',
+        explanation: 'A bird! While proofreading the Italian, @mrCabez spotted “balestruccio” (a house martin) and restored the author’s name.',
+        linkLabel: 'Read the note',
+        linkUrl: 'https://github.com/cboard-org/cboard/issues/89#issuecomment-6849028375',
+        period: 'November'
       },
       {
         id: 'q3',
-        question: 'A volunteer proofreading Arabic also moved something from right to left. What was it?',
+        period: 'December',
+        question: 'You tap these two tiles in order. What does Ctrl+Y repeat on Windows?',
+        tiles: [
+          { label: 'I want', file: 'want_,_to.svg' },
+          { label: 'pizza', file: 'pizza_2.svg' }
+        ],
         options: [
-          { id: 'a', label: 'The little × on a picture' },
-          { id: 'b', label: 'The search bar' },
-          { id: 'c', label: 'The volume slider' },
-          { id: 'd', label: 'The settings menu' }
+          { id: 'a', label: 'Just “pizza”' },
+          { id: 'b', label: 'The whole phrase “I want pizza”' }
         ],
         correctId: 'a',
-        explanation: '@Basheer009 moved the × to the left corner in right-to-left languages like Arabic and Hebrew. That makes it clearer which picture it removes.',
-        linkLabel: 'See the before and after',
-        linkUrl: 'https://github.com/cboard-org/cboard/pull/2388'
-      },
-      {
-        id: 'q4',
-        question: 'How many people had their first Cboard pull request merged in 2026?',
-        options: [
-          { id: 'a', label: '3 people' },
-          { id: 'b', label: '9 people' },
-          { id: 'c', label: `${firstEverMergedPrClass.length} people` },
-          { id: 'd', label: '40 people' }
-        ],
-        correctId: 'c',
-        explanation: `${capWord(waveAuthors.length)} of them had a PR merged between ${fmtDay(waveFirstDay).replace(/^Dec /, 'December ')} and ${fmtDay(waveLastDay).replace(/^Dec /, '')}.`,
-        linkLabel: 'See the first merged PRs',
-        linkUrl: '#first-pull-requests'
+        explanation: '“Pizza!” The shortcut repeats the last spoken tile. @pranaykhodade1922-dot fixed it in their first Cboard pull request.',
+        linkLabel: 'See the December fix',
+        linkUrl: 'https://github.com/cboard-org/cboard/pull/2694'
       }
     ]
   },
