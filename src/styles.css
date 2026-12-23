@@ -351,22 +351,6 @@ main[data-state='loading'] ~ .site-footer {
   overflow: hidden;
 }
 
-.hero-grid-bg {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 80% 75% at 65% 40%, #000 30%, transparent 100%);
-  pointer-events: none;
-}
-
-.hero-inner {
-  position: relative;
-  z-index: 1;
-}
-
 .hero-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -403,6 +387,7 @@ main[data-state='loading'] ~ .site-footer {
 
 .tile-flourish {
   display: none;
+  opacity: 0.82;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -430,6 +415,13 @@ main[data-state='loading'] ~ .site-footer {
 .symbol-tile:nth-of-type(2) { background: var(--sky); transform: translateY(6%) rotate(8deg); }
 .symbol-tile:nth-of-type(3) { background: var(--lavender); transform: translateY(-2%) rotate(6deg); }
 .symbol-tile:nth-of-type(4) { background: var(--mint); transform: translateY(5%) rotate(-7deg); }
+
+/* Give the cover a softer tilt and shadow than the story slides. */
+.hero-band .symbol-tile { box-shadow: 0 0.68cqw 0 #140b3644, inset 0 -0.62cqw 0 #150e3028; }
+.hero-band .symbol-tile:nth-of-type(1) { transform: rotate(-5deg); }
+.hero-band .symbol-tile:nth-of-type(2) { transform: translateY(5%) rotate(4deg); }
+.hero-band .symbol-tile:nth-of-type(3) { transform: rotate(3deg); }
+.hero-band .symbol-tile:nth-of-type(4) { transform: translateY(4%) rotate(-4deg); }
 
 @media (min-width: 961px) {
   .hero-band .hero-tiles { grid-template-columns: repeat(2, 33%); gap: 5%; aspect-ratio: 520 / 440; }
@@ -866,32 +858,8 @@ main[data-state='loading'] ~ .site-footer {
   gap: 36px;
 }
 
-.mission-symbol {
-  margin-bottom: 18px;
-  background: var(--lavender);
-  border-radius: 24%;
-  padding: 4px;
-  box-shadow: 0 1px 2px #2313381a;
-}
-
-/* The eye sits below and to the right of the center of the original SVG. */
-.mission-symbol[src$="blink_,_to.svg"] {
-  background: #ffeec8;
-  padding: 0 9px 9px 0;
-}
-
-.mission-symbol[src$="networked_computers.svg"] { background: var(--sky); }
-
-/* Keep titles, descriptions and credits aligned. */
-@media (min-width: 961px) {
-  .mission-grid { row-gap: 0; }
-  .mission-card {
-    display: grid;
-    grid-row: span 4;
-    grid-template-rows: subgrid;
-    align-content: start;
-  }
-  .mission-card .mission-contributors { margin-top: 0; }
+.mission-card {
+  display: grid;
 }
 
 .mission-card h3 {
@@ -899,13 +867,34 @@ main[data-state='loading'] ~ .site-footer {
   font-family: var(--font-display);
   font-size: 1.3rem;
   line-height: 1.26;
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .mission-card p {
   margin: 0 0 14px;
   font-size: 1rem;
   color: var(--ink-secondary);
+  text-wrap: pretty;
+}
+
+/* Align feature headlines and credits with or without descriptions. */
+@media (min-width: 961px) {
+  #mission { padding-block: clamp(32px, 4vw, 48px); }
+  .mission-grid { row-gap: 0; }
+  .mission-card {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    align-content: start;
+  }
+  .mission-card h3 { font-size: clamp(1.12rem, 1.85vw, 1.38rem); }
+  .mission-grid.brief .mission-card { grid-row: span 2; }
+  .mission-grid.brief h3 { margin-bottom: 10px; }
+  .mission-grid:not(.brief) .mission-contributors {
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
 }
 
 .artifact-links {
@@ -922,19 +911,29 @@ main[data-state='loading'] ~ .site-footer {
 }
 
 .mission-contributors {
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border);
-  font-size: 0.92rem;
+  font-size: 0.875rem;
+  line-height: 1.7;
   color: var(--ink-secondary);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .mission-contributors a,
 .personal-role a {
-  font-weight: 700;
-  color: var(--brand-ink);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.mission-contributors a {
+  color: inherit;
+  font-weight: 500;
+}
+
+.mission-contributors a:hover { color: var(--brand-ink); }
+
+.personal-role a {
+  font-weight: 700;
+  color: var(--brand-ink);
   text-underline-offset: 2px;
 }
 
@@ -2033,17 +2032,21 @@ main[data-state='loading'] ~ .site-footer {
   .hero-band { padding: 32px 0 42px; }
   .hero-title { font-size: clamp(1.85rem, 9.8vw, 3.5rem); }
   .symbol-tile:nth-of-type(1) { transform: rotate(-6deg); }
-  .mission-card { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 18px; }
-  .mission-card h3, .mission-card p, .mission-card .mission-contributors { margin: 0; }
-  .mission-card p, .mission-contributors { grid-column: 1 / -1; }
-  .mission-symbol { width: 76px; height: 76px; margin: 0; }
+  .mission-grid { gap: 0; }
+  .mission-grid.brief .mission-contributors { line-height: 1.6; }
+  .mission-card { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .mission-card h3, .mission-card p { margin: 0; }
+  .mission-card + .mission-card {
+    border-top: 1px solid var(--border);
+    margin-top: 17px;
+    padding-top: 17px;
+  }
   .milestone-card { grid-template-columns: 1fr; gap: 8px; }
   .milestone-card .artifact-links { justify-content: flex-start; }
   .newcomer-banner { grid-template-columns: 1fr; gap: 24px; }
   .newcomer-mosaic { max-width: 580px; }
   .health-grid, .first-pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hits-grid { gap: 22px; }
-  .mission-grid { gap: 24px; }
 }
 
 @media (max-width: 760px) {
@@ -2273,7 +2276,16 @@ html.story-open body {
 }
 
 .story-content .hero-tiles { margin-top: 28px; }
-.story-content .mission-symbol { width: min(96px, 14dvh); height: auto; margin-bottom: 20px; }
+.story-content .mission-symbol {
+  width: min(96px, 14dvh);
+  height: auto;
+  margin-bottom: 20px;
+  background: #ffeec8;
+  border-radius: 24%;
+  /* Center the eye within the original SVG. */
+  padding: 0 9px 9px 0;
+  box-shadow: 0 1px 2px #2313381a;
+}
 
 .story-content > * {
   animation: story-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -2722,24 +2734,6 @@ html.story-open body {
 #mission .chapter-header button:after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);}
 #mission .chapter-header button[aria-expanded="true"]:after {transform:translateY(2px) rotate(225deg);}
 #mission .chapter-header button:hover {text-decoration:underline;text-underline-offset:4px;}
-.mission-card p {text-wrap:pretty;}
-.mission-card h3 {letter-spacing:-.02em;text-wrap:balance;}
-.mission-card .mission-contributors {text-wrap:pretty;}
-.mission-card .mission-contributors a {font-weight:600;}
-#mission-grid.brief .mission-contributors {border:0;padding:0;}
-@media(min-width:961px) {
-  .mission-grid.brief .mission-card {grid-row:span 3;}
-  .mission-card h3 {font-size:clamp(1.2rem,2vw,1.5rem);}
-  .mission-grid.brief .mission-card h3 {margin:0 0 10px;}
-}
-@media(max-width:960px) {
-  #mission-grid.brief {gap:0;}
-  #mission-grid.brief .mission-card {grid-template-columns: auto minmax(0,1fr);row-gap:6px;column-gap:16px;align-items:start;}
-  #mission-grid.brief .mission-card+.mission-card {padding-top:22px;margin-top:22px;border-top:1px solid var(--border);}
-  #mission-grid.brief .mission-symbol {grid-row:span 2;align-self:start;width:clamp(56px,17vw,76px);height:auto;aspect-ratio:1;}
-  #mission-grid.brief h3 {align-self:end;}
-  #mission-grid.brief .mission-contributors {grid-column:2;overflow-wrap:anywhere;line-height:1.6;font-size:.875rem;}
-}
 @media(max-width:540px) {
   #mission .chapter-header {margin-bottom:24px;}
   #mission .chapter-header button {font-size:.86rem;}

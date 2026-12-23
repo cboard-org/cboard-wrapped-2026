@@ -6,9 +6,9 @@
  * Slides auto-advance unless the person prefers reduced motion; a Pause button is always shown.
  */
 
-import { escapeHtml } from './charts.js?v=8';
-import { attachAvatarFallbacks, contributorInsights, longDate, recapLink } from './personal.js?v=8';
-import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js?v=8';
+import { escapeHtml } from './charts.js?v=9';
+import { attachAvatarFallbacks, contributorInsights, longDate, recapLink } from './personal.js?v=9';
+import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js?v=9';
 
 const DURATION = 6500;
 const HOLD_MS = 220;
@@ -51,7 +51,7 @@ function communitySlides(data) {
       tone: 'lavender',
       label: 'What’s new',
       html: `
-        ${document.querySelector('#mission-grid .mission-symbol')?.outerHTML || ''}
+        <img class="mission-symbol" src="./assets/mulberry/blink_,_to.svg" alt="" width="96" height="96" />
         <p class="story-kicker">What’s new</p>
         <p class="story-title">${escapeHtml(mission.title)}</p>
         <p class="story-body">${escapeHtml(mission.benefit)}</p>`,

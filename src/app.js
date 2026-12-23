@@ -3,10 +3,10 @@
  * Loads precomputed ./data/wrapped-2026.json (zero runtime GitHub API calls).
  */
 
-import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js?v=8';
+import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js?v=9';
 // Raise ?v= here, in story.js and in index.html together, so a cached file never meets a newer one.
-import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=8';
-import { initStoryMode } from './story.js?v=8';
+import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=9';
+import { initStoryMode } from './story.js?v=9';
 
 function fmt(n) {
   return Number(n).toLocaleString('en-US');
@@ -138,16 +138,10 @@ function renderMission(data) {
     grid.querySelectorAll('p').forEach(p=>p.hidden = brief);
   });
   const grid = document.getElementById('mission-grid');
-  const symbols = {
-    'eye-control': 'blink_,_to',
-    'offline-resilience': 'photographs',
-    'board-sync': 'networked_computers'
-  };
   grid.innerHTML = data.missionHighlights.slice(0, 3)
     .map(
       (m) => `
       <article class="mission-card">
-        ${symbols[m.id] ? `<img class="mission-symbol" src="./assets/mulberry/${symbols[m.id]}.svg" alt="" width="96" height="96" />` : ''}
         <h3>${escapeHtml(titles[m.id])}</h3>
         <p hidden>${escapeHtml(m.benefit)}</p>
         <div class="mission-contributors">
@@ -393,7 +387,7 @@ async function boot() {
   const statusEl = document.getElementById('app-status');
 
   try {
-    const res = await fetch('./data/wrapped-2026.json?v=8');
+    const res = await fetch('./data/wrapped-2026.json?v=9');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     // Everything below runs before the next paint, so the page appears already filled.
