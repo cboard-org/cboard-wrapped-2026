@@ -26,7 +26,7 @@ Bot activity is excluded from all numbers.
 - **Accessibility:** readable dark-mode guided tours (`#2435`), keyboard and ARIA improvements (`#2583`, `#2603`), and board navigation buttons with visible keyboard focus and screen-reader names (`#2597`, `#2451`)
 
 ### Want to help?
-Reviewing and testing community pull requests is one of the most useful things you can do before Cboard's 10th anniversary on **February 10, 2027**. Good first issues and the contributing guide are linked at the end of the report.
+Reviewing and testing community pull requests is one of the most useful things you can do before Cboard's 10th anniversary on **February 10, 2027**. To get started, see the [good first issues](https://github.com/cboard-org/cboard/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and the [contributing guide](https://github.com/cboard-org/cboard/blob/master/CONTRIBUTING.md).
 
 ### Your 2026 recap
 If you took part in `cboard-org/cboard` in 2026, through code, reviews, issues or proofreading on `#89`, select your GitHub username in the report to see and download your own recap card.
