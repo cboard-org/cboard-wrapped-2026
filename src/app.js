@@ -94,26 +94,10 @@ function initScrollSpy() {
   updateActive();
 }
 
-function renderHero(data) {
-  const { headline } = data;
-
-  const stats = [
-    { num: fmt(headline.uniqueHumanContributors), label: 'contributors' },
-    { num: fmt(headline.humanPrsMerged), label: 'PRs merged' },
-    { num: fmt(headline.issuesResolvedBy2026Work), label: 'issues resolved' },
-    { num: fmt(headline.releasesPublished), label: 'releases' }
-  ];
-
-  document.getElementById('hero-stats').innerHTML = stats
-    .map(
-      (c) => `
-      <li class="hero-stat">
-        <span class="hero-stat-num">${escapeHtml(c.num)}</span>
-        <span class="hero-stat-label">${escapeHtml(c.label)}</span>
-      </li>
-    `
-    )
-    .join('');
+function renderHero({ headline }) {
+  const list = document.getElementById('hero-stats');
+  list.querySelectorAll('[data-stat]').forEach((el) => { el.textContent = fmt(headline[el.dataset.stat]); });
+  list.removeAttribute('aria-busy');
 }
 
 function renderRhythm(data) {
@@ -418,15 +402,30 @@ function renderQuiz(data) {
   });
 }
 
+// The page is short until its data arrives, so the browser can't restore the reader's place itself.
+const SCROLL_KEY = 'cboard-wrapped-scroll';
+
+function restoreScroll() {
+  window.addEventListener('pagehide', () => {
+    try { sessionStorage.setItem(SCROLL_KEY, String(window.scrollY)); } catch { /* storage blocked */ }
+  });
+  const [nav] = performance.getEntriesByType('navigation');
+  if (nav?.type !== 'reload' && nav?.type !== 'back_forward') return;
+  try { window.scrollTo({ top: Number(sessionStorage.getItem(SCROLL_KEY)) || 0, behavior: 'instant' }); } catch { /* storage blocked */ }
+}
+
 async function boot() {
   initThemeToggle();
   initHeaderTitle();
+  const main = document.getElementById('main-content');
   const statusEl = document.getElementById('app-status');
 
   try {
     const res = await fetch('./data/wrapped-2026.json');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
+    // Everything below runs before the next paint, so the page appears already filled.
+    delete main.dataset.state;
 
     renderHero(data);
     renderMission(data);
@@ -463,8 +462,12 @@ async function boot() {
     if (target) {
       if (target instanceof HTMLDetailsElement) target.open = true;
       target.scrollIntoView({ behavior: 'instant' });
+    } else {
+      restoreScroll();
     }
   } catch (err) {
+    main.dataset.state = 'error';
+    main.prepend(statusEl);
     statusEl.classList.add('is-error');
     statusEl.textContent = `Could not load data/wrapped-2026.json (${err.message}). Please serve this directory via a static HTTP server (e.g. "npm run dev").`;
   }

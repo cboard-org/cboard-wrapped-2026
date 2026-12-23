@@ -344,6 +344,12 @@ a:hover {
   color: var(--brand-ink);
 }
 
+/* Sections appear once they are filled, so nothing on screen moves while the data loads. */
+main[data-state] > section:not(.hero-band),
+main[data-state='loading'] ~ .site-footer {
+  display: none;
+}
+
 .app-status.is-hidden {
   display: none;
 }

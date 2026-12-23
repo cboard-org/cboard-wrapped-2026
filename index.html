@@ -31,7 +31,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./src/styles.css" />
+    <link rel="stylesheet" href="./src/styles.css?v=2" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -68,12 +68,7 @@
       </div>
     </header>
 
-    <main id="main-content" tabindex="-1">
-      <!-- Loading / Error Banner -->
-      <div id="app-status" class="app-status" role="status" aria-live="polite">
-        Loading Cboard Wrapped 2026 dataset…
-      </div>
-
+    <main id="main-content" tabindex="-1" data-state="loading">
       <!-- Hero -->
       <section class="hero-band" aria-labelledby="hero-heading">
         <div class="hero-grid-bg" aria-hidden="true"></div>
@@ -84,7 +79,12 @@
                 Cboard Wrapped <span class="hero-year">2026</span>
               </h1>
               <p class="hero-lead">Cboard is an open-source app that helps people communicate with symbols and text-to-speech. Here’s what its contributors did in 2026.</p>
-              <ul class="hero-stats" id="hero-stats" aria-label="2026 at a glance"></ul>
+              <ul class="hero-stats" id="hero-stats" aria-label="2026 at a glance" aria-busy="true">
+                <li><span class="hero-stat-num" data-stat="uniqueHumanContributors">&nbsp;</span> <span class="hero-stat-label">contributors</span></li>
+                <li><span class="hero-stat-num" data-stat="humanPrsMerged">&nbsp;</span> <span class="hero-stat-label">PRs merged</span></li>
+                <li><span class="hero-stat-num" data-stat="issuesResolvedBy2026Work">&nbsp;</span> <span class="hero-stat-label">issues resolved</span></li>
+                <li><span class="hero-stat-num" data-stat="releasesPublished">&nbsp;</span> <span class="hero-stat-label">releases</span></li>
+              </ul>
 
               <div class="hero-cta-row">
                 <button type="button" class="btn btn--primary btn-play" data-play-story>Play our 2026 story</button>
@@ -105,6 +105,9 @@
           </div>
         </div>
       </section>
+
+      <!-- Shown under the hero while loading; moves above it if the data can't load. -->
+      <div id="app-status" class="app-status" role="status" aria-live="polite">Loading…</div>
 
       <section id="trivia" class="chapter chapter--tinted" aria-labelledby="trivia-heading">
         <div class="container">
@@ -304,6 +307,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./src/app.js"></script>
+    <script type="module" src="./src/app.js?v=2"></script>
   </body>
 </html>
