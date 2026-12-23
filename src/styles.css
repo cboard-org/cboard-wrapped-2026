@@ -1805,7 +1805,7 @@ a:hover {
 }
 
 .anniversary-date {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -1818,17 +1818,8 @@ a:hover {
   line-height: 1.15;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 3.6vw, 2.8rem);
-  font-weight: 900;
-}
-
-.anniversary-lead {
-  max-width: 46rem;
-  margin: 18px auto 0;
-  font-size: 1.08rem;
-  line-height: 1.6;
-  color: #e6e0fa;
-  text-wrap: balance;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 800;
 }
 
 .anniversary-heart {
@@ -1838,7 +1829,7 @@ a:hover {
 }
 
 .anniversary-thanks {
-  margin: clamp(48px, 7vw, 72px) auto 0;
+  margin: clamp(32px, 4.5vw, 48px) auto 0;
   max-width: 22ch;
   font-family: var(--font-display);
   font-size: clamp(2rem, 4.6vw, 3.4rem);
