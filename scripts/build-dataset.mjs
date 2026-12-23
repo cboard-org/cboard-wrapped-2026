@@ -101,7 +101,7 @@ const CORE_MAINTAINERS = new Set([
   'magush27'
 ]);
 
-// Issues closed with stateReason=COMPLETED during the Dec 11 and Dec 17, 2026 backlog triage
+// Issues closed with stateReason=COMPLETED during the Dec 11, Dec 17 and Dec 20, 2026 backlog triage
 // whose closing comments explicitly document that they had already been resolved in prior years (2019-2025).
 const HISTORICAL_HOUSEKEEPING_ISSUES = new Set([
   950,  // Hash routing (2019) avoids the reload 404
@@ -111,6 +111,7 @@ const HISTORICAL_HOUSEKEEPING_ISSUES = new Set([
   1420, // Fixed by #1570 (2023)
   1461, // Moved to Firebase plugin in 2023
   1508, // Cordova env vars and debug build via craco (2024)
+  1578, // Macedonian plugin shipped in #1582 (2023)
   1579, // Macedonian RHVoice already on Google Play
   1580, // Macedonian voice already downloadable in Settings
   1810, // Fixed by #1831 (2025)
@@ -1248,7 +1249,9 @@ const fmtDay = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { m
 // The description below names what these PRs improved; re-check it if the authors change.
 const expectedWaveAuthors = [
   'pando-b', 'TafsirFaiyaz', 'Cat441', 'MikeFTV', '1sh22', 'Subhadip-Paul2006',
-  'Puneet-S16', 'pranaykhodade1922-dot', 'slvs26', 'Basheer009', 'kalongol', 'jay23606', 'lkienkle11'
+  'Puneet-S16', 'pranaykhodade1922-dot', 'slvs26', 'Basheer009', 'kalongol', 'jay23606', 'lkienkle11',
+  'searchformyusername', 'Yosr-Bejaoui', 'DeepakMeena77', 'mdabydeen', 'eddyflores100-lang', 'FawwazLawal',
+  'Abdullah-5603', 'peteti-avinash'
 ];
 if (waveAuthors.length !== expectedWaveAuthors.length || !expectedWaveAuthors.every((a) => waveAuthors.includes(a))) {
   throw new Error(`Newcomer wave copy assumes ${expectedWaveAuthors.join(', ')}; got ${waveAuthors.join(', ')}`);
@@ -1258,7 +1261,8 @@ const waveSearchUrl =
   `https://github.com/cboard-org/cboard/pulls?q=${encodeURIComponent(
     `is:pr is:merged merged:${waveFirstDay}..${waveLastDay} (${waveAuthors.map((a) => `author:${a}`).join(' OR ')})`
   )}`;
-const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
+  'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven', 'twenty-eight', 'twenty-nine', 'thirty'];
 const capWord = (n) => { const w = numberWords[n] || String(n); return w[0].toUpperCase() + w.slice(1); };
 
 // Busiest-day quiz fact; the rest of the page does not show it.
@@ -1284,7 +1288,7 @@ const greatestHits = [
     statLabel: `${wavePrs.length} merged PRs · ${fmtDay(waveFirstDay)}–${fmtDay(waveLastDay).replace(/^[A-Za-z]+ /, '')}`,
     title: `${capWord(waveAuthors.length)} new contributors in ${numberWords[waveDays] || waveDays} days`,
     description:
-      `${waveAuthors.map((a) => '@' + a).join(', ').replace(/, ([^,]*)$/, ' and $1')} landed their first Cboard PRs in just ${numberWords[waveDays] || waveDays} days, improving saving, sign-in, symbol downloads, offline pictures, printing, board import, export and deletion, right-to-left layouts, search privacy and the Windows app.`,
+      `${waveAuthors.map((a) => '@' + a).join(', ').replace(/, ([^,]*)$/, ' and $1')} landed their first Cboard PRs in just ${numberWords[waveDays] || waveDays} days, improving saving, sync, sign-in, symbol downloads, offline pictures, printing, board import, export and deletion, keyboard and screen-reader access, right-to-left layouts, search privacy and the Windows app.`,
     newcomers: waveAuthors.length,
     days: waveDays,
     url: waveSearchUrl,
@@ -1314,7 +1318,7 @@ const greatestHits = [
     statLabel: '',
     title: 'Volunteers proofreading translations',
     description:
-      'Five volunteers joined a 2017 translation thread to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese and Italian on Crowdin.',
+      'Six volunteers joined a 2017 translation thread to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese, Italian and Indonesian on Crowdin.',
     url: iss89.url,
     primaryLabel: 'Read the thread',
     accent: 'green'
@@ -1520,13 +1524,14 @@ const dataset = {
       category: 'Accessibility Craft',
       title: 'Accessibility details',
       benefit:
-        'Guided tours read clearly in dark mode, language dialogs work smoothly with keyboards and screen readers, arrow keys move cleanly across fixed grids, and seven WCAG improvements are mapped out for 2027.',
-      contributors: ['ctalegre', 'TafsirFaiyaz', '1sh22', 'hectoritr'],
+        'Guided tours read clearly in dark mode, language dialogs work smoothly with keyboards and screen readers, arrow keys move cleanly across fixed grids, and board navigation buttons show keyboard focus and have names screen readers can announce.',
+      contributors: ['ctalegre', 'TafsirFaiyaz', '1sh22', 'DeepakMeena77', 'Subhadip-Paul2006', 'hectoritr'],
       links: [
         { label: 'PR #2435', url: 'https://github.com/cboard-org/cboard/pull/2435' },
         { label: 'PR #2583', url: 'https://github.com/cboard-org/cboard/pull/2583' },
         { label: 'PR #2603', url: 'https://github.com/cboard-org/cboard/pull/2603' },
-        { label: 'Issue #2437', url: 'https://github.com/cboard-org/cboard/issues/2437' }
+        { label: 'PR #2597', url: 'https://github.com/cboard-org/cboard/pull/2597' },
+        { label: 'PR #2451', url: 'https://github.com/cboard-org/cboard/pull/2451' }
       ],
       accent: 'coral'
     },
@@ -1658,7 +1663,7 @@ const dataset = {
           { id: 'a', label: '3 people' },
           { id: 'b', label: '9 people' },
           { id: 'c', label: `${firstEverMergedPrClass.length} people` },
-          { id: 'd', label: '24 people' }
+          { id: 'd', label: '40 people' }
         ],
         correctId: 'c',
         explanation: `${capWord(firstEverMergedPrClass.length)} people got their first Cboard PR merged in 2026, ${numberWords[waveAuthors.length] || waveAuthors.length} of them in ${numberWords[waveDays] || waveDays} days in December.`,

@@ -1,131 +1,131 @@
 {
-  "generatedAtUtc": "2026-12-17T15:51:54.331Z",
+  "generatedAtUtc": "2026-12-23T15:12:05.558Z",
   "window": {
     "start": "2026-01-01T00:00:00Z",
-    "end": "2026-12-17T15:17:24Z"
+    "end": "2026-12-23T15:05:16Z"
   },
   "headline": {
-    "uniqueHumanContributors": 79,
-    "firstTimeContributors": 73,
+    "uniqueHumanContributors": 90,
+    "firstTimeContributors": 84,
     "returningContributors": 6,
-    "firstEverMergedPrContributors": 16,
-    "uniqueCodeAuthors": 21,
+    "firstEverMergedPrContributors": 24,
+    "uniqueCodeAuthors": 29,
     "uniqueReviewers": 5,
     "uniqueIssueReporters": 15,
-    "multiRoleContributors": 36,
-    "humanPrsOpened": 338,
-    "humanPrsMerged": 234,
-    "humanCommits": 970,
-    "humanNonMergeCommits": 821,
-    "issuesOpened": 204,
-    "issuesClosed": 184,
-    "issuesResolvedBy2026Work": 128,
-    "issuesHistoricalHousekeeping": 12,
-    "issuesClosedNotPlannedOrDuplicate": 44,
-    "humanReviews": 91,
-    "humanCommentsTotal": 612,
-    "humanIssueComments": 287,
-    "humanPrComments": 172,
-    "humanInlineReviewComments": 153,
+    "multiRoleContributors": 39,
+    "humanPrsOpened": 375,
+    "humanPrsMerged": 264,
+    "humanCommits": 1003,
+    "humanNonMergeCommits": 850,
+    "issuesOpened": 211,
+    "issuesClosed": 198,
+    "issuesResolvedBy2026Work": 143,
+    "issuesHistoricalHousekeeping": 13,
+    "issuesClosedNotPlannedOrDuplicate": 42,
+    "humanReviews": 101,
+    "humanCommentsTotal": 684,
+    "humanIssueComments": 317,
+    "humanPrComments": 211,
+    "humanInlineReviewComments": 156,
     "releasesPublished": 10,
     "discussionsActive": 1,
-    "newStars": 52,
-    "totalStars": 773,
-    "newPublicForksExisting": 76,
-    "totalPublicForksExisting": 341,
+    "newStars": 54,
+    "totalStars": 775,
+    "newPublicForksExisting": 84,
+    "totalPublicForksExisting": 349,
     "botsExcluded": {
       "prsOpened": 80,
       "prsMerged": 3,
       "commits": 9,
       "reviews": 27,
-      "comments": 131
+      "comments": 132
     }
   },
   "chaoss": {
     "contributorAbsenceFactor": {
       "mergedHumanPrs": {
-        "factor": 1,
-        "total": 234,
-        "top1SharePct": 51.7,
-        "top2SharePct": 71.4,
-        "top5SharePct": 90.6
+        "factor": 2,
+        "total": 264,
+        "top1SharePct": 48.9,
+        "top2SharePct": 68.2,
+        "top5SharePct": 86.4
       },
       "humanCommits": {
         "factor": 2,
-        "total": 970,
-        "top1SharePct": 32.6,
-        "top2SharePct": 57.4,
-        "top5SharePct": 96.6
+        "total": 1003,
+        "top1SharePct": 32,
+        "top2SharePct": 56,
+        "top5SharePct": 95.1
       }
     },
     "coreVsExternalMergedPrs": {
-      "core": 212,
-      "external": 22,
-      "externalSharePct": 9.4
+      "core": 228,
+      "external": 36,
+      "externalSharePct": 13.6
     },
     "peerReviewCoverage": {
-      "totalMergedHumanPrs": 234,
-      "withFormalPeerReview": 32,
-      "withFormalPeerReviewPct": 13.7,
-      "withAnyPeerInteraction": 59,
-      "externalFormalPeerReview": 10,
-      "externalAnyPeerInteraction": 22,
-      "externalTotal": 22,
+      "totalMergedHumanPrs": 264,
+      "withFormalPeerReview": 39,
+      "withFormalPeerReviewPct": 14.8,
+      "withAnyPeerInteraction": 75,
+      "externalFormalPeerReview": 17,
+      "externalAnyPeerInteraction": 36,
+      "externalTotal": 36,
       "coreFormalPeerReview": 22,
-      "coreTotal": 212
+      "coreTotal": 228
     },
     "timeToMergeHours": {
       "allHuman": {
-        "n": 234,
+        "n": 264,
         "median": 0.6,
-        "p25": 0.1,
-        "p75": 11.9
+        "p25": 0.2,
+        "p75": 14.2
       },
       "core": {
-        "n": 212,
-        "median": 0.5
+        "n": 228,
+        "median": 0.4
       },
       "external": {
-        "n": 22,
-        "median": 15.6
+        "n": 36,
+        "median": 25.4
       }
     },
     "timeToFirstHumanResponse": {
       "allHumanPrs": {
-        "total": 338,
-        "responded": 89,
-        "openWithoutResponse": 28,
-        "closedWithoutResponse": 221,
-        "medianHours": 33.1,
-        "p25Hours": 9.1,
-        "p75Hours": 309.1
+        "total": 375,
+        "responded": 113,
+        "openWithoutResponse": 26,
+        "closedWithoutResponse": 236,
+        "medianHours": 31.4,
+        "p25Hours": 7.5,
+        "p75Hours": 166.2
       },
       "externalPrs": {
-        "total": 79,
-        "responded": 47,
-        "openWithoutResponse": 22,
+        "total": 95,
+        "responded": 67,
+        "openWithoutResponse": 18,
         "closedWithoutResponse": 10,
         "medianHours": 31.4,
-        "p25Hours": 8.3,
-        "p75Hours": 579.8
+        "p25Hours": 7.5,
+        "p75Hours": 354.8
       },
       "corePrs": {
-        "total": 259,
-        "responded": 42,
-        "openWithoutResponse": 6,
-        "closedWithoutResponse": 211,
-        "medianHours": 41,
-        "p25Hours": 13,
-        "p75Hours": 122.8
+        "total": 280,
+        "responded": 46,
+        "openWithoutResponse": 8,
+        "closedWithoutResponse": 226,
+        "medianHours": 27.9,
+        "p25Hours": 9.1,
+        "p75Hours": 110.2
       },
       "allHumanIssues": {
-        "total": 204,
-        "responded": 65,
+        "total": 211,
+        "responded": 69,
         "within24h": 10,
-        "within7d": 31,
-        "medianHours": 195.6,
-        "p25Hours": 70,
-        "p75Hours": 871.6
+        "within7d": 32,
+        "medianHours": 199.4,
+        "p25Hours": 74.9,
+        "p75Hours": 533.3
       },
       "externalIssues": {
         "total": 23,
@@ -138,110 +138,110 @@
       }
     },
     "changeRequestClosureRatio": {
-      "humanPrsOpened": 338,
-      "humanPrsClosedOrMerged": 338,
-      "humanPrsMerged": 234,
+      "humanPrsOpened": 375,
+      "humanPrsClosedOrMerged": 373,
+      "humanPrsMerged": 264,
       "ratio": 1
     },
     "issueResolutionDays": {
       "allResolvedBy2026Work": {
-        "n": 128,
+        "n": 143,
         "median": 6.6,
         "p25": 1.9,
-        "p75": 98
+        "p75": 64
       },
       "openedAndResolvedIn2026": {
-        "n": 113,
+        "n": 127,
         "median": 6
       }
     },
     "backlog": {
       "issues": {
         "startOfYear": 148,
-        "atCutoff": 168,
-        "netChange": 20
+        "atCutoff": 161,
+        "netChange": 13
       },
       "pullRequests": {
         "startOfYear": 41,
-        "atCutoff": 40,
-        "netChange": -1
+        "atCutoff": 42,
+        "netChange": 1
       }
     }
   },
   "workBreakdown": {
-    "totalMergedHumanPrs": 234,
+    "totalMergedHumanPrs": 264,
     "byChangeType": [
       {
         "name": "Bug Fixes & Reliability",
-        "count": 72,
-        "pct": 30.8
+        "count": 92,
+        "pct": 34.8
       },
       {
         "name": "Maintenance & Tooling",
-        "count": 54,
-        "pct": 23.1
+        "count": 60,
+        "pct": 22.7
       },
       {
         "name": "Testing & Quality",
-        "count": 45,
-        "pct": 19.2
+        "count": 48,
+        "pct": 18.2
       },
       {
         "name": "Docs & Governance",
         "count": 28,
-        "pct": 12
+        "pct": 10.6
       },
       {
         "name": "Features & UX",
         "count": 24,
-        "pct": 10.3
+        "pct": 9.1
       },
       {
         "name": "Refactoring & Architecture",
-        "count": 11,
-        "pct": 4.7
+        "count": 12,
+        "pct": 4.5
       }
     ],
     "byProductArea": [
       {
         "name": "Communication Boards & Editing",
-        "count": 131,
-        "pct": 56
+        "count": 147,
+        "pct": 55.7
       },
       {
         "name": "Testing, CI & Engineering Health",
-        "count": 129,
-        "pct": 55.1
+        "count": 141,
+        "pct": 53.4
       },
       {
         "name": "Offline, Storage & Sync",
-        "count": 48,
-        "pct": 20.5
+        "count": 52,
+        "pct": 19.7
       },
       {
         "name": "Internationalization & Languages",
-        "count": 36,
-        "pct": 15.4
+        "count": 45,
+        "pct": 17
       },
       {
         "name": "Privacy, Security & Access",
-        "count": 35,
-        "pct": 15
+        "count": 39,
+        "pct": 14.8
       },
       {
         "name": "Native & Packaged Apps",
-        "count": 26,
-        "pct": 11.1
+        "count": 28,
+        "pct": 10.6
       },
       {
         "name": "Speech, Voice & Media",
-        "count": 13,
-        "pct": 5.6
+        "count": 17,
+        "pct": 6.4
       },
       {
         "name": "Accessibility & Assistive Input",
-        "count": 12,
-        "pct": 5.1
+        "count": 14,
+        "pct": 5.3
       }
     ]
   },
@@ -250,6 +250,7 @@
     "eturino",
     "Basheer009",
     "ctalegre",
+    "DeepakMeena77",
     "kalongol",
     "Cat441",
     "MikeFTV",
@@ -258,9 +259,16 @@
     "1sh22",
     "jay23606",
     "Subhadip-Paul2006",
+    "Yosr-Bejaoui",
     "pranaykhodade1922-dot",
     "Puneet-S16",
     "slvs26",
-    "lkienkle11"
+    "lkienkle11",
+    "mdabydeen",
+    "searchformyusername",
+    "eddyflores100-lang",
+    "FawwazLawal",
+    "Abdullah-5603",
+    "peteti-avinash"
   ]
 }

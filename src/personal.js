@@ -68,7 +68,8 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
   if (leadEl) {
     const n = data.recognition.firstEverMergedPrClass.length;
     const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
-      'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+      'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
+      'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven', 'twenty-eight', 'twenty-nine', 'thirty'];
     const say = (k) => words[k] || String(k);
     const waveCount = wave?.newcomers || 0;
     const people = n === 1 ? 'person' : 'people';

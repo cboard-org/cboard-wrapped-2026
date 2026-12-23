@@ -24,11 +24,12 @@ export const RECAP_CURATED = {
     focus: 'Backups, testing and reliability',
     highlight: { number: 2667, summary: 'Backups that keep every picture' },
     stats: [
-      { num: '121', label: 'PRs merged' },
+      { num: '129', label: 'PRs merged' },
       // Test-suite PRs: 2556 2564 2567 2568 2570 2571 2572 2574 2575 2576 2577 2578 2580 2607 2609 2614 2615 2620
       // 2621 2622 2623 2624 2625 2627 2628 2629 2630 2631 2632 2633 2634 2635 2649 2650 2652 2654
-      { num: '36', label: 'PRs strengthening tests' },
-      { num: '14', label: 'Code reviews' }
+      // 2713 2747 2752
+      { num: '39', label: 'PRs strengthening tests' },
+      { num: '24', label: 'Code reviews' }
     ]
   },
   RodriSanchez1: {
@@ -36,7 +37,7 @@ export const RECAP_CURATED = {
     focus: 'Board sync and storage',
     highlight: { number: 2114, summary: 'Boards that follow you across devices' },
     stats: [
-      { num: '46', label: 'PRs merged' },
+      { num: '51', label: 'PRs merged' },
       // Issues closed by these PRs
       { num: '28', label: 'Issues resolved' },
       { num: '31', label: 'Code reviews' }
@@ -66,7 +67,7 @@ export const RECAP_CURATED = {
     // Merged into the sync branch that shipped through #2114.
     highlight: { number: 2120, summary: 'A cleaner architecture for board sync' },
     stats: [
-      { num: '10', label: 'PRs merged' },
+      { num: '13', label: 'PRs merged' },
       { num: '25', label: 'Code reviews' }
     ]
   },
@@ -149,5 +150,45 @@ export const RECAP_CURATED = {
     role: { name: 'First merged PR', line: 'Kept offline pictures loading when the image cache restarts.' },
     focus: 'Offline pictures',
     highlight: { number: 2710, summary: 'Offline pictures keep loading when the cache restarts' }
+  },
+  searchformyusername: {
+    role: { name: 'First merged PR', line: 'Kept folder links up to date when boards sync.' },
+    focus: 'Board sync',
+    highlight: { number: 2727, summary: 'Folder links stay up to date when boards sync' }
+  },
+  'Yosr-Bejaoui': {
+    role: { name: 'First merged PR', line: 'Made navigation buttons work consistently for keyboard users.' },
+    focus: 'Keyboard access',
+    highlight: { number: 2729, summary: 'Navigation buttons that work consistently with a keyboard' }
+  },
+  DeepakMeena77: {
+    role: { name: 'First merged PR', line: 'Gave board navigation buttons names that screen readers can announce.' },
+    focus: 'Accessibility and stability',
+    highlight: { number: 2451, summary: 'Navigation buttons with names for screen readers' }
+  },
+  mdabydeen: {
+    role: { name: 'First merged PR', line: 'Made single-board backups import cleanly, even when a linked folder is gone.' },
+    focus: 'Board backups',
+    highlight: { number: 2723, summary: 'Single-board backups that import cleanly' }
+  },
+  'eddyflores100-lang': {
+    role: { name: 'First merged PR', line: 'Gave Scanning and Speech settings clear names for assistive technology.' },
+    focus: 'Accessibility',
+    highlight: { number: 2733, summary: 'Scanning and Speech settings with names for screen readers' }
+  },
+  FawwazLawal: {
+    role: { name: 'First merged PR', line: 'Unified how boards load, so the folder picker can list boards saved on the device.' },
+    focus: 'Board loading',
+    highlight: { number: 2734, summary: 'A folder picker that can list boards saved on the device' }
+  },
+  'Abdullah-5603': {
+    role: { name: 'First merged PR', line: 'Made mobile exports work with any board name.' },
+    focus: 'Mobile export',
+    highlight: { number: 2756, summary: 'Mobile exports that work with any board name' }
+  },
+  'peteti-avinash': {
+    role: { name: 'First merged PR', line: 'Kept board import ready for another try when a file can’t be read.' },
+    focus: 'Board import',
+    highlight: { number: 2757, summary: 'Import stays ready when a file can’t be read' }
   }
 };
