@@ -59,6 +59,10 @@ Commits that people wrote with AI tools count as their own: `280` of the `1,003`
 | **CHAOSS Time to First Human Response** | Elapsed hours from item creation to the first comment, review, or merge event by a **different human** (strictly excluding bots and self-comments). Reported as medians and interquartile ranges (IQR) rather than means. |
 | **CHAOSS Peer Review Coverage** | Share of merged human PRs with at least one GitHub Review submitted by a different human (`39/264 = 14.8%`), reported alongside broader peer interaction (reviews, comments, or merges by another human: `36/36` for merged community PRs). |
 
+### Picture
+
+The board at the top of the page is a capture of [app.cboard.io](https://app.cboard.io) taken on December 23, 2026, not a mockup. Its symbols are from [Mulberry](https://mulberrysymbols.org), used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), plus Cboard’s own folder symbols.
+
 ### Feature credits ("Built by")
 
 Each feature in “What’s new” credits the people who wrote merged code for it, checked against PR authors, commit authors and related 2026 PRs, not against line or commit counts:
