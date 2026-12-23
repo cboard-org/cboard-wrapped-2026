@@ -4529,7 +4529,7 @@
           "kind": "pr_merged",
           "number": 2729,
           "title": "fix(NavigationButtons): disable greyed-out side buttons for keyboard users",
-          "summary": "Navigation buttons that work consistently with a keyboard",
+          "summary": "Keyboard navigation that skips unavailable buttons",
           "date": "2026-12-19",
           "url": "https://github.com/cboard-org/cboard/pull/2729"
         }
@@ -4613,7 +4613,7 @@
           "kind": "pr_merged",
           "number": 2727,
           "title": "fix(board): keep current folder links when syncing marked boards",
-          "summary": "Folder links stay up to date when boards sync",
+          "summary": "Folders that open the right board after a sync",
           "date": "2026-12-19",
           "url": "https://github.com/cboard-org/cboard/pull/2727"
         }
@@ -4655,7 +4655,7 @@
           "kind": "pr_merged",
           "number": 2756,
           "title": "fix(export): replace unsafe characters in mobile export file names",
-          "summary": "Mobile exports that work with any board name",
+          "summary": "Mobile exports that handle symbols in board names",
           "date": "2026-12-23",
           "url": "https://github.com/cboard-org/cboard/pull/2756"
         }
@@ -4669,7 +4669,7 @@
           "kind": "pr_merged",
           "number": 2757,
           "title": "fix(import): don't leave the Import button stuck when a file can't be read",
-          "summary": "Import stays ready when a file can’t be read",
+          "summary": "Try a board import again without leaving the page",
           "date": "2026-12-23",
           "url": "https://github.com/cboard-org/cboard/pull/2757"
         }
@@ -4995,7 +4995,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made mobile exports work with any board name."
+          "line": "Sorted out mobile exports for boards with names like “Home/Food”."
         },
         "focus": "Mobile export",
         "stats": null,
@@ -5003,7 +5003,7 @@
           "kind": "pr_merged",
           "number": 2756,
           "title": "fix(export): replace unsafe characters in mobile export file names",
-          "summary": "Mobile exports that work with any board name",
+          "summary": "Mobile exports that handle symbols in board names",
           "date": "2026-12-23",
           "url": "https://github.com/cboard-org/cboard/pull/2756"
         }
@@ -6002,7 +6002,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Gave board navigation buttons names that screen readers can announce."
+          "line": "Gave the navigation buttons names for screen readers, then improved voice settings and recording."
         },
         "focus": "Accessibility and stability",
         "stats": null,
@@ -6126,7 +6126,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Gave Scanning and Speech settings clear names for assistive technology."
+          "line": "Gave the Scanning and Speech settings names that screen readers can use."
         },
         "focus": "Accessibility",
         "stats": null,
@@ -6419,7 +6419,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Unified how boards load, so the folder picker can list boards saved on the device."
+          "line": "Made sure you can still pick from your saved boards when the server is down."
         },
         "focus": "Board loading",
         "stats": null,
@@ -7538,7 +7538,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Kept offline pictures loading when the image cache restarts."
+          "line": "Fixed offline pictures, then came back to make copying boards more reliable."
         },
         "focus": "Offline pictures",
         "stats": null,
@@ -7994,7 +7994,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made single-board backups import cleanly, even when a linked folder is gone."
+          "line": "Made sure a single-board backup imports, even if a folder it links to is gone."
         },
         "focus": "Board backups",
         "stats": null,
@@ -8585,7 +8585,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Kept board import ready for another try when a file can’t be read."
+          "line": "Made it easy to just try again when a board import doesn’t work."
         },
         "focus": "Board import",
         "stats": null,
@@ -8593,7 +8593,7 @@
           "kind": "pr_merged",
           "number": 2757,
           "title": "fix(import): don't leave the Import button stuck when a file can't be read",
-          "summary": "Import stays ready when a file can’t be read",
+          "summary": "Try a board import again without leaving the page",
           "date": "2026-12-23",
           "url": "https://github.com/cboard-org/cboard/pull/2757"
         }
@@ -9194,7 +9194,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Kept folder links up to date when boards sync."
+          "line": "Made sure folders still open the right board after a sync."
         },
         "focus": "Board sync",
         "stats": null,
@@ -9202,7 +9202,7 @@
           "kind": "pr_merged",
           "number": 2727,
           "title": "fix(board): keep current folder links when syncing marked boards",
-          "summary": "Folder links stay up to date when boards sync",
+          "summary": "Folders that open the right board after a sync",
           "date": "2026-12-19",
           "url": "https://github.com/cboard-org/cboard/pull/2727"
         }
@@ -9682,7 +9682,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Kept sync status accurate and the project’s dependencies and CI healthy."
+          "line": "Fixed the sync status, then made it easier to see where you are when using a keyboard."
         },
         "focus": "Sync and project health",
         "stats": null,
@@ -10393,7 +10393,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made navigation buttons work consistently for keyboard users."
+          "line": "Helped keyboard users skip past buttons they can’t use."
         },
         "focus": "Keyboard access",
         "stats": null,
@@ -10401,7 +10401,7 @@
           "kind": "pr_merged",
           "number": 2729,
           "title": "fix(NavigationButtons): disable greyed-out side buttons for keyboard users",
-          "summary": "Navigation buttons that work consistently with a keyboard",
+          "summary": "Keyboard navigation that skips unavailable buttons",
           "date": "2026-12-19",
           "url": "https://github.com/cboard-org/cboard/pull/2729"
         }

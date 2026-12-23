@@ -112,7 +112,7 @@ export const RECAP_CURATED = {
     highlight: { number: 2611, summary: 'Print is ready again after a failed export' }
   },
   'Subhadip-Paul2006': {
-    role: { name: 'First merged PR', line: 'Kept sync status accurate and the project’s dependencies and CI healthy.' },
+    role: { name: 'First merged PR', line: 'Fixed the sync status, then made it easier to see where you are when using a keyboard.' },
     focus: 'Sync and project health',
     highlight: { number: 2610, summary: 'The sync button shows the right status after a restart' }
   },
@@ -147,48 +147,48 @@ export const RECAP_CURATED = {
     highlight: { number: 2698, summary: 'Exports keep empty boards and print every tile' }
   },
   lkienkle11: {
-    role: { name: 'First merged PR', line: 'Kept offline pictures loading when the image cache restarts.' },
+    role: { name: 'First merged PR', line: 'Fixed offline pictures, then came back to make copying boards more reliable.' },
     focus: 'Offline pictures',
     highlight: { number: 2710, summary: 'Offline pictures keep loading when the cache restarts' }
   },
   searchformyusername: {
-    role: { name: 'First merged PR', line: 'Kept folder links up to date when boards sync.' },
+    role: { name: 'First merged PR', line: 'Made sure folders still open the right board after a sync.' },
     focus: 'Board sync',
-    highlight: { number: 2727, summary: 'Folder links stay up to date when boards sync' }
+    highlight: { number: 2727, summary: 'Folders that open the right board after a sync' }
   },
   'Yosr-Bejaoui': {
-    role: { name: 'First merged PR', line: 'Made navigation buttons work consistently for keyboard users.' },
+    role: { name: 'First merged PR', line: 'Helped keyboard users skip past buttons they can’t use.' },
     focus: 'Keyboard access',
-    highlight: { number: 2729, summary: 'Navigation buttons that work consistently with a keyboard' }
+    highlight: { number: 2729, summary: 'Keyboard navigation that skips unavailable buttons' }
   },
   DeepakMeena77: {
-    role: { name: 'First merged PR', line: 'Gave board navigation buttons names that screen readers can announce.' },
+    role: { name: 'First merged PR', line: 'Gave the navigation buttons names for screen readers, then improved voice settings and recording.' },
     focus: 'Accessibility and stability',
     highlight: { number: 2451, summary: 'Navigation buttons with names for screen readers' }
   },
   mdabydeen: {
-    role: { name: 'First merged PR', line: 'Made single-board backups import cleanly, even when a linked folder is gone.' },
+    role: { name: 'First merged PR', line: 'Made sure a single-board backup imports, even if a folder it links to is gone.' },
     focus: 'Board backups',
     highlight: { number: 2723, summary: 'Single-board backups that import cleanly' }
   },
   'eddyflores100-lang': {
-    role: { name: 'First merged PR', line: 'Gave Scanning and Speech settings clear names for assistive technology.' },
+    role: { name: 'First merged PR', line: 'Gave the Scanning and Speech settings names that screen readers can use.' },
     focus: 'Accessibility',
     highlight: { number: 2733, summary: 'Scanning and Speech settings with names for screen readers' }
   },
   FawwazLawal: {
-    role: { name: 'First merged PR', line: 'Unified how boards load, so the folder picker can list boards saved on the device.' },
+    role: { name: 'First merged PR', line: 'Made sure you can still pick from your saved boards when the server is down.' },
     focus: 'Board loading',
     highlight: { number: 2734, summary: 'A folder picker that can list boards saved on the device' }
   },
   'Abdullah-5603': {
-    role: { name: 'First merged PR', line: 'Made mobile exports work with any board name.' },
+    role: { name: 'First merged PR', line: 'Sorted out mobile exports for boards with names like “Home/Food”.' },
     focus: 'Mobile export',
-    highlight: { number: 2756, summary: 'Mobile exports that work with any board name' }
+    highlight: { number: 2756, summary: 'Mobile exports that handle symbols in board names' }
   },
   'peteti-avinash': {
-    role: { name: 'First merged PR', line: 'Kept board import ready for another try when a file can’t be read.' },
+    role: { name: 'First merged PR', line: 'Made it easy to just try again when a board import doesn’t work.' },
     focus: 'Board import',
-    highlight: { number: 2757, summary: 'Import stays ready when a file can’t be read' }
+    highlight: { number: 2757, summary: 'Try a board import again without leaving the page' }
   }
 };
