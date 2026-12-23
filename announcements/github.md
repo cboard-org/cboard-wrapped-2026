@@ -6,7 +6,7 @@
 
 We published **Cboard Wrapped 2026**, a recap of the people and work behind `cboard-org/cboard` this year. It covers January 1 to December 23, 2026 (UTC); we'll refresh it for the full year in January.
 
-**Explore the report:** `<LINK_TO_CBOARD_WRAPPED_2026>`
+**Explore the report:** https://cboard-org.github.io/cboard-wrapped-2026/
 
 ### 2026 at a glance
 

@@ -16,6 +16,6 @@ Before the year wraps up (and before Cboard turns 10 in February), we put togeth
 
 **Your own recap:** pick your GitHub username in the report to see your 2026 and download a card, whether you wrote code, reviewed, reported an issue or proofread a translation.
 
-`<LINK_TO_CBOARD_WRAPPED_2026>`
+https://cboard-org.github.io/cboard-wrapped-2026/
 
 Thanks, everyone.

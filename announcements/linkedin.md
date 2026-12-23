@@ -18,6 +18,6 @@ Cboard turns 10 in February 2027. Before then, we put together a recap of what o
 
 Thank you to everyone who wrote code, reviewed, reported issues or proofread translations this year.
 
-Explore **Cboard Wrapped 2026**, and find your own contributor recap if you took part: `<LINK_TO_CBOARD_WRAPPED_2026>`
+Explore **Cboard Wrapped 2026**, and find your own contributor recap if you took part: https://cboard-org.github.io/cboard-wrapped-2026/
 
 #OpenSource #Accessibility #AAC #AssistiveTechnology #DigitalPublicGoods #Cboard
