@@ -79,7 +79,7 @@ The three features in “What’s new” are in release `1.42.5` or earlier; one
 
 ## 5. Independent Verification
 
-`scripts/verify-dataset.mjs` asserts 19 invariants including secret/email hygiene, zero bots in human lists, exact arithmetic rollups across monthly and category breakdowns, and exact cross-checks against local `git rev-list` (`1012` total / `859` non-merge) and independent live GitHub Search queries (`267` total merged PRs, `211` opened issues).
+`scripts/verify-dataset.mjs` asserts 20 invariants including secret/email hygiene, zero bots in human lists, exact arithmetic rollups across monthly and category breakdowns, and exact cross-checks against local `git rev-list` (`1012` total / `859` non-merge) and independent live GitHub Search queries (`267` total merged PRs, `211` opened issues).
 
 ## 6. Metrics Intentionally Avoided
 

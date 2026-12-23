@@ -63,7 +63,7 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
           <img src="${escapeHtml(c.avatarUrl)}" alt="" class="avatar" width="44" height="44" loading="lazy" data-fallback-login="${escapeHtml(c.login)}" />
           <div>
             ${recapLink(c.login, 'core-login')}
-            <p class="core-line">${escapeHtml(c.recap.role.line)}</p>
+            <p class="core-line">${escapeHtml(c.recap.focus || c.recap.role.line)}</p>
           </div>
         </article>`
       )
@@ -72,26 +72,22 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
   }
 
   // First-time PR contributors
-  const leadEl = document.getElementById('first-pr-lead');
+  const firsts = data.recognition.firstEverMergedPrClass;
   const wave = data.greatestHits.find((h) => h.id === 'newcomer-wave');
-  if (leadEl) {
-    const n = data.recognition.firstEverMergedPrClass.length;
-    const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
-      'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty',
-      'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven', 'twenty-eight', 'twenty-nine', 'thirty'];
-    const say = (k) => words[k] || String(k);
-    const waveCount = wave?.newcomers || 0;
-    const people = n === 1 ? 'person' : 'people';
-    leadEl.textContent = waveCount
-      ? `${say(n)[0].toUpperCase()}${say(n).slice(1)} ${people} got their first Cboard PR merged in 2026, ${say(waveCount)} of them in ${say(wave.days)} days in December.`
-      : `${say(n)[0].toUpperCase()}${say(n).slice(1)} ${people} got their first Cboard PR merged in 2026.`;
-  }
+  document.getElementById('first-pr-count').textContent = firsts.length;
+  document.getElementById('first-pr-lead').textContent = wave?.newcomers
+    ? `${wave.newcomers} of those first pull requests merged in just ${wave.days} days in December.`
+    : '';
 
-  const firstPrCountEl = document.getElementById('first-pr-count');
+  const mosaic = document.getElementById('newcomer-mosaic');
+  mosaic.innerHTML = firsts.map(({ login, avatarUrl }) => `
+    <a href="?contributor=${encodeURIComponent(login)}#personal" data-pick-contributor="${escapeHtml(login)}" title="@${escapeHtml(login)}">
+      <img src="${escapeHtml(avatarUrl)}" alt="View @${escapeHtml(login)}’s recap" class="avatar" width="56" height="56" loading="lazy" data-fallback-login="${escapeHtml(login)}" />
+    </a>`).join('');
+  attachAvatarFallbacks(mosaic);
+
   const firstPrGrid = document.getElementById('first-pr-grid');
-  if (firstPrCountEl) firstPrCountEl.textContent = String(data.recognition.firstEverMergedPrClass.length);
-
-  firstPrGrid.innerHTML = data.recognition.firstEverMergedPrClass
+  firstPrGrid.innerHTML = firsts
     .map((item) => {
       const pr = item.firstMergedPr;
       return `
@@ -235,10 +231,11 @@ function pickRole(c) {
 export function contributorInsights(c, data) {
   const monthIdx = c.mostActiveMonth ? Number(c.mostActiveMonth.slice(5, 7)) - 1 : -1;
   const busiestMonth = MONTH_NAMES[monthIdx] || null;
-  const monthLine = busiestMonth ? `${c.activeDaysCount > 1 ? 'Busiest' : 'Active'} in ${busiestMonth}` : null;
+  // The “First merged PR” badge already covers a single merge.
+  const stats = personalStats(c).filter((stat) => !c.isFirstEverMergedPr || Number(stat.num) > 1);
 
   if (c.recap) {
-    return { role: c.recap.role, busiestMonth, monthLine, focus: c.recap.focus, highlight: c.recap.highlight };
+    return { role: c.recap.role, busiestMonth, stats, focus: c.recap.focus, highlight: c.recap.highlight };
   }
 
   const featured = featuredNumbers(data);
@@ -248,7 +245,7 @@ export function contributorInsights(c, data) {
     .sort((a, b) => a.at - b.at);
   const highlight = ranked.length ? ranked[0].h : c.highlights[0] || null;
 
-  return { role: pickRole(c), busiestMonth, monthLine, focus: null, highlight };
+  return { role: pickRole(c), busiestMonth, stats, focus: null, highlight };
 }
 
 export function initPersonalWrapped(data, { onPlayStory } = {}) {
@@ -444,9 +441,8 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
     const directLink = recapUrl(c.login);
     if (updateUrl) window.history.replaceState(null, '', directLink);
 
-    const stats = personalStats(c);
     const insights = contributorInsights(c, data);
-    const highlight = insights.highlight;
+    const { stats, highlight } = insights;
     const kindLabel = {
       pr_merged: 'Merged PR',
       pr_open: 'Open PR',
@@ -456,10 +452,8 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
       discussion: 'Discussion',
       translation: 'Translations'
     };
-    const facts = [
-      insights.monthLine ? { text: insights.monthLine } : null,
-      insights.focus ? { text: `Mostly worked on ${insights.focus}` } : null
-    ].filter(Boolean);
+    const highlightLabel = highlight && `${kindLabel[highlight.kind] || 'Contribution'} #${highlight.number}`;
+    const highlightTitle = highlight && `${highlightLabel} — ${highlight.summary || highlight.title}`;
 
     hostEl.innerHTML = `
       <article class="personal-card">
@@ -471,7 +465,6 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
             <p class="personal-role"><span class="personal-role-name">${escapeHtml(insights.role.name)}</span> ${linkMentions(insights.role.line)}</p>
           </div>
         </div>
-        ${facts.length ? `<ul class="personal-facts">${facts.map((f) => `<li${f.cls ? ` class="${f.cls}"` : ''}>${escapeHtml(f.text)}</li>`).join('')}</ul>` : ''}
         ${stats.length ? `<div class="personal-stats-grid">
           ${stats.map((stat) => `
             <div class="personal-stat-box">
@@ -481,11 +474,9 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
           `).join('')}
         </div>` : ''}
         <div class="personal-highlight">
-          <h4>2026 highlight</h4>
           ${highlight
-            ? `<strong>${escapeHtml(kindLabel[highlight.kind] || 'Contribution')}:</strong>
-               <a href="${escapeHtml(highlight.url)}" target="_blank" rel="noopener noreferrer">
-                 #${highlight.number} — ${escapeHtml(highlight.summary || highlight.title)} ↗
+            ? `<a href="${escapeHtml(highlight.url)}" aria-label="${escapeHtml(highlightTitle)}" target="_blank" rel="noopener noreferrer">
+                 ${escapeHtml(stats.length || !c.recap ? highlightTitle : highlightLabel)} ↗
                </a>
                <time datetime="${escapeHtml(highlight.date)}">${longDate(highlight.date)}</time>${highlight.availability ? `
                <span class="pr-availability">${escapeHtml(highlight.availability)}</span>` : ''}`

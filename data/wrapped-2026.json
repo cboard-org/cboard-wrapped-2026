@@ -115,7 +115,7 @@
         "prsMerged": 5,
         "issuesOpened": 1,
         "issuesResolved": 1,
-        "reviews": 34,
+        "reviews": 14,
         "comments": 48,
         "stars": 2,
         "releases": [
@@ -137,7 +137,7 @@
         "prsMerged": 6,
         "issuesOpened": 16,
         "issuesResolved": 0,
-        "reviews": 30,
+        "reviews": 18,
         "comments": 42,
         "stars": 4,
         "releases": [],
@@ -152,7 +152,7 @@
         "prsMerged": 17,
         "issuesOpened": 14,
         "issuesResolved": 15,
-        "reviews": 15,
+        "reviews": 6,
         "comments": 32,
         "stars": 3,
         "releases": [],
@@ -167,7 +167,7 @@
         "prsMerged": 0,
         "issuesOpened": 12,
         "issuesResolved": 0,
-        "reviews": 26,
+        "reviews": 22,
         "comments": 43,
         "stars": 5,
         "releases": [],
@@ -182,7 +182,7 @@
         "prsMerged": 16,
         "issuesOpened": 18,
         "issuesResolved": 12,
-        "reviews": 9,
+        "reviews": 6,
         "comments": 24,
         "stars": 1,
         "releases": [
@@ -238,7 +238,7 @@
         "prsMerged": 19,
         "issuesOpened": 13,
         "issuesResolved": 3,
-        "reviews": 5,
+        "reviews": 3,
         "comments": 19,
         "stars": 3,
         "releases": [
@@ -309,7 +309,7 @@
         "prsMerged": 14,
         "issuesOpened": 10,
         "issuesResolved": 2,
-        "reviews": 3,
+        "reviews": 2,
         "comments": 43,
         "stars": 4,
         "releases": [],
@@ -324,7 +324,7 @@
         "prsMerged": 158,
         "issuesOpened": 100,
         "issuesResolved": 102,
-        "reviews": 39,
+        "reviews": 26,
         "comments": 388,
         "stars": 5,
         "releases": [],
@@ -3701,7 +3701,7 @@
       "id": "eye-control",
       "category": "Assistive Access",
       "title": "Blink to speak",
-      "benefit": "Select symbols by blinking at a regular camera as Cboard scans through the board. Available on the web and Android.",
+      "benefit": "Blink when Cboard highlights the symbol you want. You can use a standard camera on the web or Android.",
       "contributors": [
         "martinbedouret"
       ],
@@ -3725,7 +3725,7 @@
       "id": "offline-resilience",
       "category": "Storage & Offline",
       "title": "Symbols that work offline",
-      "benefit": "Global Symbols already loaded on your boards now show without an internet connection, and Cboard can store many more boards and pictures.",
+      "benefit": "Pictures from Global Symbols stay on your device once they load, so you can keep using your board without a connection.",
       "contributors": [
         "eturino",
         "RodriSanchez1",
@@ -3752,7 +3752,7 @@
       "id": "board-sync",
       "category": "Board Sync",
       "title": "Your boards across devices",
-      "benefit": "Signed-in users can edit a board on one device and find their changes on another. A sync indicator shows the current status.",
+      "benefit": "Sign in to edit a board on one device and pick up on another. The sync icon shows when changes are pending.",
       "contributors": [
         "RodriSanchez1",
         "magush27",
@@ -3968,8 +3968,8 @@
     },
     "milestones": [
       {
-        "title": "Retired Enzyme and snapshot testing",
-        "detail": "Component tests now use React Testing Library, and lint rules keep their assertions meaningful.",
+        "title": "Component tests",
+        "detail": "React Testing Library replaced Enzyme and snapshot tests. New lint rules check the assertions.",
         "links": [
           {
             "label": "#2578",
@@ -3986,8 +3986,8 @@
         ]
       },
       {
-        "title": "Modernized developer tooling",
-        "detail": "Moved from Yarn v1 to npm on Node.js 26 LTS, with Prettier 3 formatting the whole codebase.",
+        "title": "Developer tools",
+        "detail": "The project switched from Yarn to npm on Node.js 26 LTS and adopted Prettier 3.",
         "links": [
           {
             "label": "#2312",
@@ -4004,8 +4004,8 @@
         ]
       },
       {
-        "title": "More checks on every PR",
-        "detail": "Every PR now runs a production build and a translation-key check, and contributors get templates and clearer guides.",
+        "title": "Pull request checks",
+        "detail": "Every pull request now runs a production build and checks for missing translation keys.",
         "links": [
           {
             "label": "#2539",
@@ -4022,8 +4022,8 @@
         ]
       },
       {
-        "title": "Cleaned up unused code",
-        "detail": "Removed unused code, old docs, duplicate tests and dependencies the app no longer needs.",
+        "title": "Code cleanup",
+        "detail": "Contributors removed duplicate tests, outdated guides and unused dependencies.",
         "links": [
           {
             "label": "#2609",
@@ -4064,7 +4064,7 @@
       "stat": "Asked for it. Then built it.",
       "statLabel": "",
       "title": "From requesting a feature to building it",
-      "description": "@eturino asked for Global Symbols pictures to work without a connection (#2243), then built on-device image caching with @RodriSanchez1.",
+      "description": "Just 68 seconds after reporting that tiles went blank offline, @eturino opened a pull request to fix it. @RodriSanchez1 helped bring the fix to Cboard.",
       "url": "https://github.com/cboard-org/cboard/pull/2244",
       "primaryLabel": "See how it was built",
       "accent": "sky"
@@ -4076,7 +4076,7 @@
       "stat": "9 years later",
       "statLabel": "",
       "title": "Volunteers proofreading translations",
-      "description": "Seven volunteers joined a 2017 translation thread to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese, Italian, Spanish and Indonesian.",
+      "description": "Seven volunteers answered a 2017 call for proofreaders. @alarizpe asked whether Cboard should use “tú” or “usted” in Spanish.",
       "languages": [
         "Japanese",
         "Hungarian",
@@ -4097,9 +4097,9 @@
       "stat": "−1 line",
       "statLabel": "",
       "title": "Meeting Google Play’s photo policy",
-      "description": "@martinbedouret dropped a broad photo permission from the Android app, bringing Cboard in line with Google Play’s photo picker policy.",
+      "description": "Android’s photo picker already let you choose a picture. @martinbedouret removed the request for access to your whole photo library.",
       "url": "https://github.com/cboard-org/cboard/pull/2355",
-      "primaryLabel": "See the one-line change",
+      "primaryLabel": "See the change",
       "accent": "coral"
     },
     {
@@ -4243,33 +4243,33 @@
     "quiz": [
       {
         "id": "q1",
-        "question": "Who made Global Symbols work offline?",
+        "question": "Which symbol library joined Cboard this year?",
         "options": [
           {
             "id": "a",
-            "label": "The core team on its own"
+            "label": "Mulberry"
           },
           {
             "id": "b",
-            "label": "The person who asked for it"
+            "label": "Cboard Symbols"
           },
           {
             "id": "c",
-            "label": "A company partner"
+            "label": "ARASAAC"
           },
           {
             "id": "d",
-            "label": "A translation volunteer"
+            "label": "Global Symbols"
           }
         ],
         "correctId": "b",
-        "explanation": "@eturino asked for offline symbols, then built them with @RodriSanchez1. It was their first merged Cboard PR.",
-        "linkLabel": "See the PR",
-        "linkUrl": "https://github.com/cboard-org/cboard/pull/2244"
+        "explanation": "In April, @tomivm added Cboard Symbols, giving people a fourth library to search.",
+        "linkLabel": "See the new library",
+        "linkUrl": "https://github.com/cboard-org/cboard/pull/2147"
       },
       {
         "id": "q2",
-        "question": "How much GitHub activity did Cboard see on its busiest day of 2026?",
+        "question": "How many GitHub events did Cboard record on its busiest day?",
         "options": [
           {
             "id": "a",
@@ -4289,61 +4289,61 @@
           }
         ],
         "correctId": "c",
-        "explanation": "On December 13 there were 64 commits and 35 pull requests, most of them by @shayc, plus reviews, comments and issues. Three newcomers had their first PR merged that day.",
+        "explanation": "On December 13, @shayc made most of the day’s 64 commits and opened most of its 35 PRs. Three people got their first PR merged that day.",
         "linkLabel": "See the activity calendar",
-        "linkUrl": "#rhythm"
+        "linkUrl": "#activity-calendar"
       },
       {
         "id": "q3",
-        "question": "How many lines of code did Cboard remove to meet Google Play’s photo permission rules?",
+        "question": "Which month had three Cboard releases?",
         "options": [
           {
             "id": "a",
-            "label": "1 line"
+            "label": "June"
           },
           {
             "id": "b",
-            "label": "12 lines"
+            "label": "July"
           },
           {
             "id": "c",
-            "label": "140 lines"
+            "label": "August"
           },
           {
             "id": "d",
-            "label": "900 lines"
+            "label": "September"
           }
         ],
-        "correctId": "a",
-        "explanation": "@martinbedouret removed a single line to drop an unnecessary Android photo permission.",
-        "linkLabel": "See the one-line change",
-        "linkUrl": "https://github.com/cboard-org/cboard/pull/2355"
+        "correctId": "b",
+        "explanation": "The team shipped versions 1.40.1, 1.40.2 and 1.40.3 between July 12 and July 30.",
+        "linkLabel": "See all releases",
+        "linkUrl": "#monthly-data"
       },
       {
         "id": "q4",
-        "question": "How many people got their first Cboard PR merged in 2026?",
+        "question": "How many first-time contributors got a second pull request merged this year?",
         "options": [
           {
             "id": "a",
-            "label": "3 people"
+            "label": "2 people"
           },
           {
             "id": "b",
-            "label": "9 people"
+            "label": "5 people"
           },
           {
             "id": "c",
-            "label": "24 people"
+            "label": "11 people"
           },
           {
             "id": "d",
-            "label": "40 people"
+            "label": "18 people"
           }
         ],
-        "correctId": "c",
-        "explanation": "Twenty-one of them had a PR merged between December 12 and 23.",
-        "linkLabel": "See the first merged PRs",
-        "linkUrl": "#recognition"
+        "correctId": "b",
+        "explanation": "Together, these 5 contributors had 17 pull requests merged.",
+        "linkLabel": "See their first pull requests",
+        "linkUrl": "#first-pull-requests"
       }
     ]
   },

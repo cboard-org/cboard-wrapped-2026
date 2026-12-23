@@ -102,6 +102,8 @@ check(
   monthlyPrsMerged === h.humanPrsMerged,
   `${monthlyPrsMerged} != ${h.humanPrsMerged}`
 );
+const monthlyReviews = data.rhythm.monthly.reduce((s, m) => s + m.reviews, 0);
+check('Monthly peer reviews sum to headline.humanReviews', monthlyReviews === h.humanReviews, `${monthlyReviews} != ${h.humanReviews}`);
 const monthlyStars = data.rhythm.monthly.reduce((s, m) => s + m.stars, 0);
 check('Monthly new stars sum to headline.newStars', monthlyStars === h.newStars, `${monthlyStars} != ${h.newStars}`);
 const monthlyCommits = data.rhythm.monthly.reduce((s, m) => s + m.commits, 0);

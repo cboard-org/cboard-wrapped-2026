@@ -740,7 +740,8 @@ for (const p of prsDeep) {
     if (!inWin(r.submittedAt) || !r.author?.login || isBot(r.author.login, r.author.__typename)) continue;
     const m = mByYm.get(toUtcMonth(r.submittedAt));
     if (m) {
-      m.reviews++;
+      // Authors' replies count as activity but not as reviews, just as in the daily calendar.
+      if (r.author.login !== p.author?.login) m.reviews++;
       m.activeHumans.add(r.author.login);
     }
   }
@@ -1292,6 +1293,9 @@ const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seve
   'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven', 'twenty-eight', 'twenty-nine', 'thirty'];
 const capWord = (n) => { const w = numberWords[n] || String(n); return w[0].toUpperCase() + w.slice(1); };
 
+const repeatAuthors = firstEverMergedPrClass.filter((c) => c.prsMergedCount > 1);
+const repeatMerges = repeatAuthors.reduce((total, c) => total + c.prsMergedCount, 0);
+
 // Busiest-day quiz fact; the rest of the page does not show it.
 const quizBusiestDay = busiestDay;
 // Count by each newcomer's earliest merged PR, not their recap highlight (which may be a later PR).
@@ -1353,7 +1357,7 @@ const greatestHits = [
     statLabel: '',
     title: 'From requesting a feature to building it',
     description:
-      '@eturino asked for Global Symbols pictures to work without a connection (#2243), then built on-device image caching with @RodriSanchez1.',
+      'Just 68 seconds after reporting that tiles went blank offline, @eturino opened a pull request to fix it. @RodriSanchez1 helped bring the fix to Cboard.',
     url: pr2244.url,
     primaryLabel: 'See how it was built',
     accent: 'sky'
@@ -1366,7 +1370,7 @@ const greatestHits = [
     statLabel: '',
     title: 'Volunteers proofreading translations',
     description:
-      `${capWord(proofreaders.length)} volunteers joined a 2017 translation thread to proofread ${proofreadLanguages.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
+      `${capWord(proofreaders.length)} volunteers answered a 2017 call for proofreaders. @alarizpe asked whether Cboard should use “tú” or “usted” in Spanish.`,
     languages: proofreadLanguages,
     url: iss89.url,
     primaryLabel: 'Read the thread',
@@ -1380,9 +1384,9 @@ const greatestHits = [
     statLabel: '',
     title: 'Meeting Google Play’s photo policy',
     description:
-      '@martinbedouret dropped a broad photo permission from the Android app, bringing Cboard in line with Google Play’s photo picker policy.',
+      'Android’s photo picker already let you choose a picture. @martinbedouret removed the request for access to your whole photo library.',
     url: pr2355.url,
-    primaryLabel: 'See the one-line change',
+    primaryLabel: 'See the change',
     accent: 'coral'
   },
   {
@@ -1516,7 +1520,7 @@ const dataset = {
       category: 'Assistive Access',
       title: 'Blink to speak',
       benefit:
-        'Select symbols by blinking at a regular camera as Cboard scans through the board. Available on the web and Android.',
+        'Blink when Cboard highlights the symbol you want. You can use a standard camera on the web or Android.',
       contributors: ['martinbedouret'],
       links: [
         { label: 'PR #2330', url: 'https://github.com/cboard-org/cboard/pull/2330' },
@@ -1530,7 +1534,7 @@ const dataset = {
       category: 'Storage & Offline',
       title: 'Symbols that work offline',
       benefit:
-        'Global Symbols already loaded on your boards now show without an internet connection, and Cboard can store many more boards and pictures.',
+        'Pictures from Global Symbols stay on your device once they load, so you can keep using your board without a connection.',
       contributors: ['eturino', 'RodriSanchez1', 'MikeFTV', 'shayc'],
       links: [
         { label: 'PR #2102', url: 'https://github.com/cboard-org/cboard/pull/2102' },
@@ -1544,7 +1548,7 @@ const dataset = {
       category: 'Board Sync',
       title: 'Your boards across devices',
       benefit:
-        'Signed-in users can edit a board on one device and find their changes on another. A sync indicator shows the current status.',
+        'Sign in to edit a board on one device and pick up on another. The sync icon shows when changes are pending.',
       contributors: ['RodriSanchez1', 'magush27', 'tomivm', 'Subhadip-Paul2006'],
       links: [
         { label: 'PR #2114', url: 'https://github.com/cboard-org/cboard/pull/2114' },
@@ -1612,8 +1616,8 @@ const dataset = {
     },
     milestones: [
       {
-        title: 'Retired Enzyme and snapshot testing',
-        detail: 'Component tests now use React Testing Library, and lint rules keep their assertions meaningful.',
+        title: 'Component tests',
+        detail: 'React Testing Library replaced Enzyme and snapshot tests. New lint rules check the assertions.',
         links: [
           { label: '#2578', url: 'https://github.com/cboard-org/cboard/pull/2578' },
           { label: '#2580', url: 'https://github.com/cboard-org/cboard/pull/2580' },
@@ -1621,8 +1625,8 @@ const dataset = {
         ]
       },
       {
-        title: 'Modernized developer tooling',
-        detail: 'Moved from Yarn v1 to npm on Node.js 26 LTS, with Prettier 3 formatting the whole codebase.',
+        title: 'Developer tools',
+        detail: 'The project switched from Yarn to npm on Node.js 26 LTS and adopted Prettier 3.',
         links: [
           { label: '#2312', url: 'https://github.com/cboard-org/cboard/pull/2312' },
           { label: '#2316', url: 'https://github.com/cboard-org/cboard/pull/2316' },
@@ -1630,8 +1634,8 @@ const dataset = {
         ]
       },
       {
-        title: 'More checks on every PR',
-        detail: 'Every PR now runs a production build and a translation-key check, and contributors get templates and clearer guides.',
+        title: 'Pull request checks',
+        detail: 'Every pull request now runs a production build and checks for missing translation keys.',
         links: [
           { label: '#2539', url: 'https://github.com/cboard-org/cboard/pull/2539' },
           { label: '#2675', url: 'https://github.com/cboard-org/cboard/pull/2675' },
@@ -1639,8 +1643,8 @@ const dataset = {
         ]
       },
       {
-        title: 'Cleaned up unused code',
-        detail: 'Removed unused code, old docs, duplicate tests and dependencies the app no longer needs.',
+        title: 'Code cleanup',
+        detail: 'Contributors removed duplicate tests, outdated guides and unused dependencies.',
         links: [
           { label: '#2609', url: 'https://github.com/cboard-org/cboard/pull/2609' },
           { label: '#2677', url: 'https://github.com/cboard-org/cboard/pull/2677' },
@@ -1665,21 +1669,21 @@ const dataset = {
     quiz: [
       {
         id: 'q1',
-        question: 'Who made Global Symbols work offline?',
+        question: 'Which symbol library joined Cboard this year?',
         options: [
-          { id: 'a', label: 'The core team on its own' },
-          { id: 'b', label: 'The person who asked for it' },
-          { id: 'c', label: 'A company partner' },
-          { id: 'd', label: 'A translation volunteer' }
+          { id: 'a', label: 'Mulberry' },
+          { id: 'b', label: 'Cboard Symbols' },
+          { id: 'c', label: 'ARASAAC' },
+          { id: 'd', label: 'Global Symbols' }
         ],
         correctId: 'b',
-        explanation: '@eturino asked for offline symbols, then built them with @RodriSanchez1. It was their first merged Cboard PR.',
-        linkLabel: 'See the PR',
-        linkUrl: 'https://github.com/cboard-org/cboard/pull/2244'
+        explanation: 'In April, @tomivm added Cboard Symbols, giving people a fourth library to search.',
+        linkLabel: 'See the new library',
+        linkUrl: 'https://github.com/cboard-org/cboard/pull/2147'
       },
       {
         id: 'q2',
-        question: 'How much GitHub activity did Cboard see on its busiest day of 2026?',
+        question: 'How many GitHub events did Cboard record on its busiest day?',
         options: [
           { id: 'a', label: '30' },
           { id: 'b', label: '60' },
@@ -1687,37 +1691,37 @@ const dataset = {
           { id: 'd', label: '300' }
         ],
         correctId: 'c',
-        explanation: `On ${fmtDay(quizBusiestDay.date).replace(/^Dec /, 'December ')} there were ${quizBusiestDay.commits} commits and ${quizBusiestDay.prs} pull requests, most of them by @${quizBusiestDayTop}, plus reviews, comments and issues. ${capWord(quizBusiestDayNewcomers)} newcomers had their first PR merged that day.`,
+        explanation: `On ${fmtDay(quizBusiestDay.date).replace(/^Dec /, 'December ')}, @${quizBusiestDayTop} made most of the day’s ${quizBusiestDay.commits} commits and opened most of its ${quizBusiestDay.prs} PRs. ${capWord(quizBusiestDayNewcomers)} people got their first PR merged that day.`,
         linkLabel: 'See the activity calendar',
-        linkUrl: '#rhythm'
+        linkUrl: '#activity-calendar'
       },
       {
         id: 'q3',
-        question: 'How many lines of code did Cboard remove to meet Google Play’s photo permission rules?',
+        question: 'Which month had three Cboard releases?',
         options: [
-          { id: 'a', label: '1 line' },
-          { id: 'b', label: '12 lines' },
-          { id: 'c', label: '140 lines' },
-          { id: 'd', label: '900 lines' }
+          { id: 'a', label: 'June' },
+          { id: 'b', label: 'July' },
+          { id: 'c', label: 'August' },
+          { id: 'd', label: 'September' }
         ],
-        correctId: 'a',
-        explanation: '@martinbedouret removed a single line to drop an unnecessary Android photo permission.',
-        linkLabel: 'See the one-line change',
-        linkUrl: 'https://github.com/cboard-org/cboard/pull/2355'
+        correctId: 'b',
+        explanation: 'The team shipped versions 1.40.1, 1.40.2 and 1.40.3 between July 12 and July 30.',
+        linkLabel: 'See all releases',
+        linkUrl: '#monthly-data'
       },
       {
         id: 'q4',
-        question: 'How many people got their first Cboard PR merged in 2026?',
+        question: 'How many first-time contributors got a second pull request merged this year?',
         options: [
-          { id: 'a', label: '3 people' },
-          { id: 'b', label: '9 people' },
-          { id: 'c', label: `${firstEverMergedPrClass.length} people` },
-          { id: 'd', label: '40 people' }
+          { id: 'a', label: '2 people' },
+          { id: 'b', label: `${repeatAuthors.length} people` },
+          { id: 'c', label: '11 people' },
+          { id: 'd', label: '18 people' }
         ],
-        correctId: 'c',
-        explanation: `${capWord(waveAuthors.length)} of them had a PR merged between ${fmtDay(waveFirstDay).replace(/^Dec /, 'December ')} and ${fmtDay(waveLastDay).replace(/^Dec /, '')}.`,
-        linkLabel: 'See the first merged PRs',
-        linkUrl: '#recognition'
+        correctId: 'b',
+        explanation: `Together, these ${repeatAuthors.length} contributors had ${repeatMerges} pull requests merged.`,
+        linkLabel: 'See their first pull requests',
+        linkUrl: '#first-pull-requests'
       }
     ]
   },

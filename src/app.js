@@ -5,8 +5,8 @@
 
 import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js';
 // Raise ?v= here, in story.js and in index.html together, so a cached file never meets a newer one.
-import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=3';
-import { initStoryMode } from './story.js?v=3';
+import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=4';
+import { initStoryMode } from './story.js?v=4';
 
 function fmt(n) {
   return Number(n).toLocaleString('en-US');
@@ -41,21 +41,6 @@ function initThemeToggle() {
       // Ignore
     }
   });
-}
-
-/** Shows the header wordmark once the hero title has scrolled out of view. */
-function initHeaderTitle() {
-  const brand = document.querySelector('[data-header-title]');
-  const heroTitle = document.getElementById('hero-heading');
-  if (!brand || !heroTitle || !('IntersectionObserver' in window)) {
-    brand?.classList.add('is-visible');
-    return;
-  }
-  const headerHeight = document.querySelector('.utterance-header')?.offsetHeight || 64;
-  new IntersectionObserver(
-    ([entry]) => brand.classList.toggle('is-visible', !entry.isIntersecting),
-    { rootMargin: `-${headerHeight}px 0px 0px 0px` },
-  ).observe(heroTitle);
 }
 
 function initScrollSpy() {
@@ -117,34 +102,22 @@ function renderRhythm(data) {
     ? `* ${endMonth} 1–${end.getUTCDate()} · Dots mark releases`
     : 'Dots mark releases';
 
-  const metricNames = {
-    prsMerged: 'merged PRs',
-    activeHumans: 'active people',
-    stars: 'new stars',
-    reviews: 'reviews'
-  };
-  // Name the busiest month so a single tall bar reads as a story, not a glitch.
-  const describePeak = (metric) => {
-    const values = r.monthly.map((m) => Number(m[metric]) || 0);
-    const total = values.reduce((a, b) => a + b, 0);
-    const peak = Math.max(...values);
-    if (!total || !peak) return '';
-    const idx = values.indexOf(peak);
-    const monthName = new Date(`${r.monthly[idx].month}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
-    // Distinct people can't be summed across months, so only show a share for countable metrics.
-    if (metric === 'activeHumans') return `${monthName} was the busiest month, with ${fmt(peak)} active people.`;
-    return `${fmt(total)} ${metricNames[metric]} this year; ${monthName} was the busiest month.`;
-  };
-  const updateSubtitle = (metric) => {
-    const peakLine = describePeak(metric);
-    subtitle.innerHTML = peakLine ? `<strong class="viz-peak">${escapeHtml(peakLine)}</strong>` : '';
+  const { humanPrsMerged, humanReviews, uniqueReviewers, newStars } = data.headline;
+  const lastQuarter = r.monthly.slice(9).reduce((sum, m) => sum + m.prsMerged, 0);
+  const starPeak = r.peakMonthByStars;
+  const starMonth = new Date(`${starPeak.month}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
+  const takeaways = {
+    activeHumans: `${fmt(r.monthly[0].activeHumans)} people contributed in January and ${fmt(r.monthly[11].activeHumans)} in December.`,
+    prsMerged: `${Math.round(100 * lastQuarter / humanPrsMerged)}% of merges happened in the final quarter.`,
+    reviews: `${fmt(uniqueReviewers)} people submitted ${fmt(humanReviews)} code reviews.`,
+    stars: `${fmt(starPeak.count)} of ${fmt(newStars)} new GitHub stars came in ${starMonth}.`
   };
 
   const chartWrap = document.getElementById('monthly-chart-wrap');
   const tabs = document.getElementById('monthly-metric-tabs');
   let activeMetric = 'activeHumans';
   renderMonthlyChart(chartWrap, r.monthly, activeMetric);
-  updateSubtitle(activeMetric);
+  subtitle.textContent = takeaways[activeMetric];
 
   tabs.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-metric]');
@@ -156,7 +129,7 @@ function renderRhythm(data) {
       b.setAttribute('aria-pressed', String(on));
     });
     renderMonthlyChart(chartWrap, r.monthly, activeMetric);
-    updateSubtitle(activeMetric);
+    subtitle.textContent = takeaways[activeMetric];
   });
 
   // Releases timeline rail
@@ -185,10 +158,16 @@ function renderRhythm(data) {
 
 function renderMission(data) {
   const grid = document.getElementById('mission-grid');
+  const symbols = {
+    'eye-control': 'blink_,_to',
+    'offline-resilience': 'photographs',
+    'board-sync': 'networked_computers'
+  };
   grid.innerHTML = data.missionHighlights.slice(0, 3)
     .map(
       (m) => `
       <article class="mission-card">
+        ${symbols[m.id] ? `<img class="mission-symbol" src="./assets/mulberry/${symbols[m.id]}.svg" alt="" width="96" height="96" />` : ''}
         <h3>${escapeHtml(m.title)}</h3>
         <p>${escapeHtml(m.benefit)}</p>
         <div class="mission-contributors">
@@ -206,19 +185,19 @@ function renderInvisibleWork(data) {
 
   const baCards = [
     {
-      label: 'Unit test files (src/)',
+      label: 'Unit test files',
       from: tc.unitTestFiles.baseline,
       to: tc.unitTestFiles.cutoff,
       delta: `+${Math.round(((tc.unitTestFiles.cutoff - tc.unitTestFiles.baseline) / tc.unitTestFiles.baseline) * 100)}%`
     },
     {
-      label: 'Playwright end-to-end specs',
+      label: 'Playwright specs',
       from: tc.e2eTestFiles.baseline,
       to: tc.e2eTestFiles.cutoff,
-      delta: `+${tc.e2eTestFiles.cutoff - tc.e2eTestFiles.baseline} spec suites`
+      delta: 'End-to-end tests'
     },
     {
-      label: 'Architecture docs (docs/)',
+      label: 'Architecture docs',
       from: tc.docsFiles.baseline,
       to: tc.docsFiles.cutoff,
       delta: 'Sync engine and sync telemetry'
@@ -228,7 +207,7 @@ function renderInvisibleWork(data) {
       from: `+${iw.dependencies.addedCount}`,
       to: `−${iw.dependencies.removedCount}`,
       sep: '/',
-      delta: `${iw.dependencies.addedCount} added, ${iw.dependencies.removedCount} removed, ${iw.dependencies.updatedCount} updated`
+      delta: `${iw.dependencies.updatedCount} updated`
     }
   ];
 
@@ -251,7 +230,7 @@ function renderInvisibleWork(data) {
   document.getElementById('invisible-milestones').innerHTML = iw.milestones
     .map(
       (m) => `
-      <article class="surface-card milestone-card">
+      <article class="milestone-card">
         <h3>${escapeHtml(m.title)}</h3>
         <p>${escapeHtml(m.detail)}</p>
         <div class="artifact-links">
@@ -271,7 +250,6 @@ function renderInvisibleWork(data) {
     .join('');
 
   document.getElementById('deps-panel').innerHTML = `
-    <h3>Dependency changes</h3>
     <div class="deps-columns">
       <div>
         <strong>Added (${iw.dependencies.addedCount})</strong>
@@ -324,58 +302,52 @@ function renderGreatestHits(data) {
     .join('');
 }
 
-function renderQuiz(data) {
-  const t = data.trivia;
-  const quizGrid = document.getElementById('quiz-grid');
-  const scoreEl = document.getElementById('quiz-score');
-  const answered = new Map();
+function renderQuiz({ trivia: { quiz } }) {
+  const grid = document.getElementById('quiz-grid');
+  const score = document.getElementById('quiz-score');
+  const progress = document.getElementById('quiz-progress');
+  progress.max = quiz.length;
+  let index = 0;
+  let correct = 0;
 
-  const updateScore = () => {
-    let correct = 0;
-    for (const v of answered.values()) if (v) correct++;
-    scoreEl.textContent =
-      answered.size === t.quiz.length
-        ? `${correct} of ${t.quiz.length} correct`
-        : `${answered.size} of ${t.quiz.length} answered`;
-  };
+  function showQuestion() {
+    const q = quiz[index];
+    score.textContent = `Question ${index + 1} of ${quiz.length}`;
+    progress.value = index;
+    grid.innerHTML = `
+      <h3 class="quiz-question" tabindex="-1">${escapeHtml(q.question)}</h3>
+      <div class="quiz-options">
+        ${q.options.map((opt) => `
+          <button type="button" class="quiz-opt-btn" data-opt="${escapeHtml(opt.id)}">
+            <span>${escapeHtml(opt.label)}</span>
+          </button>`).join('')}
+      </div>
+      <div class="quiz-feedback" tabindex="-1" hidden></div>`;
+  }
 
-  quizGrid.innerHTML = t.quiz
-    .map(
-      (q) => `
-      <article class="quiz-card" data-qid="${escapeHtml(q.id)}">
-        <p class="quiz-question">${escapeHtml(q.question)}</p>
-        <div class="quiz-options">
-          ${q.options
-            .map(
-              (opt) => `
-            <button type="button" class="quiz-opt-btn" data-opt="${escapeHtml(opt.id)}">
-              <span>${escapeHtml(opt.label)}</span>
-            </button>
-          `
-            )
-            .join('')}
-        </div>
-        <div class="quiz-feedback" tabindex="-1" hidden></div>
-      </article>
-    `
-    )
-    .join('');
+  showQuestion();
+  grid.addEventListener('click', (e) => {
+    if (e.target.closest('[data-quiz-next]')) {
+      index = (index + 1) % quiz.length;
+      if (index === 0) correct = 0;
+      showQuestion();
+      grid.querySelector('.quiz-question').focus();
+      return;
+    }
 
-  quizGrid.addEventListener('click', (e) => {
     const btn = e.target.closest('button.quiz-opt-btn');
     if (!btn || btn.disabled) return;
-    const card = btn.closest('.quiz-card');
-    const q = t.quiz.find((item) => item.id === card.dataset.qid);
-    if (!q || answered.has(q.id)) return;
-
-    const picked = btn.dataset.opt;
-    const isRight = picked === q.correctId;
-    answered.set(q.id, isRight);
+    const q = quiz[index];
+    const isRight = btn.dataset.opt === q.correctId;
+    if (isRight) correct++;
+    progress.value = index + 1;
+    const done = progress.value === quiz.length;
+    if (done) score.textContent = `${correct} of ${quiz.length} correct`;
 
     // A mark and a spoken label, so the result does not rely on colour alone.
     const mark = (b, symbol, label) =>
       b.insertAdjacentHTML('beforeend', `<span class="quiz-mark" aria-hidden="true">${symbol}</span><span class="sr-only">${label}</span>`);
-    card.querySelectorAll('button.quiz-opt-btn').forEach((b) => {
+    grid.querySelectorAll('button.quiz-opt-btn').forEach((b) => {
       b.disabled = true;
       if (b.dataset.opt === q.correctId) {
         b.classList.add('is-correct');
@@ -386,7 +358,7 @@ function renderQuiz(data) {
       }
     });
 
-    const fb = card.querySelector('.quiz-feedback');
+    const fb = grid.querySelector('.quiz-feedback');
     fb.hidden = false;
     const isExternal = /^https?:\/\//.test(q.linkUrl);
     fb.innerHTML = `
@@ -394,8 +366,15 @@ function renderQuiz(data) {
       <a class="artifact-link" href="${escapeHtml(q.linkUrl)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>
         ${escapeHtml(q.linkLabel)}${isExternal ? ' ↗' : ''}
       </a>
+      <button type="button" class="btn btn--primary" data-quiz-next>${done ? 'Play again' : 'Next question'}</button>
     `;
-    updateScore();
+    // Reveal the linked list before the browser scrolls to it.
+    if (q.linkUrl.startsWith('#')) {
+      const target = document.getElementById(q.linkUrl.slice(1));
+      if (target instanceof HTMLDetailsElement) {
+        fb.querySelector('.artifact-link').addEventListener('click', () => { target.open = true; });
+      }
+    }
     // The options are now disabled, so move focus to the answer instead of losing it to the page.
     fb.focus();
   });
@@ -415,7 +394,6 @@ function restoreScroll() {
 
 async function boot() {
   initThemeToggle();
-  initHeaderTitle();
   const main = document.getElementById('main-content');
   const statusEl = document.getElementById('app-status');
 

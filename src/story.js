@@ -7,8 +7,8 @@
  */
 
 import { escapeHtml } from './charts.js';
-import { attachAvatarFallbacks, contributorInsights, linkMentions, longDate, recapLink } from './personal.js?v=3';
-import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js';
+import { attachAvatarFallbacks, contributorInsights, linkMentions, longDate, recapLink } from './personal.js?v=4';
+import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js';
 
 const DURATION = 6500;
 const HOLD_MS = 220;
@@ -42,14 +42,14 @@ function communitySlides(data) {
       html: `
         <p class="story-kicker">Cboard Wrapped</p>
         <p class="story-mega story-accent">2026</p>
-        <p class="story-lead">A look back at the year in Cboard.</p>
+        <p class="story-lead">An open-source community helping people communicate.</p>
         <p class="story-meta">Jan 1 – ${escapeHtml(end)} · cboard-org/cboard</p>`
     },
     mission && {
       tone: 'lavender',
-      label: 'A highlight of the year',
+      label: 'New this year',
       html: `
-        <p class="story-kicker">A highlight of the year</p>
+        <p class="story-kicker">New this year</p>
         <p class="story-title">${escapeHtml(mission.title)}</p>
         <p class="story-body">${escapeHtml(mission.benefit)}</p>
         <p class="story-meta">Thanks to ${mission.contributors.map((u) => recapLink(u)).join(', ')}</p>`
@@ -59,7 +59,7 @@ function communitySlides(data) {
       label: 'Contributors',
       html: `
         <p class="story-mega">${countUp(h.uniqueHumanContributors)}</p>
-        <p class="story-lead">people contributed to Cboard this year.</p>
+        <p class="story-lead">people contributed to Cboard.</p>
         <div class="story-mosaic" aria-hidden="true">
           ${data.contributors.slice(0, 32).map((c) => avatar(c, 40)).join('')}
         </div>`
@@ -75,9 +75,9 @@ function communitySlides(data) {
       tone: 'dark',
       label: 'Translators',
       html: `
-        <p class="story-kicker">Volunteers</p>
+        <p class="story-kicker">Translations</p>
         <p class="story-mega story-accent">${countUp(languages.length)}</p>
-        <p class="story-lead">languages taken on by volunteer proofreaders, on a translation thread from 2017.</p>
+        <p class="story-lead">languages covered by volunteer proofreaders.</p>
         <p class="story-body">${escapeHtml(languages.join(', ').replace(/, ([^,]*)$/, ' and $1'))}.</p>`
     },
     // Names stay plain text here: links would catch the taps meant for "next".
@@ -86,7 +86,7 @@ function communitySlides(data) {
       label: 'First-time contributors',
       html: `
         <p class="story-mega">${countUp(firsts.length)}</p>
-        <p class="story-lead">people landed their first-ever Cboard pull request.</p>
+        <p class="story-lead">people got their first Cboard PR merged.</p>
         <ul class="story-people">
           ${firsts.map((f) => `<li>${avatar(f, 36)}<span>@${escapeHtml(f.login)}</span></li>`).join('')}
         </ul>`
@@ -96,8 +96,7 @@ function communitySlides(data) {
       label: 'Your turn',
       final: true,
       html: `
-        <p class="story-title">Now see yours.</p>
-        <p class="story-lead">Contributed to Cboard on GitHub this year? Find your personal recap.</p>
+        <p class="story-title">Your turn.</p>
         <div class="story-actions">
           <button type="button" class="story-btn story-btn--primary" data-story-action="find-recap">Find your recap</button>
           <button type="button" class="story-btn" data-story-action="explore">Explore the full year</button>
@@ -110,8 +109,7 @@ function communitySlides(data) {
 
 function personalSlides(data, c) {
   const insights = contributorInsights(c, data);
-  const stats = personalStats(c);
-  const [lead, ...rest] = stats;
+  const [lead, ...rest] = insights.stats;
   const hl = insights.highlight;
   const kind = { pr_merged: 'Merged PR', pr_open: 'Open PR', pr_closed: 'PR', issue: 'Issue', comment: 'Comment', discussion: 'Discussion', translation: 'Translations' };
 
@@ -122,13 +120,12 @@ function personalSlides(data, c) {
       html: `
         ${avatar(c, 120, 'story-avatar--hero')}
         <p class="story-title"><span class="story-fit">@${escapeHtml(c.login)}</span></p>
-        <p class="story-lead">This was your 2026 on Cboard.</p>`
+        <p class="story-lead">Your year in Cboard</p>`
     },
     {
       tone: 'lavender',
       label: 'Your 2026',
       html: `
-        <p class="story-kicker">Your 2026</p>
         <p class="story-mega story-mega--word">${escapeHtml(insights.role.name)}</p>
         <p class="story-lead">${linkMentions(insights.role.line)}</p>`
     },
@@ -140,11 +137,11 @@ function personalSlides(data, c) {
         <p class="story-lead">${escapeHtml(sentence(lead.label))}.</p>
         ${rest.length ? `<ul class="story-chips">${rest.map((s) => `<li><strong>${fmt(s.num)}</strong> ${escapeHtml(sentence(s.label))}</li>`).join('')}</ul>` : ''}`
     },
-    insights.busiestMonth && {
+    c.activeDaysCount > 1 && insights.busiestMonth && {
       tone: 'sky',
       label: 'Your busiest month',
       html: `
-        <p class="story-kicker">${c.activeDaysCount > 1 ? 'Your busiest month' : 'You showed up in'}</p>
+        <p class="story-kicker">Your busiest month</p>
         <p class="story-mega story-mega--word">${escapeHtml(insights.busiestMonth)}</p>
         ${insights.focus ? `<p class="story-lead">Mostly worked on ${escapeHtml(insights.focus)}.</p>` : ''}
 `
@@ -153,7 +150,7 @@ function personalSlides(data, c) {
       tone: 'dark',
       label: 'Your highlight',
       html: `
-        <p class="story-kicker">Your 2026 highlight</p>
+        <p class="story-kicker">Your highlight</p>
         <p class="story-title story-title--sm">${escapeHtml(hl.summary || hl.title)}</p>
         <p class="story-meta">${escapeHtml(kind[hl.kind] || 'Contribution')} #${hl.number} · ${longDate(hl.date)}</p>
         ${hl.availability ? `<p class="story-meta">${escapeHtml(hl.availability)}</p>` : ''}
@@ -221,7 +218,7 @@ export function initStoryMode(data, { onFindRecap } = {}) {
         <button type="button" class="story-zone story-zone--next" aria-label="Next slide"></button>
         <div class="story-slide" role="group" aria-live="polite"></div>
         <p class="story-hint" aria-hidden="true">
-          <span class="story-hint-touch">Tap to continue · hold to pause</span>
+          <span class="story-hint-touch">Tap left or right to navigate · Hold to pause</span>
           <span class="story-hint-keys">← → to navigate · Space to pause</span>
         </p>
       </div>`;

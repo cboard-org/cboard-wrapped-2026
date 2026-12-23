@@ -31,7 +31,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./src/styles.css?v=3" />
+    <link rel="stylesheet" href="./src/styles.css?v=4" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -39,8 +39,9 @@
     <!-- AAC Utterance-Strip Inspired Sticky Navigation -->
     <header class="utterance-header" id="top">
       <div class="utterance-inner">
-        <a class="brand-lockup" href="#top" aria-label="Cboard Wrapped 2026 home" data-header-title>
-          <span class="brand-title" aria-hidden="true">Cboard Wrapped <span class="brand-year">2026</span></span>
+        <a class="brand-lockup" href="#top" aria-label="Cboard Wrapped 2026 home">
+          <img class="logo-light" src="./assets/logo-violet.svg" alt="" width="122" height="29" />
+          <img class="logo-dark" src="./assets/logo-white.svg" alt="" width="122" height="29" />
         </a>
 
         <nav class="chapter-nav" aria-label="Story chapters">
@@ -78,7 +79,7 @@
               <h1 id="hero-heading" class="hero-title">
                 Cboard Wrapped <span class="hero-year">2026</span>
               </h1>
-              <p class="hero-lead">Cboard is an open-source app that helps people communicate with symbols and text-to-speech. Here’s what its contributors did in 2026.</p>
+              <p class="hero-lead">Cboard is an open-source app that turns symbols and text into speech.</p>
               <ul class="hero-stats" id="hero-stats" aria-label="2026 at a glance" aria-busy="true">
                 <li><span class="hero-stat-num" data-stat="uniqueHumanContributors">&nbsp;</span> <span class="hero-stat-label">contributors</span></li>
                 <li><span class="hero-stat-num" data-stat="humanPrsMerged">&nbsp;</span> <span class="hero-stat-label">PRs merged</span></li>
@@ -87,20 +88,21 @@
               </ul>
 
               <div class="hero-cta-row">
-                <button type="button" class="btn btn--primary btn-play" data-play-story>Play our 2026 story</button>
+                <button type="button" class="btn btn--primary btn-play" data-play-story>Play our story</button>
                 <a href="#personal" class="btn btn--ghost-light">Find your recap</a>
               </div>
             </div>
-            <figure class="hero-board">
-              <picture>
-                <source media="(max-width: 600px)" srcset="./assets/board-small.webp" width="780" height="648" />
-                <img
-                  src="./assets/board.webp"
-                  width="1520"
-                  height="1040"
-                  alt="A Cboard board with symbols for yes, no, food, people and more. The phrase at the top reads “I want to cycle”."
-                />
-              </picture>
+            <figure class="hero-tiles" aria-label="Cboard symbols">
+              <svg class="tile-flourish" viewBox="0 0 520 440" fill="none" aria-hidden="true">
+                <path d="M102 97C-36 203 6 375 179 388S534 261 486 113C467 57 384 8 284 33" stroke="#b6a0ff" stroke-width="2" stroke-dasharray="6 10" stroke-linecap="round"/>
+                <path d="M45 204Q45 231 21 231Q45 231 45 258Q45 231 69 231Q45 231 45 204M486 335Q486 361 464 361Q486 361 486 387Q486 361 508 361Q486 361 486 335" fill="#fff176"/>
+                <path d="M242 0Q242 20 224 20Q242 20 242 40Q242 20 260 20Q242 20 242 0M489 216Q489 234 473 234Q489 234 489 252Q489 234 505 234Q489 234 489 216" fill="#fff"/>
+                <path d="m21 77 24 12M42 35l15 23M460 51l21-20M476 76l29-6M221 418l-15 17M246 414l9 21" stroke="#b9f0c5" stroke-width="6" stroke-linecap="round"/>
+              </svg>
+              <span class="symbol-tile"><img src="./assets/mulberry/hello.svg" alt="" />hello</span>
+              <span class="symbol-tile"><img src="./assets/mulberry/music.svg" alt="" />music</span>
+              <span class="symbol-tile"><img src="./assets/mulberry/heart_shape.svg" alt="" />love</span>
+              <span class="symbol-tile"><img src="./assets/mulberry/celebration.svg" alt="" />celebrate</span>
             </figure>
           </div>
         </div>
@@ -121,14 +123,12 @@
 
       <section id="trivia" class="chapter" aria-labelledby="trivia-heading">
         <div class="container">
-          <div class="quiz-header-row">
-            <div>
-              <h2 id="trivia-heading">Take a guess</h2>
-              <p class="viz-subtitle">Four questions. A few surprises.</p>
-            </div>
-            <span class="quiz-score-pill" id="quiz-score" aria-live="polite">0 of 4 answered</span>
+          <div>
+            <h2 id="trivia-heading">Take a guess</h2>
+            <p id="quiz-score" aria-live="polite"></p>
+            <progress id="quiz-progress" aria-label="Questions answered" value="0"></progress>
           </div>
-          <div class="quiz-grid" id="quiz-grid"></div>
+          <div id="quiz-grid"></div>
         </div>
       </section>
 
@@ -145,9 +145,9 @@
       <section id="rhythm" class="chapter" aria-labelledby="rhythm-heading">
         <div class="container">
           <div class="viz-card-header">
-            <div>
+            <div class="monthly-summary">
               <h2 id="rhythm-heading">The year in numbers</h2>
-              <p class="viz-subtitle" id="monthly-chart-subtitle"></p>
+              <p class="viz-subtitle" id="monthly-chart-subtitle" aria-live="polite"></p>
             </div>
             <div class="segmented-control" role="group" aria-label="Select monthly metric" id="monthly-metric-tabs">
               <button type="button" class="seg-btn is-active" data-metric="activeHumans" aria-pressed="true">Active people</button>
@@ -159,12 +159,12 @@
           <div class="monthly-chart-wrap" id="monthly-chart-wrap"></div>
           <p class="chart-footnote" id="monthly-chart-footnote"></p>
 
-          <details class="a11y-table-disclosure">
+          <details class="a11y-table-disclosure" id="monthly-data">
             <summary>Monthly data and releases</summary>
             <div class="releases-rail" id="releases-rail"></div>
             <div class="table-scroll" id="monthly-data-table"></div>
           </details>
-          <details class="a11y-table-disclosure">
+          <details class="a11y-table-disclosure" id="activity-calendar">
             <summary>Community activity calendar</summary>
             <div class="viz-card-header">
               <p class="viz-subtitle" id="calendar-help">Use ↑ and ↓ to move by day, ← and → to move by week.</p>
@@ -219,9 +219,17 @@
             <div class="core-team-grid" id="core-team-grid"></div>
           </div>
           <div class="first-pr-showcase">
-            <h3>First-time PR contributors (<span id="first-pr-count"></span>)</h3>
-            <p class="viz-subtitle first-pr-lead" id="first-pr-lead"></p>
-            <div class="first-pr-grid" id="first-pr-grid"></div>
+            <div class="newcomer-banner">
+              <div>
+                <h3><span id="first-pr-count"></span> first-time PR contributors</h3>
+                <p id="first-pr-lead"></p>
+              </div>
+              <div class="newcomer-mosaic" id="newcomer-mosaic"></div>
+            </div>
+            <details class="a11y-table-disclosure" id="first-pull-requests">
+              <summary>First merged pull requests</summary>
+              <div class="first-pr-grid" id="first-pr-grid"></div>
+            </details>
           </div>
 
           <details class="a11y-table-disclosure" id="contributor-wall-section">
@@ -247,10 +255,7 @@
 
       <section id="personal" class="chapter chapter--tinted" aria-labelledby="personal-heading">
         <div class="container">
-          <div class="chapter-header">
-            <h2 id="personal-heading">Find your 2026 recap</h2>
-            <p class="viz-subtitle personal-lead">Contributed to Cboard on GitHub this year? Find your personal recap.</p>
-          </div>
+          <h2 id="personal-heading">Find your 2026 recap</h2>
           <div class="picker-field">
             <label for="contributor-search" class="sr-only">Search by GitHub username</label>
             <div class="combo">
@@ -280,11 +285,6 @@
         </div>
       </section>
 
-
-
-
-
-
       <section class="anniversary-band" aria-labelledby="anniversary-heading">
         <div class="container anniversary-inner">
           <p class="anniversary-date"><time datetime="2027-02-10">February 10, 2027</time></p>
@@ -307,6 +307,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./src/app.js?v=3"></script>
+    <script type="module" src="./src/app.js?v=4"></script>
   </body>
 </html>
