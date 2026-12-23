@@ -4,7 +4,7 @@
  */
 
 import { escapeHtml } from './charts.js';
-import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js';
+import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js?v=6';
 
 export function recapLink(login, className = '') {
   const name = escapeHtml(login);
@@ -38,6 +38,7 @@ export function attachAvatarFallbacks(root) {
 }
 
 function summarizeRoleLine(c) {
+  if (c.recap?.highlight.summary) return c.recap.highlight.summary;
   const parts = [];
   if (c.prsMergedCount > 0) parts.push(`${c.prsMergedCount} merged PR${c.prsMergedCount === 1 ? '' : 's'}`);
   else if (c.prsOpenedCount > 0) parts.push(`${c.prsOpenedCount} PR${c.prsOpenedCount === 1 ? '' : 's'} opened`);
@@ -73,11 +74,7 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
 
   // First-time PR contributors
   const firsts = data.recognition.firstEverMergedPrClass;
-  const wave = data.greatestHits.find((h) => h.id === 'newcomer-wave');
   document.getElementById('first-pr-count').textContent = firsts.length;
-  document.getElementById('first-pr-lead').textContent = wave?.newcomers
-    ? `${wave.newcomers} of those first pull requests merged in just ${wave.days} days in December.`
-    : '';
 
   const mosaic = document.getElementById('newcomer-mosaic');
   mosaic.innerHTML = firsts.map(({ login, avatarUrl }) => `
@@ -129,7 +126,7 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
     prs: (c) => c.prsOpenedCount > 0 || c.prsMergedCount > 0,
     review: (c) => c.roles.includes('review'),
     issues: (c) => c.issuesOpenedCount > 0,
-    translations: (c) => c.issue89Comments > 0 || c.topAreas.includes('Internationalization & Languages'),
+    translations: (c) => c.recap?.role.name === 'Translator' || c.issue89Comments > 0 || c.topAreas.includes('Internationalization & Languages'),
     comments: (c) => c.issueComments + c.prComments + c.reviewComments + c.discussionsCount > 0
   };
   filterBar.querySelectorAll('button[data-filter]').forEach((b) => {
@@ -193,8 +190,6 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
   attachAvatarFallbacks(firstPrGrid);
 }
 
-const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
 /** PR and issue numbers the rest of the page already celebrates, most user-facing first. */
 function featuredNumbers(data) {
   const nums = [];
@@ -229,13 +224,10 @@ function pickRole(c) {
 
 /** Plain-language facts for one person's recap. No rankings: every contribution counts the same. */
 export function contributorInsights(c, data) {
-  const monthIdx = c.mostActiveMonth ? Number(c.mostActiveMonth.slice(5, 7)) - 1 : -1;
-  const busiestMonth = MONTH_NAMES[monthIdx] || null;
-  // The “First merged PR” badge already covers a single merge.
-  const stats = personalStats(c).filter((stat) => !c.isFirstEverMergedPr || Number(stat.num) > 1);
+  const stats = personalStats(c);
 
   if (c.recap) {
-    return { role: c.recap.role, busiestMonth, stats, focus: c.recap.focus, highlight: c.recap.highlight };
+    return { role: c.recap.role, stats, highlight: c.recap.highlight };
   }
 
   const featured = featuredNumbers(data);
@@ -245,7 +237,7 @@ export function contributorInsights(c, data) {
     .sort((a, b) => a.at - b.at);
   const highlight = ranked.length ? ranked[0].h : c.highlights[0] || null;
 
-  return { role: pickRole(c), busiestMonth, stats, focus: null, highlight };
+  return { role: pickRole(c), stats, highlight };
 }
 
 export function initPersonalWrapped(data, { onPlayStory } = {}) {
@@ -266,9 +258,9 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
   // ----- Combobox -----
   const GOOD_FIRST_ISSUES =
     'https://github.com/cboard-org/cboard/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22';
-  const suggestions = data.recognition.firstEverMergedPrClass
-    .slice(0, 6)
-    .map((s) => byLogin.get(s.login))
+  // Show several ways to take part, including proofreading and testing.
+  const suggestions = ['eturino', 'mrCabez', 'rafinskipg', 'hectoritr', 'Yosr-Bejaoui', 'devbasilmartin']
+    .map((login) => byLogin.get(login))
     .filter(Boolean);
   const normalize = (v) => v.trim().replace(/^@/, '').toLowerCase();
   let matches = [];
@@ -312,10 +304,10 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
   const renderList = () => {
     const q = normalize(inputEl.value);
     if (!q) {
-      // Empty box: offer this year's first-PR class as a starting point.
+      // Empty box: offer the same recaps as the suggestions below.
       matches = suggestions;
       openList(
-        `<li class="combo-heading" role="presentation">First merged PRs this year</li>${matches.map(optionHtml).join('')}`,
+        `<li class="combo-heading" role="presentation">Meet a contributor</li>${matches.map(optionHtml).join('')}`,
         `${matches.length} suggestions. Use the up and down arrows to choose.`,
         -1
       );
@@ -327,7 +319,7 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
     if (matches.length === 0) {
       openList(
         `<li class="combo-empty" role="presentation">No 2026 contributor matches “${escapeHtml(q)}”.<br />
-          <a href="${GOOD_FIRST_ISSUES}" target="_blank" rel="noopener noreferrer">Join us next year: browse good first issues ↗</a></li>`,
+          <a href="${GOOD_FIRST_ISSUES}" target="_blank" rel="noopener noreferrer">Browse good first issues ↗</a></li>`,
         'No matches.',
         -1
       );
@@ -411,8 +403,8 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
     hostEl.innerHTML = `
       <div class="personal-empty">
         ${missingLogin ? `<p class="personal-empty-notice">There’s no 2026 recap for @${escapeHtml(missingLogin)}.</p>` : ''}
-        <h3 class="personal-empty-title" id="newcomer-heading">Explore a newcomer’s story</h3>
-        <ul class="personal-suggestions" aria-labelledby="newcomer-heading">
+        <h3 class="personal-empty-title" id="suggestion-heading">Meet a contributor</h3>
+        <ul class="personal-suggestions" aria-labelledby="suggestion-heading">
           ${suggestions
             .map(
               (s) => `<li><button type="button" class="personal-suggestion" data-suggest="${escapeHtml(s.login)}">
@@ -425,7 +417,7 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
       </div>
     `;
     hostEl.querySelectorAll('[data-suggest]').forEach((b) =>
-      b.addEventListener('click', () => renderRecap(b.dataset.suggest))
+      b.addEventListener('click', () => renderRecap(b.dataset.suggest, true))
     );
     attachAvatarFallbacks(hostEl);
   };
@@ -446,11 +438,11 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
     const kindLabel = {
       pr_merged: 'Merged PR',
       pr_open: 'Open PR',
-      pr_closed: 'PR',
+      pr_closed: 'Proposal',
       issue: 'Issue',
-      comment: 'Comment',
+      comment: 'Comment on',
       discussion: 'Discussion',
-      translation: 'Translations'
+      translation: 'Translation on'
     };
     const highlightLabel = highlight && `${kindLabel[highlight.kind] || 'Contribution'} #${highlight.number}`;
     const highlightTitle = highlight && `${highlightLabel} — ${highlight.summary || highlight.title}`;
@@ -476,15 +468,15 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
         <div class="personal-highlight">
           ${highlight
             ? `<a href="${escapeHtml(highlight.url)}" aria-label="${escapeHtml(highlightTitle)}" target="_blank" rel="noopener noreferrer">
-                 ${escapeHtml(stats.length || !c.recap ? highlightTitle : highlightLabel)} ↗
+                 ${escapeHtml(!c.recap ? highlightTitle : highlightLabel)} ↗
                </a>
                <time datetime="${escapeHtml(highlight.date)}">${longDate(highlight.date)}</time>${highlight.availability ? `
                <span class="pr-availability">${escapeHtml(highlight.availability)}</span>` : ''}`
             : escapeHtml(c.firstEventDesc || 'Participated in cboard-org/cboard discussions in 2026.')}
         </div>
         <div class="personal-actions">
-          ${onPlayStory ? '<button type="button" class="btn btn--primary btn-play" id="play-personal-story">Play your story</button>' : ''}
-          <button type="button" class="btn ${onPlayStory ? 'btn--secondary' : 'btn--primary'}" id="download-personal-png">Download your card</button>
+          ${onPlayStory ? '<button type="button" class="btn btn--primary btn-play" id="play-personal-story">Play story</button>' : ''}
+          <button type="button" class="btn ${onPlayStory ? 'btn--secondary' : 'btn--primary'}" id="download-personal-png">Download card</button>
           <button type="button" class="btn btn--secondary" id="copy-personal-link">Copy link</button>
         </div>
         <p class="share-feedback" id="personal-feedback" aria-live="polite"></p>
@@ -516,7 +508,7 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
     if (scrollIntoView) {
       const section = document.getElementById('personal');
       section?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      inputEl.focus({ preventScroll: true });
+      hostEl.querySelector('h3 a')?.focus({ preventScroll: true });
     }
   }
 

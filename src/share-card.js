@@ -80,7 +80,7 @@ function wrapText(ctx, text, maxWidth) {
 }
 
 /**
- * The 1200×630 link-preview image (assets/og-card.png). Mirrors the page hero:
+ * The 1200×630 link-preview image (assets/og-card.png) includes the
  * title, the four headline stats as plain text, and the three impact-card titles.
  */
 export function renderLinkPreviewCard(canvas, data) {
@@ -139,9 +139,8 @@ export function renderLinkPreviewCard(canvas, data) {
 }
 
 /**
- * Numbers for the personal recap, card and story. A stat earns its place by saying something
- * the words don't: a merged PR always counts, other counts of 1 are left to the words, comments only count
- * when they are someone's whole contribution, and nothing is ranked or compared.
+ * Keep the same supporting figures on the recap, story and card.
+ * A first merge already has a badge. A comment is better represented by what it said.
  */
 export function personalStats(contributor) {
   // Hand-picked impact numbers (scripts/recap-curated.mjs).
@@ -153,12 +152,10 @@ export function personalStats(contributor) {
     if (n >= min) stats.push({ num: String(n), label: pl(n, one, many) });
   };
   // PRs opened only when none were merged, so the card never reads as an acceptance rate.
-  if (contributor.prsMergedCount > 0) add(contributor.prsMergedCount, 'PR merged', 'PRs merged', 1);
+  if (contributor.prsMergedCount > 0) add(contributor.prsMergedCount, 'PR merged', 'PRs merged', contributor.isFirstEverMergedPr ? 2 : 1);
   else add(contributor.prsOpenedCount, 'PR opened', 'PRs opened');
   add(contributor.reviewsSubmitted, 'Code review', 'Code reviews');
   add(contributor.issuesOpenedCount, 'Issue reported', 'Issues reported');
-  const other = contributor.prsOpenedCount + contributor.reviewsSubmitted + contributor.issuesOpenedCount + contributor.issue89Comments;
-  if (other === 0) add(contributor.issueComments + contributor.prComments + contributor.reviewComments, 'Comment', 'Comments');
   return stats.slice(0, 4);
 }
 

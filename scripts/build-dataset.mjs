@@ -1114,7 +1114,8 @@ const PR_SUMMARIES = {
   2583: 'A language dialog that works with keyboards and screen readers',
   2602: 'More reliable ARASAAC symbol imports',
   2603: 'Smoother keyboard navigation in fixed grids',
-  2619: 'Security updates for dependencies'
+  2619: 'Security updates for dependencies',
+  2718: 'Language settings explain when no voices are available'
 };
 
 function withPrSummary(item) {
@@ -1125,24 +1126,28 @@ function withPrSummary(item) {
 
 // Highlighted PRs merged to master after release/1.43 branched, so 1.43 does not include them.
 // Checked by commit ancestry against qa-v1.43.0-rc.7. Remove each one once a release ships it.
-const MERGED_AFTER_1_43 = new Set([2388, 2451, 2472, 2600, 2698, 2710, 2723, 2727, 2729, 2733, 2734, 2756, 2757]);
+const MERGED_AFTER_1_43 = new Set([2388, 2451, 2472, 2600, 2698, 2710, 2718, 2723, 2727, 2729, 2733, 2734, 2756, 2757]);
 
 /** Hand-picked recap (scripts/recap-curated.mjs), with the highlight's title, URL and date taken from GitHub data. */
 function buildCuratedRecap(raw) {
   const { login } = raw;
   const entry = RECAP_CURATED[login];
   if (!entry) return null;
-  const { number, kind: named = 'pr_merged' } = entry.highlight;
+  const { number, commentId, kind: named = 'pr_merged' } = entry.highlight;
   const isPr = named === 'pr_merged' || named === 'pr';
-  const item = (isPr ? prDeepMap : issueDeepMap).get(number);
+  const item = (prNumberSet.has(number) ? prDeepMap : issueDeepMap).get(number);
   // A 'pr' that has since been merged needs a new line: the current one says it was only proposed.
   if (!item || (isPr && (named === 'pr_merged') !== Boolean(item.mergedAt))) {
     throw new Error(`Curated highlight #${number} for ${login} is not a ${named}`);
   }
   const kind = named === 'pr' ? (item.state === 'OPEN' ? 'pr_open' : 'pr_closed') : named;
-  // Commenters and translators joined threads that others started, so the thread's own date would mislead.
   const joined = kind === 'translation' || kind === 'comment';
-  const date = kind === 'pr_merged' ? item.mergedAt : joined ? raw.firstEventAt : item.createdAt;
+  // A participant may have joined another thread months before this contribution.
+  const comment = joined && bulkComments.issueComments.find((c) =>
+    c.number === number && c.authorLogin === login && inWin(c.createdAt) && (!commentId || c.id === commentId)
+  );
+  if (joined && !comment) throw new Error(`No public comment by ${login} on #${number}`);
+  const date = kind === 'pr_merged' ? item.mergedAt : joined ? comment.createdAt : item.createdAt;
   if (entry.stats && entry.stats.length > 4) throw new Error(`Curated recap for ${login} has more than 4 stats`);
   return {
     role: entry.role,
@@ -1154,10 +1159,22 @@ function buildCuratedRecap(raw) {
       title: item.title,
       summary: entry.highlight.summary,
       date: toUtcDay(date),
-      url: item.url,
+      url: joined ? comment.htmlUrl : item.url,
       ...(kind === 'pr_merged' && MERGED_AFTER_1_43.has(number) ? { availability: 'Merged, coming after 1.43' } : {})
     }
   };
+}
+
+// A personal highlight can be a later change. The first-PR list follows merge time.
+function firstMergedPr(c) {
+  const first = c.prsMergedNumbers.map((n) => prDeepMap.get(n))
+    .sort((a, b) => Date.parse(a.mergedAt) - Date.parse(b.mergedAt))[0];
+  if (first.number === c.recap?.highlight.number) return c.recap.highlight;
+  return withPrSummary({
+    kind: 'pr_merged', number: first.number, title: first.title,
+    date: toUtcDay(first.mergedAt), url: first.url,
+    ...(MERGED_AFTER_1_43.has(first.number) ? { availability: 'Merged, coming after 1.43' } : {})
+  });
 }
 
 function summarizeEventDesc(desc) {
@@ -1257,7 +1274,7 @@ const multiRoleContributorsCount = contributorsList.filter((c) => {
 // ============================================================================
 const pr2159 = prDeepMap.get(2159);
 const pr2581 = prDeepMap.get(2581);
-const pr2244 = prDeepMap.get(2244);
+const iss2243 = issueDeepMap.get(2243);
 const pr2355 = prDeepMap.get(2355);
 const iss89 = issueDeepMap.get(89);
 
@@ -1293,42 +1310,20 @@ const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seve
   'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five', 'twenty-six', 'twenty-seven', 'twenty-eight', 'twenty-nine', 'thirty'];
 const capWord = (n) => { const w = numberWords[n] || String(n); return w[0].toUpperCase() + w.slice(1); };
 
-const repeatAuthors = firstEverMergedPrClass.filter((c) => c.prsMergedCount > 1);
-const repeatMerges = repeatAuthors.reduce((total, c) => total + c.prsMergedCount, 0);
-
-// Busiest-day quiz fact; the rest of the page does not show it.
-const quizBusiestDay = busiestDay;
-// Count by each newcomer's earliest merged PR, not their recap highlight (which may be a later PR).
-const quizBusiestDayNewcomers = firstEverMergedPrClass.filter((c) => {
-  const firstMerge = humanPrsMerged
-    .filter((p) => p.author.login === c.login)
-    .map((p) => p.mergedAt)
-    .sort()[0];
-  return firstMerge && toUtcDay(firstMerge) === quizBusiestDay.date;
-}).length;
-// The answer names who did most of that day's work, so the total doesn't read as a crowd.
-const quizBusiestDayTop = (() => {
-  const count = (logins) => {
-    const by = new Map();
-    logins.forEach((l) => by.set(l, (by.get(l) || 0) + 1));
-    return [...by.entries()].sort((a, b) => b[1] - a[1])[0];
-  };
-  const [committer, commits] = count(humanCommits.filter((c) => toUtcDay(c.committerDateUtc) === quizBusiestDay.date).map((c) => c.authorLogin));
-  const [opener, prs] = count(humanPrsOpened.filter((p) => toUtcDay(p.createdAt) === quizBusiestDay.date).map((p) => p.author.login));
-  if (committer !== opener || commits * 2 <= quizBusiestDay.commits || prs * 2 <= quizBusiestDay.prs) {
-    throw new Error(`Quiz q2 copy assumes one person made most commits and PRs that day; got ${committer} (${commits}) and ${opener} (${prs})`);
-  }
-  return committer;
-})();
-if (!quizBusiestDay.date.startsWith('2026-12') || quizBusiestDayNewcomers < 2) {
-  throw new Error(`Quiz q2 copy assumes a December busiest day with newcomers; got ${quizBusiestDay.date} (${quizBusiestDayNewcomers})`);
-}
-
 // Languages volunteers took on in the 2017 thread (#89) during 2026, in the order they joined.
-const proofreadLanguages = ['Japanese', 'Hungarian', 'Arabic', 'Brazilian Portuguese', 'Italian', 'Spanish', 'Indonesian'];
-const proofreaders = contributorsList.filter((c) => c.issue89Comments > 0 && !c.isCoreMaintainer);
-if (proofreaders.length !== proofreadLanguages.length) {
-  throw new Error(`Translation copy assumes one volunteer per language; got ${proofreaders.map((c) => c.login).join(', ')}`);
+const proofreaders = {
+  'tasu-tasuku': 'Japanese',
+  MrC8559: 'Hungarian',
+  Basheer009: 'Arabic',
+  Nickalverst: 'Brazilian Portuguese',
+  mrCabez: 'Italian',
+  alarizpe: 'Spanish',
+  ahmadfadhil621: 'Indonesian'
+};
+const proofreadLanguages = Object.values(proofreaders);
+const volunteers = contributorsList.filter((c) => c.issue89Comments > 0 && !c.isCoreMaintainer);
+if (volunteers.length !== proofreadLanguages.length || volunteers.some((c) => !Object.hasOwn(proofreaders, c.login))) {
+  throw new Error(`Recheck translation credits for #89: ${volunteers.map((c) => c.login).join(', ')}`);
 }
 
 const greatestHits = [
@@ -1357,9 +1352,9 @@ const greatestHits = [
     statLabel: '',
     title: 'From requesting a feature to building it',
     description:
-      'Just 68 seconds after reporting that tiles went blank offline, @eturino opened a pull request to fix it. @RodriSanchez1 helped bring the fix to Cboard.',
-    url: pr2244.url,
-    primaryLabel: 'See how it was built',
+      '@eturino asked for pictures from Global Symbols to work offline. Then they teamed up with @RodriSanchez1 to make it happen.',
+    url: iss2243.url,
+    primaryLabel: 'Read the request',
     accent: 'sky'
   },
   {
@@ -1370,11 +1365,12 @@ const greatestHits = [
     statLabel: '',
     title: 'Volunteers proofreading translations',
     description:
-      `${capWord(proofreaders.length)} volunteers answered a 2017 call for proofreaders. @alarizpe asked whether Cboard should use “tú” or “usted” in Spanish.`,
+      `${capWord(volunteers.length)} volunteers joined a 2017 translation thread to proofread ${proofreadLanguages.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
     languages: proofreadLanguages,
     url: iss89.url,
     primaryLabel: 'Read the thread',
-    accent: 'green'
+    accent: 'green',
+    proofreaders
   },
   {
     id: 'small-but-mighty',
@@ -1384,9 +1380,9 @@ const greatestHits = [
     statLabel: '',
     title: 'Meeting Google Play’s photo policy',
     description:
-      'Android’s photo picker already let you choose a picture. @martinbedouret removed the request for access to your whole photo library.',
+      'Android’s photo picker lets you choose which pictures to share. @martinbedouret removed the extra permission Cboard no longer needed.',
     url: pr2355.url,
-    primaryLabel: 'See the change',
+    primaryLabel: 'See the one-line change',
     accent: 'coral'
   },
   {
@@ -1520,7 +1516,7 @@ const dataset = {
       category: 'Assistive Access',
       title: 'Blink to speak',
       benefit:
-        'Blink when Cboard highlights the symbol you want. You can use a standard camera on the web or Android.',
+        'As Cboard highlights each symbol, you can blink to select the one you want. It works with a standard camera on the web and Android.',
       contributors: ['martinbedouret'],
       links: [
         { label: 'PR #2330', url: 'https://github.com/cboard-org/cboard/pull/2330' },
@@ -1534,7 +1530,7 @@ const dataset = {
       category: 'Storage & Offline',
       title: 'Symbols that work offline',
       benefit:
-        'Pictures from Global Symbols stay on your device once they load, so you can keep using your board without a connection.',
+        'Once pictures from Global Symbols load on your board, you can keep using them offline.',
       contributors: ['eturino', 'RodriSanchez1', 'MikeFTV', 'shayc'],
       links: [
         { label: 'PR #2102', url: 'https://github.com/cboard-org/cboard/pull/2102' },
@@ -1548,7 +1544,7 @@ const dataset = {
       category: 'Board Sync',
       title: 'Your boards across devices',
       benefit:
-        'Sign in to edit a board on one device and pick up on another. The sync icon shows when changes are pending.',
+        'When you’re signed in, you can edit a board on one device and pick up where you left off on another.',
       contributors: ['RodriSanchez1', 'magush27', 'tomivm', 'Subhadip-Paul2006'],
       links: [
         { label: 'PR #2114', url: 'https://github.com/cboard-org/cboard/pull/2114' },
@@ -1669,58 +1665,58 @@ const dataset = {
     quiz: [
       {
         id: 'q1',
-        question: 'Which symbol library joined Cboard this year?',
+        question: 'You type “Let’s go outside.” What did one contributor suggest Cboard could show you?',
         options: [
-          { id: 'a', label: 'Mulberry' },
-          { id: 'b', label: 'Cboard Symbols' },
-          { id: 'c', label: 'ARASAAC' },
-          { id: 'd', label: 'Global Symbols' }
+          { id: 'a', label: 'A weather forecast' },
+          { id: 'b', label: 'Pictures to match your words' },
+          { id: 'c', label: 'A translation of your message' },
+          { id: 'd', label: 'A list of outdoor games' }
         ],
         correctId: 'b',
-        explanation: 'In April, @tomivm added Cboard Symbols, giving people a fourth library to search.',
-        linkLabel: 'See the new library',
-        linkUrl: 'https://github.com/cboard-org/cboard/pull/2147'
+        explanation: '@lightcoloror proposed turning typed replies into pictures. You could choose the symbols that best say what you mean.',
+        linkLabel: 'Read the idea',
+        linkUrl: 'https://github.com/cboard-org/cboard/issues/2194'
       },
       {
         id: 'q2',
-        question: 'How many GitHub events did Cboard record on its busiest day?',
+        question: 'Which word sparked a conversation about how friendly Cboard should sound in Spanish?',
         options: [
-          { id: 'a', label: '30' },
-          { id: 'b', label: '60' },
-          { id: 'c', label: String(quizBusiestDay.total) },
-          { id: 'd', label: '300' }
+          { id: 'a', label: 'Hello' },
+          { id: 'b', label: 'Please' },
+          { id: 'c', label: 'Thanks' },
+          { id: 'd', label: 'You' }
         ],
-        correctId: 'c',
-        explanation: `On ${fmtDay(quizBusiestDay.date).replace(/^Dec /, 'December ')}, @${quizBusiestDayTop} made most of the day’s ${quizBusiestDay.commits} commits and opened most of its ${quizBusiestDay.prs} PRs. ${capWord(quizBusiestDayNewcomers)} people got their first PR merged that day.`,
-        linkLabel: 'See the activity calendar',
-        linkUrl: '#activity-calendar'
+        correctId: 'd',
+        explanation: '@alarizpe asked whether to use “tú” or “usted.” Both mean “you.” @shayc suggested “tú” for a friendlier tone.',
+        linkLabel: 'Read the conversation',
+        linkUrl: 'https://github.com/cboard-org/cboard/issues/89#issuecomment-7776430254'
       },
       {
         id: 'q3',
-        question: 'Which month had three Cboard releases?',
+        question: 'A volunteer proofreading Arabic also moved something from right to left. What was it?',
         options: [
-          { id: 'a', label: 'June' },
-          { id: 'b', label: 'July' },
-          { id: 'c', label: 'August' },
-          { id: 'd', label: 'September' }
+          { id: 'a', label: 'The little × on a picture' },
+          { id: 'b', label: 'The search bar' },
+          { id: 'c', label: 'The volume slider' },
+          { id: 'd', label: 'The settings menu' }
         ],
-        correctId: 'b',
-        explanation: 'The team shipped versions 1.40.1, 1.40.2 and 1.40.3 between July 12 and July 30.',
-        linkLabel: 'See all releases',
-        linkUrl: '#monthly-data'
+        correctId: 'a',
+        explanation: '@Basheer009 moved the × to the left corner in right-to-left languages like Arabic and Hebrew. That makes it clearer which picture it removes.',
+        linkLabel: 'See the before and after',
+        linkUrl: 'https://github.com/cboard-org/cboard/pull/2388'
       },
       {
         id: 'q4',
-        question: 'How many first-time contributors got a second pull request merged this year?',
+        question: 'How many people had their first Cboard pull request merged in 2026?',
         options: [
-          { id: 'a', label: '2 people' },
-          { id: 'b', label: `${repeatAuthors.length} people` },
-          { id: 'c', label: '11 people' },
-          { id: 'd', label: '18 people' }
+          { id: 'a', label: '3 people' },
+          { id: 'b', label: '9 people' },
+          { id: 'c', label: `${firstEverMergedPrClass.length} people` },
+          { id: 'd', label: '40 people' }
         ],
-        correctId: 'b',
-        explanation: `Together, these ${repeatAuthors.length} contributors had ${repeatMerges} pull requests merged.`,
-        linkLabel: 'See their first pull requests',
+        correctId: 'c',
+        explanation: `${capWord(waveAuthors.length)} of them had a PR merged between ${fmtDay(waveFirstDay).replace(/^Dec /, 'December ')} and ${fmtDay(waveLastDay).replace(/^Dec /, '')}.`,
+        linkLabel: 'See the first merged PRs',
         linkUrl: '#first-pull-requests'
       }
     ]
@@ -1731,7 +1727,7 @@ const dataset = {
       avatarUrl: c.avatarUrl,
       url: c.url,
       prsMergedCount: c.prsMergedCount,
-      firstMergedPr: c.recap?.highlight || c.highlights.find((h) => h.kind === 'pr_merged') || c.highlights[0] || null
+      firstMergedPr: firstMergedPr(c)
     }))
   },
   chaoss,

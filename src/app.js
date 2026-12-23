@@ -5,8 +5,8 @@
 
 import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js';
 // Raise ?v= here, in story.js and in index.html together, so a cached file never meets a newer one.
-import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=4';
-import { initStoryMode } from './story.js?v=4';
+import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=6';
+import { initStoryMode } from './story.js?v=6';
 
 function fmt(n) {
   return Number(n).toLocaleString('en-US');
@@ -80,12 +80,6 @@ function initScrollSpy() {
   updateActive();
 }
 
-function renderHero({ headline }) {
-  const list = document.getElementById('hero-stats');
-  list.querySelectorAll('[data-stat]').forEach((el) => { el.textContent = fmt(headline[el.dataset.stat]); });
-  list.removeAttribute('aria-busy');
-}
-
 function renderRhythm(data) {
   const r = data.rhythm;
 
@@ -103,12 +97,14 @@ function renderRhythm(data) {
     : 'Dots mark releases';
 
   const { humanPrsMerged, humanReviews, uniqueReviewers, newStars } = data.headline;
+  document.getElementById('year-summary').textContent =
+    `${fmt(humanPrsMerged)} pull requests merged · ${fmt(data.headline.issuesResolvedBy2026Work)} issues resolved`;
   const lastQuarter = r.monthly.slice(9).reduce((sum, m) => sum + m.prsMerged, 0);
   const starPeak = r.peakMonthByStars;
   const starMonth = new Date(`${starPeak.month}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
   const takeaways = {
     activeHumans: `${fmt(r.monthly[0].activeHumans)} people contributed in January and ${fmt(r.monthly[11].activeHumans)} in December.`,
-    prsMerged: `${Math.round(100 * lastQuarter / humanPrsMerged)}% of merges happened in the final quarter.`,
+    prsMerged: `${fmt(lastQuarter)} of ${fmt(humanPrsMerged)} pull requests merged from October to December.`,
     reviews: `${fmt(uniqueReviewers)} people submitted ${fmt(humanReviews)} code reviews.`,
     stars: `${fmt(starPeak.count)} of ${fmt(newStars)} new GitHub stars came in ${starMonth}.`
   };
@@ -267,41 +263,6 @@ function renderInvisibleWork(data) {
   `;
 }
 
-/** "6 newcomers" → a large number and a smaller word; other stats stay as one phrase. */
-function splitStat(stat) {
-  const m = /^(\d[\d,]*)\s+(.+)$/.exec(stat || '');
-  if (!m) return escapeHtml(stat);
-  return `<span class="hit-stat-num">${escapeHtml(m[1])}</span> <span class="hit-stat-word">${escapeHtml(m[2])}</span>`;
-}
-
-function renderGreatestHits(data) {
-  const grid = document.getElementById('hits-grid');
-  const featured = new Set([
-    // The newcomer wave is told in "First-time PR contributors".
-    'community-breakthrough', 'nine-year-thread', 'small-but-mighty'
-  ]);
-  grid.innerHTML = data.greatestHits
-    .filter((hit) => featured.has(hit.id))
-    .map((hit, i) => {
-      // Each story leads with its statistic, which doubles as its heading.
-      // The featured story adds a line of supporting numbers.
-      const head = `<h3 class="hit-stat">${i === 0 ? splitStat(hit.stat) : escapeHtml(hit.stat)}</h3>
-        ${i === 0 && hit.statLabel ? `<div class="hit-stat-sub">${escapeHtml(hit.statLabel)}</div>` : ''}`;
-      const label = hit.primaryLabel || 'Open on GitHub';
-      return `
-      <article class="hit-card">
-        ${head}
-        <p>${linkMentions(hit.description)}</p>
-        <div class="artifact-links">
-          <a class="artifact-link" aria-label="${escapeHtml(label)}: ${escapeHtml(hit.title)}" href="${escapeHtml(hit.url)}" target="_blank" rel="noopener noreferrer">
-            ${escapeHtml(label)} ↗
-          </a>
-        </div>
-      </article>`;
-    })
-    .join('');
-}
-
 function renderQuiz({ trivia: { quiz } }) {
   const grid = document.getElementById('quiz-grid');
   const score = document.getElementById('quiz-score');
@@ -380,6 +341,21 @@ function renderQuiz({ trivia: { quiz } }) {
   });
 }
 
+function renderStories(data) {
+  const featured = ['community-breakthrough', 'nine-year-thread', 'small-but-mighty'];
+  document.getElementById('hits-grid').innerHTML = data.greatestHits
+    .filter((hit) => featured.includes(hit.id))
+    .map((hit) => `
+      <article class="hit-card">
+        <h3 class="hit-answer">${escapeHtml(hit.stat)}</h3>
+        <p>${linkMentions(hit.description)}</p>
+        <div class="artifact-links">
+          <a class="artifact-link" aria-label="${escapeHtml(hit.primaryLabel)} — ${escapeHtml(hit.title)}" href="${escapeHtml(hit.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(hit.primaryLabel)} ↗</a>
+        </div>
+      </article>`)
+    .join('');
+}
+
 // The page is short until its data arrives, so the browser can't restore the reader's place itself.
 const SCROLL_KEY = 'cboard-wrapped-scroll';
 
@@ -404,12 +380,12 @@ async function boot() {
     // Everything below runs before the next paint, so the page appears already filled.
     delete main.dataset.state;
 
-    renderHero(data);
+    document.getElementById('community-size').textContent = fmt(data.headline.uniqueHumanContributors) + ' people';
     renderMission(data);
-    renderGreatestHits(data);
+    renderQuiz(data);
+    renderStories(data);
     renderRhythm(data);
     renderInvisibleWork(data);
-    renderQuiz(data);
 
     let story = null;
     const selectContributor = initPersonalWrapped(data, { onPlayStory: (login) => story?.open(login) });

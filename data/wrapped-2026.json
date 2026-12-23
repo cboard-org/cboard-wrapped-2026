@@ -3701,7 +3701,7 @@
       "id": "eye-control",
       "category": "Assistive Access",
       "title": "Blink to speak",
-      "benefit": "Blink when Cboard highlights the symbol you want. You can use a standard camera on the web or Android.",
+      "benefit": "As Cboard highlights each symbol, you can blink to select the one you want. It works with a standard camera on the web and Android.",
       "contributors": [
         "martinbedouret"
       ],
@@ -3725,7 +3725,7 @@
       "id": "offline-resilience",
       "category": "Storage & Offline",
       "title": "Symbols that work offline",
-      "benefit": "Pictures from Global Symbols stay on your device once they load, so you can keep using your board without a connection.",
+      "benefit": "Once pictures from Global Symbols load on your board, you can keep using them offline.",
       "contributors": [
         "eturino",
         "RodriSanchez1",
@@ -3752,7 +3752,7 @@
       "id": "board-sync",
       "category": "Board Sync",
       "title": "Your boards across devices",
-      "benefit": "Sign in to edit a board on one device and pick up on another. The sync icon shows when changes are pending.",
+      "benefit": "When you’re signed in, you can edit a board on one device and pick up where you left off on another.",
       "contributors": [
         "RodriSanchez1",
         "magush27",
@@ -4064,9 +4064,9 @@
       "stat": "Asked for it. Then built it.",
       "statLabel": "",
       "title": "From requesting a feature to building it",
-      "description": "Just 68 seconds after reporting that tiles went blank offline, @eturino opened a pull request to fix it. @RodriSanchez1 helped bring the fix to Cboard.",
-      "url": "https://github.com/cboard-org/cboard/pull/2244",
-      "primaryLabel": "See how it was built",
+      "description": "@eturino asked for pictures from Global Symbols to work offline. Then they teamed up with @RodriSanchez1 to make it happen.",
+      "url": "https://github.com/cboard-org/cboard/issues/2243",
+      "primaryLabel": "Read the request",
       "accent": "sky"
     },
     {
@@ -4076,7 +4076,7 @@
       "stat": "9 years later",
       "statLabel": "",
       "title": "Volunteers proofreading translations",
-      "description": "Seven volunteers answered a 2017 call for proofreaders. @alarizpe asked whether Cboard should use “tú” or “usted” in Spanish.",
+      "description": "Seven volunteers joined a 2017 translation thread to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese, Italian, Spanish and Indonesian.",
       "languages": [
         "Japanese",
         "Hungarian",
@@ -4088,7 +4088,16 @@
       ],
       "url": "https://github.com/cboard-org/cboard/issues/89",
       "primaryLabel": "Read the thread",
-      "accent": "green"
+      "accent": "green",
+      "proofreaders": {
+        "tasu-tasuku": "Japanese",
+        "MrC8559": "Hungarian",
+        "Basheer009": "Arabic",
+        "Nickalverst": "Brazilian Portuguese",
+        "mrCabez": "Italian",
+        "alarizpe": "Spanish",
+        "ahmadfadhil621": "Indonesian"
+      }
     },
     {
       "id": "small-but-mighty",
@@ -4097,9 +4106,9 @@
       "stat": "−1 line",
       "statLabel": "",
       "title": "Meeting Google Play’s photo policy",
-      "description": "Android’s photo picker already let you choose a picture. @martinbedouret removed the request for access to your whole photo library.",
+      "description": "Android’s photo picker lets you choose which pictures to share. @martinbedouret removed the extra permission Cboard no longer needed.",
       "url": "https://github.com/cboard-org/cboard/pull/2355",
-      "primaryLabel": "See the change",
+      "primaryLabel": "See the one-line change",
       "accent": "coral"
     },
     {
@@ -4243,106 +4252,106 @@
     "quiz": [
       {
         "id": "q1",
-        "question": "Which symbol library joined Cboard this year?",
+        "question": "You type “Let’s go outside.” What did one contributor suggest Cboard could show you?",
         "options": [
           {
             "id": "a",
-            "label": "Mulberry"
+            "label": "A weather forecast"
           },
           {
             "id": "b",
-            "label": "Cboard Symbols"
+            "label": "Pictures to match your words"
           },
           {
             "id": "c",
-            "label": "ARASAAC"
+            "label": "A translation of your message"
           },
           {
             "id": "d",
-            "label": "Global Symbols"
+            "label": "A list of outdoor games"
           }
         ],
         "correctId": "b",
-        "explanation": "In April, @tomivm added Cboard Symbols, giving people a fourth library to search.",
-        "linkLabel": "See the new library",
-        "linkUrl": "https://github.com/cboard-org/cboard/pull/2147"
+        "explanation": "@lightcoloror proposed turning typed replies into pictures. You could choose the symbols that best say what you mean.",
+        "linkLabel": "Read the idea",
+        "linkUrl": "https://github.com/cboard-org/cboard/issues/2194"
       },
       {
         "id": "q2",
-        "question": "How many GitHub events did Cboard record on its busiest day?",
+        "question": "Which word sparked a conversation about how friendly Cboard should sound in Spanish?",
         "options": [
           {
             "id": "a",
-            "label": "30"
+            "label": "Hello"
           },
           {
             "id": "b",
-            "label": "60"
+            "label": "Please"
           },
           {
             "id": "c",
-            "label": "130"
+            "label": "Thanks"
           },
           {
             "id": "d",
-            "label": "300"
+            "label": "You"
           }
         ],
-        "correctId": "c",
-        "explanation": "On December 13, @shayc made most of the day’s 64 commits and opened most of its 35 PRs. Three people got their first PR merged that day.",
-        "linkLabel": "See the activity calendar",
-        "linkUrl": "#activity-calendar"
+        "correctId": "d",
+        "explanation": "@alarizpe asked whether to use “tú” or “usted.” Both mean “you.” @shayc suggested “tú” for a friendlier tone.",
+        "linkLabel": "Read the conversation",
+        "linkUrl": "https://github.com/cboard-org/cboard/issues/89#issuecomment-7776430254"
       },
       {
         "id": "q3",
-        "question": "Which month had three Cboard releases?",
+        "question": "A volunteer proofreading Arabic also moved something from right to left. What was it?",
         "options": [
           {
             "id": "a",
-            "label": "June"
+            "label": "The little × on a picture"
           },
           {
             "id": "b",
-            "label": "July"
+            "label": "The search bar"
           },
           {
             "id": "c",
-            "label": "August"
+            "label": "The volume slider"
           },
           {
             "id": "d",
-            "label": "September"
+            "label": "The settings menu"
           }
         ],
-        "correctId": "b",
-        "explanation": "The team shipped versions 1.40.1, 1.40.2 and 1.40.3 between July 12 and July 30.",
-        "linkLabel": "See all releases",
-        "linkUrl": "#monthly-data"
+        "correctId": "a",
+        "explanation": "@Basheer009 moved the × to the left corner in right-to-left languages like Arabic and Hebrew. That makes it clearer which picture it removes.",
+        "linkLabel": "See the before and after",
+        "linkUrl": "https://github.com/cboard-org/cboard/pull/2388"
       },
       {
         "id": "q4",
-        "question": "How many first-time contributors got a second pull request merged this year?",
+        "question": "How many people had their first Cboard pull request merged in 2026?",
         "options": [
           {
             "id": "a",
-            "label": "2 people"
+            "label": "3 people"
           },
           {
             "id": "b",
-            "label": "5 people"
+            "label": "9 people"
           },
           {
             "id": "c",
-            "label": "11 people"
+            "label": "24 people"
           },
           {
             "id": "d",
-            "label": "18 people"
+            "label": "40 people"
           }
         ],
-        "correctId": "b",
-        "explanation": "Together, these 5 contributors had 17 pull requests merged.",
-        "linkLabel": "See their first pull requests",
+        "correctId": "c",
+        "explanation": "Twenty-one of them had a PR merged between December 12 and 23.",
+        "linkLabel": "See the first merged PRs",
         "linkUrl": "#first-pull-requests"
       }
     ]
@@ -4358,7 +4367,7 @@
           "kind": "pr_merged",
           "number": 2149,
           "title": "Improve Export Page UI and implement Buttons",
-          "summary": "A clearer Export page with its own buttons",
+          "summary": "A clearer choice between one board and all boards",
           "date": "2026-04-13",
           "url": "https://github.com/cboard-org/cboard/pull/2149"
         }
@@ -4372,7 +4381,7 @@
           "kind": "pr_merged",
           "number": 2244,
           "title": "fix: cache remote symbol images on-device for offline use",
-          "summary": "Symbols stay visible offline",
+          "summary": "Global Symbols available offline",
           "date": "2026-09-11",
           "url": "https://github.com/cboard-org/cboard/pull/2244"
         }
@@ -4386,7 +4395,7 @@
           "kind": "pr_merged",
           "number": 2388,
           "title": "fix(rtl): mirror the remove button on output bar symbols",
-          "summary": "The remove button sits on the correct side in right-to-left languages",
+          "summary": "An × that sits on the correct corner of the picture",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2388",
           "availability": "Merged, coming after 1.43"
@@ -4401,7 +4410,7 @@
           "kind": "pr_merged",
           "number": 2435,
           "title": "fix(tour): keep Joyride readable when the app uses the dark theme",
-          "summary": "Readable guided tours in dark mode",
+          "summary": "Dark mode for the guided tour",
           "date": "2026-11-27",
           "url": "https://github.com/cboard-org/cboard/pull/2435"
         }
@@ -4413,11 +4422,11 @@
         "prsMergedCount": 4,
         "firstMergedPr": {
           "kind": "pr_merged",
-          "number": 2451,
-          "title": "fix(a11y): add localized aria-labels to NavigationButtons and ScrollButtons",
-          "summary": "Navigation buttons with names for screen readers",
-          "date": "2026-12-20",
-          "url": "https://github.com/cboard-org/cboard/pull/2451",
+          "number": 2718,
+          "title": "fix(language): stop loading spinner and show empty state when no voices are available",
+          "date": "2026-12-19",
+          "url": "https://github.com/cboard-org/cboard/pull/2718",
+          "summary": "Language settings explain when no voices are available",
           "availability": "Merged, coming after 1.43"
         }
       },
@@ -4430,7 +4439,7 @@
           "kind": "pr_merged",
           "number": 2472,
           "title": "fix(import): reject OBF files that do not contain a board object",
-          "summary": "Board imports check for a real board first",
+          "summary": "Checking board files before import",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2472",
           "availability": "Merged, coming after 1.43"
@@ -4443,11 +4452,11 @@
         "prsMergedCount": 2,
         "firstMergedPr": {
           "kind": "pr_merged",
-          "number": 2611,
-          "title": "fix(PrintBoardButton): reset loading state when export fails",
-          "summary": "Print is ready again after a failed export",
-          "date": "2026-12-13",
-          "url": "https://github.com/cboard-org/cboard/pull/2611"
+          "number": 2587,
+          "title": "fix(api): derive uploaded tile sound filename extension from MIME type",
+          "date": "2026-12-12",
+          "url": "https://github.com/cboard-org/cboard/pull/2587",
+          "summary": "Tile sounds saved with the right file type"
         }
       },
       {
@@ -4459,7 +4468,7 @@
           "kind": "pr_merged",
           "number": 2581,
           "title": "fix(storage): stop a failed or slow storage read from wiping boards",
-          "summary": "Boards stay safe when storage is slow",
+          "summary": "Keeping saved boards intact during a slow start",
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2581"
         }
@@ -4473,7 +4482,7 @@
           "kind": "pr_merged",
           "number": 2585,
           "title": "fix: only log out on a 403 from the Cboard API",
-          "summary": "Boards stay put when other services fail",
+          "summary": "Staying signed in across voice requests",
           "date": "2026-12-12",
           "url": "https://github.com/cboard-org/cboard/pull/2585"
         }
@@ -4487,7 +4496,7 @@
           "kind": "pr_merged",
           "number": 2583,
           "title": "fix(language): fix Escape crash and aria-labelledby in error dialog",
-          "summary": "A language dialog for keyboards and screen readers",
+          "summary": "Keyboard and screen reader access in the language dialog",
           "date": "2026-12-12",
           "url": "https://github.com/cboard-org/cboard/pull/2583"
         }
@@ -4499,11 +4508,11 @@
         "prsMergedCount": 2,
         "firstMergedPr": {
           "kind": "pr_merged",
-          "number": 2603,
-          "title": "fix(grid): fix fixed-grid crash and arrow-key capture",
-          "summary": "Smooth arrow-key navigation on fixed boards",
+          "number": 2602,
+          "title": "fix(symbols): stop the ARASAAC zip parser hanging or ending early",
           "date": "2026-12-13",
-          "url": "https://github.com/cboard-org/cboard/pull/2603"
+          "url": "https://github.com/cboard-org/cboard/pull/2602",
+          "summary": "More reliable ARASAAC symbol imports"
         }
       },
       {
@@ -4515,7 +4524,7 @@
           "kind": "pr_merged",
           "number": 2600,
           "title": "Remove deleted board from defaultBoardsIncluded on board deletion",
-          "summary": "Board collections stay tidy when a board is deleted",
+          "summary": "Opening a featured board again after deleting a copy",
           "date": "2026-12-17",
           "url": "https://github.com/cboard-org/cboard/pull/2600",
           "availability": "Merged, coming after 1.43"
@@ -4530,7 +4539,7 @@
           "kind": "pr_merged",
           "number": 2610,
           "title": "fix: reset stale board sync flags after restart",
-          "summary": "The sync button shows the right status after a restart",
+          "summary": "Sync status after a restart",
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2610"
         }
@@ -4544,7 +4553,7 @@
           "kind": "pr_merged",
           "number": 2729,
           "title": "fix(NavigationButtons): disable greyed-out side buttons for keyboard users",
-          "summary": "Keyboard navigation skips unavailable buttons",
+          "summary": "Tab skips greyed-out navigation buttons",
           "date": "2026-12-19",
           "url": "https://github.com/cboard-org/cboard/pull/2729",
           "availability": "Merged, coming after 1.43"
@@ -4559,7 +4568,7 @@
           "kind": "pr_merged",
           "number": 2694,
           "title": "Fix repeat last spoken shortcut on Windows by replacing Array.prototype.findLast",
-          "summary": "Repeat last spoken works in the Windows app",
+          "summary": "Repeat a message with Ctrl+Y",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2694"
         }
@@ -4573,7 +4582,7 @@
           "kind": "pr_merged",
           "number": 2693,
           "title": "fix(telemetry): redact symbol search terms from Application Insights",
-          "summary": "Symbol searches stay out of telemetry",
+          "summary": "More privacy for symbol searches",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2693"
         }
@@ -4587,7 +4596,7 @@
           "kind": "pr_merged",
           "number": 2698,
           "title": "fix(export): keep boards with no tiles, and print tiles without a colour",
-          "summary": "Exports keep empty boards and print every tile",
+          "summary": "Backups that keep empty boards and their links",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2698",
           "availability": "Merged, coming after 1.43"
@@ -4602,7 +4611,7 @@
           "kind": "pr_merged",
           "number": 2710,
           "title": "fix(idb): reopen the offline image cache after it closes",
-          "summary": "Offline pictures keep loading without an app restart",
+          "summary": "Automatic access to saved pictures offline",
           "date": "2026-12-17",
           "url": "https://github.com/cboard-org/cboard/pull/2710",
           "availability": "Merged, coming after 1.43"
@@ -4617,7 +4626,7 @@
           "kind": "pr_merged",
           "number": 2723,
           "title": "fix(export): skip missing folder targets in single-board backup",
-          "summary": "Single-board backups import cleanly",
+          "summary": "Restoring a single board from a backup",
           "date": "2026-12-19",
           "url": "https://github.com/cboard-org/cboard/pull/2723",
           "availability": "Merged, coming after 1.43"
@@ -4632,7 +4641,7 @@
           "kind": "pr_merged",
           "number": 2727,
           "title": "fix(board): keep current folder links when syncing marked boards",
-          "summary": "Folders open the right board after a sync",
+          "summary": "A test that follows both folder links after syncing",
           "date": "2026-12-19",
           "url": "https://github.com/cboard-org/cboard/pull/2727",
           "availability": "Merged, coming after 1.43"
@@ -4647,7 +4656,7 @@
           "kind": "pr_merged",
           "number": 2733,
           "title": "Name Scanning switches and Speech sliders for assistive technology",
-          "summary": "Scanning and Speech settings with names for screen readers",
+          "summary": "Names for three checkboxes and five sliders",
           "date": "2026-12-22",
           "url": "https://github.com/cboard-org/cboard/pull/2733",
           "availability": "Merged, coming after 1.43"
@@ -4662,7 +4671,7 @@
           "kind": "pr_merged",
           "number": 2734,
           "title": "refactor: share useBoardsFetcher with LoadBoardEditor",
-          "summary": "Choose a folder’s board from those saved on the device",
+          "summary": "Choosing a folder’s destination from boards on the device",
           "date": "2026-12-23",
           "url": "https://github.com/cboard-org/cboard/pull/2734",
           "availability": "Merged, coming after 1.43"
@@ -4677,7 +4686,7 @@
           "kind": "pr_merged",
           "number": 2756,
           "title": "fix(export): replace unsafe characters in mobile export file names",
-          "summary": "Export boards with names like “Home/Food” on mobile",
+          "summary": "Separate backups for boards with slashes in their names",
           "date": "2026-12-23",
           "url": "https://github.com/cboard-org/cboard/pull/2756",
           "availability": "Merged, coming after 1.43"
@@ -4692,7 +4701,7 @@
           "kind": "pr_merged",
           "number": 2757,
           "title": "fix(import): don't leave the Import button stuck when a file can't be read",
-          "summary": "Try a board import again without leaving the page",
+          "summary": "A second try with the same file",
           "date": "2026-12-23",
           "url": "https://github.com/cboard-org/cboard/pull/2757",
           "availability": "Merged, coming after 1.43"
@@ -4876,7 +4885,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed a one-word change so board sync carries on past a deleted board."
+          "line": "Proposed a one-word change to keep other boards syncing after a deletion."
         },
         "focus": null,
         "stats": null,
@@ -4884,7 +4893,7 @@
           "kind": "pr_closed",
           "number": 2131,
           "title": "fix: replace return with continue in updateApiMarkedBoards loop",
-          "summary": "Board sync carries on past a deleted board",
+          "summary": "One word to keep the rest of the boards syncing",
           "date": "2026-03-09",
           "url": "https://github.com/cboard-org/cboard/pull/2131"
         }
@@ -4957,8 +4966,8 @@
       ],
       "recap": {
         "role": {
-          "name": "First merged PR",
-          "line": "Made keyboard navigation and symbol-pack imports dependable."
+          "name": "New contributor",
+          "line": "Improved symbol imports and made it easier to move between tiles with the arrow keys."
         },
         "focus": "keyboard navigation and symbol imports",
         "stats": null,
@@ -4966,7 +4975,7 @@
           "kind": "pr_merged",
           "number": 2603,
           "title": "fix(grid): fix fixed-grid crash and arrow-key capture",
-          "summary": "Smooth arrow-key navigation on fixed boards",
+          "summary": "Arrow keys that work on the board and in text fields",
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2603"
         }
@@ -5034,7 +5043,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Sorted out mobile exports for boards with names like “Home/Food”."
+          "line": "Made sure “Home/Food” and “School/Food” each get their own backup."
         },
         "focus": "mobile export",
         "stats": null,
@@ -5042,7 +5051,7 @@
           "kind": "pr_merged",
           "number": 2756,
           "title": "fix(export): replace unsafe characters in mobile export file names",
-          "summary": "Export boards with names like “Home/Food” on mobile",
+          "summary": "Separate backups for boards with slashes in their names",
           "date": "2026-12-23",
           "url": "https://github.com/cboard-org/cboard/pull/2756",
           "availability": "Merged, coming after 1.43"
@@ -5097,7 +5106,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed naming tile sound files by their real audio format, with a test to check it."
+          "line": "Wrote a test to check that WebM recordings keep their file type."
         },
         "focus": null,
         "stats": null,
@@ -5105,7 +5114,7 @@
           "kind": "pr_closed",
           "number": 2376,
           "title": "Fix tile sound file extension based on MIME type",
-          "summary": "Tile sounds named by their real format",
+          "summary": "A test for WebM recordings",
           "date": "2026-10-19",
           "url": "https://github.com/cboard-org/cboard/pull/2376"
         }
@@ -5169,9 +5178,9 @@
           "kind": "translation",
           "number": 89,
           "title": "Proof read machine translations",
-          "summary": "Proofreading the Indonesian translation",
+          "summary": "An offer to review Cboard in Indonesian",
           "date": "2026-12-22",
-          "url": "https://github.com/cboard-org/cboard/issues/89"
+          "url": "https://github.com/cboard-org/cboard/issues/89#issuecomment-7960201518"
         }
       }
     },
@@ -5223,7 +5232,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed a two-step sign-up with a few questions about who Cboard is for."
+          "line": "Proposed a two-step sign-up to tailor Cboard to the person using it."
         },
         "focus": null,
         "stats": null,
@@ -5284,7 +5293,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed reusing stored pictures, so boards do less work offline."
+          "line": "Found a way to load a picture once and reuse it across a board."
         },
         "focus": null,
         "stats": null,
@@ -5348,7 +5357,7 @@
       "recap": {
         "role": {
           "name": "Translator",
-          "line": "Offered to improve the Spanish translation, and asked whether it should say “tú” or “usted”."
+          "line": "Asked whether Cboard should say “tú” or “usted” in Spanish."
         },
         "focus": null,
         "stats": null,
@@ -5356,9 +5365,9 @@
           "kind": "translation",
           "number": 89,
           "title": "Proof read machine translations",
-          "summary": "Improving the Spanish translation",
+          "summary": "A friendlier way to say “you” in Spanish",
           "date": "2026-12-16",
-          "url": "https://github.com/cboard-org/cboard/issues/89"
+          "url": "https://github.com/cboard-org/cboard/issues/89#issuecomment-7776430254"
         }
       }
     },
@@ -5412,7 +5421,7 @@
       "recap": {
         "role": {
           "name": "Issue reporter",
-          "line": "Suggested that Cboard follow your device’s region, so Portugal gets European Portuguese."
+          "line": "Suggested matching Cboard’s language to the region set on the device."
         },
         "focus": null,
         "stats": null,
@@ -5420,7 +5429,7 @@
           "kind": "issue",
           "number": 2378,
           "title": "Default language ignores the device region (pt-PT opens in pt-BR, en-GB in en-US)",
-          "summary": "A first language that follows the device’s region",
+          "summary": "Matching the language and region on a device",
           "date": "2026-10-21",
           "url": "https://github.com/cboard-org/cboard/issues/2378"
         }
@@ -5474,7 +5483,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed a rewrite of the Export page in current React style, with updated tests."
+          "line": "Proposed a simpler way to build the Export page and updated its tests."
         },
         "focus": null,
         "stats": null,
@@ -5482,7 +5491,7 @@
           "kind": "pr_closed",
           "number": 2192,
           "title": "Refactor Export component to functional component",
-          "summary": "An Export page in current React style",
+          "summary": "A React update for the Export page",
           "date": "2026-05-20",
           "url": "https://github.com/cboard-org/cboard/pull/2192"
         }
@@ -5535,7 +5544,7 @@
       "recap": {
         "role": {
           "name": "Translator",
-          "line": "Proposed 45 corrections to the Simplified Chinese translation, starting with the word for “board”."
+          "line": "Suggested clearer Chinese terms for boards, tiles and communicators."
         },
         "focus": null,
         "stats": null,
@@ -5543,7 +5552,7 @@
           "kind": "pr_closed",
           "number": 2236,
           "title": "fix(i18n): improve Simplified Chinese (zh-CN) translation quality",
-          "summary": "45 corrections to the Simplified Chinese translation",
+          "summary": "A proposal to use the word for a communication panel",
           "date": "2026-06-25",
           "url": "https://github.com/cboard-org/cboard/pull/2236"
         }
@@ -5588,7 +5597,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Shared a lesson from an 18-language app on checking translations automatically."
+          "line": "Shared a way to check translations, drawing on experience with an app in 18 languages."
         },
         "focus": null,
         "stats": null,
@@ -5596,9 +5605,9 @@
           "kind": "comment",
           "number": 2527,
           "title": "Check translation keys in CI",
-          "summary": "Checking translations automatically",
+          "summary": "A simpler way to catch missing translations",
           "date": "2026-12-14",
-          "url": "https://github.com/cboard-org/cboard/issues/2527"
+          "url": "https://github.com/cboard-org/cboard/issues/2527#issuecomment-7687980452"
         }
       }
     },
@@ -5649,7 +5658,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed keeping the real file type when a recorded tile sound is uploaded."
+          "line": "Tested a way to match each recording’s filename to its audio format."
         },
         "focus": null,
         "stats": null,
@@ -5657,7 +5666,7 @@
           "kind": "pr_closed",
           "number": 2251,
           "title": "Use audio MIME type for sound upload filenames",
-          "summary": "Tile sounds keep their real file type",
+          "summary": "The right file extension for a recording",
           "date": "2026-06-30",
           "url": "https://github.com/cboard-org/cboard/pull/2251"
         }
@@ -5735,7 +5744,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Proofread Cboard’s Arabic, then fixed a button for right-to-left languages."
+          "line": "Proofread Cboard’s Arabic and moved the × on pictures for right-to-left readers."
         },
         "focus": "Arabic and right-to-left languages",
         "stats": null,
@@ -5743,7 +5752,7 @@
           "kind": "pr_merged",
           "number": 2388,
           "title": "fix(rtl): mirror the remove button on output bar symbols",
-          "summary": "The remove button sits on the correct side in right-to-left languages",
+          "summary": "An × that sits on the correct corner of the picture",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2388",
           "availability": "Merged, coming after 1.43"
@@ -5798,7 +5807,7 @@
       "recap": {
         "role": {
           "name": "Issue reporter",
-          "line": "Reported how greyed-out buttons respond to the keyboard, then handed the fix to @Yosr-Bejaoui."
+          "line": "Showed how keyboard users could reach Back without stopping on a disabled button."
         },
         "focus": null,
         "stats": null,
@@ -5806,7 +5815,7 @@
           "kind": "issue",
           "number": 2680,
           "title": "Greyed-out side navigation buttons still respond to Enter and Space",
-          "summary": "Keyboard behavior for greyed-out buttons",
+          "summary": "Keyboard navigation for disabled buttons",
           "date": "2026-12-15",
           "url": "https://github.com/cboard-org/cboard/issues/2680"
         }
@@ -5860,7 +5869,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed page-by-page boards for people who can’t easily swipe, with video demos."
+          "line": "Made three demos showing how to reach every picture without swiping."
         },
         "focus": null,
         "stats": null,
@@ -5868,7 +5877,7 @@
           "kind": "pr_open",
           "number": 2346,
           "title": "Fix #1786: configurable no-scroll pagination for both board types",
-          "summary": "Boards you can page through without scrolling",
+          "summary": "Next and Previous buttons for a long board",
           "date": "2026-09-17",
           "url": "https://github.com/cboard-org/cboard/pull/2346"
         }
@@ -5951,8 +5960,8 @@
       ],
       "recap": {
         "role": {
-          "name": "First merged PR",
-          "line": "Made printing and tile sound uploads more dependable."
+          "name": "New contributor",
+          "line": "Made printing and uploading recorded sounds more reliable."
         },
         "focus": "printing and tile sounds",
         "stats": null,
@@ -5960,7 +5969,7 @@
           "kind": "pr_merged",
           "number": 2611,
           "title": "fix(PrintBoardButton): reset loading state when export fails",
-          "summary": "Print is ready again after a failed export",
+          "summary": "An easier way to retry printing",
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2611"
         }
@@ -6005,7 +6014,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Offered to help Settings fit small screens, as a first open-source contribution."
+          "line": "Offered to help the Settings screen fit smaller phones."
         },
         "focus": null,
         "stats": null,
@@ -6013,9 +6022,9 @@
           "kind": "comment",
           "number": 1827,
           "title": "Text overlaps the buttons and fields on small screens in Settings and People",
-          "summary": "Settings on small screens",
+          "summary": "Making room for the sign-in button",
           "date": "2026-12-21",
-          "url": "https://github.com/cboard-org/cboard/issues/1827"
+          "url": "https://github.com/cboard-org/cboard/issues/1827#issuecomment-7899932968"
         }
       }
     },
@@ -6097,7 +6106,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Brought the guided tours into dark mode."
+          "line": "Brought dark mode to Cboard’s guided tours."
         },
         "focus": "guided tours",
         "stats": null,
@@ -6105,7 +6114,7 @@
           "kind": "pr_merged",
           "number": 2435,
           "title": "fix(tour): keep Joyride readable when the app uses the dark theme",
-          "summary": "Readable guided tours in dark mode",
+          "summary": "Dark mode for the guided tour",
           "date": "2026-11-27",
           "url": "https://github.com/cboard-org/cboard/pull/2435"
         }
@@ -6150,7 +6159,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Offered to build a simpler retry for board sync."
+          "line": "Offered to simplify how Cboard retries a sync."
         },
         "focus": null,
         "stats": null,
@@ -6160,7 +6169,7 @@
           "title": "Sync throttle: pending boards bypass causes unbounded retries; replace with a single deferred retry",
           "summary": "A simpler retry for board sync",
           "date": "2026-07-22",
-          "url": "https://github.com/cboard-org/cboard/issues/2263"
+          "url": "https://github.com/cboard-org/cboard/issues/2263#issuecomment-5050744762"
         }
       }
     },
@@ -6240,7 +6249,8 @@
           "number": 2718,
           "title": "fix(language): stop loading spinner and show empty state when no voices are available",
           "date": "2026-12-19",
-          "url": "https://github.com/cboard-org/cboard/pull/2718"
+          "url": "https://github.com/cboard-org/cboard/pull/2718",
+          "summary": "Language settings explain when no voices are available"
         },
         {
           "kind": "pr_merged",
@@ -6252,8 +6262,8 @@
       ],
       "recap": {
         "role": {
-          "name": "First merged PR",
-          "line": "Named the navigation buttons for screen readers and improved voice recording."
+          "name": "New contributor",
+          "line": "Improved voice recording and gave four buttons spoken labels like “Go back” and “Scroll up.”"
         },
         "focus": "accessibility and stability",
         "stats": null,
@@ -6261,7 +6271,7 @@
           "kind": "pr_merged",
           "number": 2451,
           "title": "fix(a11y): add localized aria-labels to NavigationButtons and ScrollButtons",
-          "summary": "Navigation buttons with names for screen readers",
+          "summary": "Four navigation buttons with spoken labels",
           "date": "2026-12-20",
           "url": "https://github.com/cboard-org/cboard/pull/2451",
           "availability": "Merged, coming after 1.43"
@@ -6316,7 +6326,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed a “Skip to board” link that takes keyboard users straight to the first tile."
+          "line": "Proposed a “Skip to board” link so keyboard users could go straight to the first tile."
         },
         "focus": null,
         "stats": null,
@@ -6393,7 +6403,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Gave the Scanning and Speech settings names that screen readers can use."
+          "line": "Added screen reader labels to eight speech and scanning controls."
         },
         "focus": "accessibility",
         "stats": null,
@@ -6401,7 +6411,7 @@
           "kind": "pr_merged",
           "number": 2733,
           "title": "Name Scanning switches and Speech sliders for assistive technology",
-          "summary": "Scanning and Speech settings with names for screen readers",
+          "summary": "Names for three checkboxes and five sliders",
           "date": "2026-12-22",
           "url": "https://github.com/cboard-org/cboard/pull/2733",
           "availability": "Merged, coming after 1.43"
@@ -6472,7 +6482,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made board export clearer, with its own buttons."
+          "line": "Gave each export option its own button for one board or all boards."
         },
         "focus": "board export",
         "stats": null,
@@ -6480,7 +6490,7 @@
           "kind": "pr_merged",
           "number": 2149,
           "title": "Improve Export Page UI and implement Buttons",
-          "summary": "A clearer Export page with its own buttons",
+          "summary": "A clearer choice between one board and all boards",
           "date": "2026-04-13",
           "url": "https://github.com/cboard-org/cboard/pull/2149"
         }
@@ -6570,7 +6580,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Asked for offline Global Symbols, then built it with @RodriSanchez1."
+          "line": "Asked for offline support for Global Symbols, then built it with @RodriSanchez1."
         },
         "focus": "offline symbols",
         "stats": null,
@@ -6578,7 +6588,7 @@
           "kind": "pr_merged",
           "number": 2244,
           "title": "fix: cache remote symbol images on-device for offline use",
-          "summary": "Symbols stay visible offline",
+          "summary": "Global Symbols available offline",
           "date": "2026-09-11",
           "url": "https://github.com/cboard-org/cboard/pull/2244"
         }
@@ -6631,7 +6641,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed a place for Cboard Access in the communicator builder."
+          "line": "Suggested giving Cboard Access its own tab in the board builder."
         },
         "focus": null,
         "stats": null,
@@ -6702,7 +6712,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made sure you can still choose which board a folder opens when the server is down."
+          "line": "Made it possible to choose which board a folder opens, even offline."
         },
         "focus": "board loading",
         "stats": null,
@@ -6710,7 +6720,7 @@
           "kind": "pr_merged",
           "number": 2734,
           "title": "refactor: share useBoardsFetcher with LoadBoardEditor",
-          "summary": "Choose a folder’s board from those saved on the device",
+          "summary": "Choosing a folder’s destination from boards on the device",
           "date": "2026-12-23",
           "url": "https://github.com/cboard-org/cboard/pull/2734",
           "availability": "Merged, coming after 1.43"
@@ -6764,7 +6774,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed a row of basic and emergency phrases that stays in view as you scroll."
+          "line": "Proposed keeping essential phrases in view as the board scrolls."
         },
         "focus": null,
         "stats": null,
@@ -6825,9 +6835,9 @@
           "kind": "comment",
           "number": 2368,
           "title": "Communicator tour spotlight highlights the app bar instead of the Boards tab",
-          "summary": "Guided tour highlights",
+          "summary": "A closer look at the guided tour",
           "date": "2026-11-05",
-          "url": "https://github.com/cboard-org/cboard/issues/2368"
+          "url": "https://github.com/cboard-org/cboard/issues/2368#issuecomment-6648078614"
         }
       }
     },
@@ -6879,7 +6889,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed saving recorded tile sounds in the format they were recorded in."
+          "line": "Proposed saving voice clips in the format they were recorded in."
         },
         "focus": null,
         "stats": null,
@@ -6932,7 +6942,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Offered to help with screen-reader support, after building a Georgian AAC app."
+          "line": "Offered to check that VoiceOver and Cboard wouldn’t say the same thing twice."
         },
         "focus": null,
         "stats": null,
@@ -6940,9 +6950,9 @@
           "kind": "comment",
           "number": 2442,
           "title": "A11y: verify output changes are announced to screen readers (WCAG 4.1.3)",
-          "summary": "Screen-reader announcements for the output bar",
+          "summary": "A check on how VoiceOver and Cboard work together",
           "date": "2026-12-08",
-          "url": "https://github.com/cboard-org/cboard/issues/2442"
+          "url": "https://github.com/cboard-org/cboard/issues/2442#issuecomment-7534985821"
         }
       }
     },
@@ -7001,7 +7011,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed syncing boards that were imported while signed out, and steadier focus on fixed boards."
+          "line": "Proposed syncing boards imported before sign-in."
         },
         "focus": null,
         "stats": null,
@@ -7063,7 +7073,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed attaching your own audio files to tiles, and kept improving it after review."
+          "line": "Built a prototype for adding prerecorded sounds to tiles."
         },
         "focus": null,
         "stats": null,
@@ -7071,7 +7081,7 @@
           "kind": "pr_closed",
           "number": 2431,
           "title": "Allow attaching prerecorded audio to tiles",
-          "summary": "Your own audio files on tiles",
+          "summary": "A recording that plays on the first tap offline",
           "date": "2026-11-16",
           "url": "https://github.com/cboard-org/cboard/pull/2431"
         }
@@ -7124,7 +7134,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed an optional pause between taps, so a tile isn’t selected twice by accident."
+          "line": "Proposed a short pause between taps to avoid repeating a word by accident."
         },
         "focus": null,
         "stats": null,
@@ -7211,17 +7221,17 @@
       "recap": {
         "role": {
           "name": "Accessibility",
-          "line": "Audited the board view for accessibility and reported seven issues."
+          "line": "Audited board accessibility, from keyboard navigation to what screen readers announce."
         },
         "focus": "accessibility",
         "stats": null,
         "highlight": {
           "kind": "issue",
-          "number": 2439,
-          "title": "A11y: header and side buttons have no visible focus indicator (WCAG 2.4.7)",
-          "summary": "Keyboard focus you can see around the board",
+          "number": 2443,
+          "title": "A11y: icon-only side navigation buttons have no accessible name (WCAG 4.1.2)",
+          "summary": "Screen reader labels for four navigation buttons",
           "date": "2026-11-30",
-          "url": "https://github.com/cboard-org/cboard/issues/2439"
+          "url": "https://github.com/cboard-org/cboard/issues/2443"
         }
       }
     },
@@ -7264,7 +7274,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Suggested how sync should treat a board deleted on another device, and how to test it."
+          "line": "Suggested a test for edits on one device when a board is deleted on another."
         },
         "focus": null,
         "stats": null,
@@ -7272,9 +7282,9 @@
           "kind": "comment",
           "number": 2259,
           "title": "Zombie boards: untracked server-deleted boards get pushed forever, returning 404",
-          "summary": "Sync and boards deleted elsewhere",
+          "summary": "Two devices, one deleted board",
           "date": "2026-07-11",
-          "url": "https://github.com/cboard-org/cboard/issues/2259"
+          "url": "https://github.com/cboard-org/cboard/issues/2259#issuecomment-4943790300"
         }
       }
     },
@@ -7325,7 +7335,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed a fuller guide for AI coding agents that work on Cboard."
+          "line": "Drafted a guide to help coding assistants follow the team’s conventions."
         },
         "focus": null,
         "stats": null,
@@ -7333,7 +7343,7 @@
           "kind": "pr_closed",
           "number": 2582,
           "title": "docs: expand AGENTS.md with architecture, constraints and done criteria",
-          "summary": "A fuller guide for coding agents",
+          "summary": "A proposed checklist for coding tools",
           "date": "2026-12-11",
           "url": "https://github.com/cboard-org/cboard/pull/2582"
         }
@@ -7414,7 +7424,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Kept board collections tidy when someone deletes a board."
+          "line": "Made it possible to bring back a featured board after deleting a copy."
         },
         "focus": "board management",
         "stats": null,
@@ -7422,7 +7432,7 @@
           "kind": "pr_merged",
           "number": 2600,
           "title": "Remove deleted board from defaultBoardsIncluded on board deletion",
-          "summary": "Board collections stay tidy when a board is deleted",
+          "summary": "Opening a featured board again after deleting a copy",
           "date": "2026-12-17",
           "url": "https://github.com/cboard-org/cboard/pull/2600",
           "availability": "Merged, coming after 1.43"
@@ -7468,7 +7478,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Took on a clearer message for Community boards that can only be partly copied."
+          "line": "Offered to make it clear which folders were left out of a board copy."
         },
         "focus": null,
         "stats": null,
@@ -7476,9 +7486,9 @@
           "kind": "comment",
           "number": 2689,
           "title": "Report a partial copy when a Community board's folders can't be copied",
-          "summary": "A clearer message when a board is partly copied",
+          "summary": "A warning when some folders don’t copy",
           "date": "2026-12-20",
-          "url": "https://github.com/cboard-org/cboard/issues/2689"
+          "url": "https://github.com/cboard-org/cboard/issues/2689#issuecomment-7890750874"
         }
       }
     },
@@ -7521,7 +7531,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Offered to add filtering to the board lists."
+          "line": "Offered to help people find a board in a long list."
         },
         "focus": null,
         "stats": null,
@@ -7529,7 +7539,7 @@
           "kind": "issue",
           "number": 2117,
           "title": "task #628",
-          "summary": "An offer to add filters to the board lists",
+          "summary": "Filters for the public board list",
           "date": "2026-02-26",
           "url": "https://github.com/cboard-org/cboard/issues/2117"
         }
@@ -7607,7 +7617,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed five changes, from guided-tour highlights to steadier sync and symbol search on phones."
+          "line": "Proposed improvements to guided tours, board sync and picture search on phones."
         },
         "focus": null,
         "stats": null,
@@ -7615,7 +7625,7 @@
           "kind": "pr_closed",
           "number": 2369,
           "title": "fix(settings): align guided tour highlights with dialog rows",
-          "summary": "Guided tours that point at the right setting",
+          "summary": "A spotlight that points to Language settings",
           "date": "2026-10-16",
           "url": "https://github.com/cboard-org/cboard/pull/2369"
         }
@@ -7699,7 +7709,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made board import accept only files that hold a real board."
+          "line": "Added a check that a file contains a board before Cboard imports it."
         },
         "focus": "board import",
         "stats": null,
@@ -7707,7 +7717,7 @@
           "kind": "pr_merged",
           "number": 2472,
           "title": "fix(import): reject OBF files that do not contain a board object",
-          "summary": "Board imports check for a real board first",
+          "summary": "Checking board files before import",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2472",
           "availability": "Merged, coming after 1.43"
@@ -7753,7 +7763,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Weighed in on loading each stored picture only once."
+          "line": "Suggested checking how much work Cboard could save by loading each picture once."
         },
         "focus": null,
         "stats": null,
@@ -7761,9 +7771,9 @@
           "kind": "comment",
           "number": 2348,
           "title": "Session url memo for stored symbol images (skip IndexedDB on repeat mounts)",
-          "summary": "Reusing stored symbol pictures",
+          "summary": "Fewer trips to storage for the same picture",
           "date": "2026-09-20",
-          "url": "https://github.com/cboard-org/cboard/issues/2348"
+          "url": "https://github.com/cboard-org/cboard/issues/2348#issuecomment-5752297185"
         }
       }
     },
@@ -7806,7 +7816,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Offered to plan simpler board navigation in small, tested steps."
+          "line": "Outlined how to test the Back button across nested folders."
         },
         "focus": null,
         "stats": null,
@@ -7814,9 +7824,9 @@
           "kind": "comment",
           "number": 2352,
           "title": "Make the URL the single source of truth for board navigation",
-          "summary": "Simpler board navigation",
+          "summary": "A test plan for navigating between boards",
           "date": "2026-10-25",
-          "url": "https://github.com/cboard-org/cboard/issues/2352"
+          "url": "https://github.com/cboard-org/cboard/issues/2352#issuecomment-6393928298"
         }
       }
     },
@@ -7859,7 +7869,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Offered to work on a new “add tile” dialog."
+          "line": "Offered to work on the window for adding a tile."
         },
         "focus": null,
         "stats": null,
@@ -7867,9 +7877,9 @@
           "kind": "comment",
           "number": 1061,
           "title": "New add tile dialog ",
-          "summary": "A new “add tile” dialog",
+          "summary": "An offer to work on adding tiles",
           "date": "2026-10-14",
-          "url": "https://github.com/cboard-org/cboard/issues/1061"
+          "url": "https://github.com/cboard-org/cboard/issues/1061#issuecomment-6161400757"
         }
       }
     },
@@ -7921,7 +7931,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed a way to bring the repeat-last-spoken shortcut to the Windows app, with a test."
+          "line": "Proposed a way to repeat the last message on Windows without retyping it."
         },
         "focus": null,
         "stats": null,
@@ -7929,7 +7939,7 @@
           "kind": "pr_closed",
           "number": 2695,
           "title": "fix: replace findLast with reverse loop in OutputContainer",
-          "summary": "Repeat last spoken in the Windows app",
+          "summary": "A test for repeating the last message",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2695"
         }
@@ -7991,7 +8001,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed turning text into symbols, so families can answer people with aphasia in pictures."
+          "line": "Proposed turning typed replies into symbols so both people could speak in pictures."
         },
         "focus": null,
         "stats": null,
@@ -7999,7 +8009,7 @@
           "kind": "pr_open",
           "number": 2191,
           "title": "feat: add receiver-side communication support loop",
-          "summary": "Text into symbols, for the other side of the conversation",
+          "summary": "Pictures for both sides of a conversation",
           "date": "2026-05-15",
           "url": "https://github.com/cboard-org/cboard/pull/2191"
         }
@@ -8086,7 +8096,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Kept offline pictures loading, then came back to make copying boards more reliable."
+          "line": "Made offline pictures load more reliably and kept copied boards independent of the originals."
         },
         "focus": "offline pictures",
         "stats": null,
@@ -8094,7 +8104,7 @@
           "kind": "pr_merged",
           "number": 2710,
           "title": "fix(idb): reopen the offline image cache after it closes",
-          "summary": "Offline pictures keep loading without an app restart",
+          "summary": "Automatic access to saved pictures offline",
           "date": "2026-12-17",
           "url": "https://github.com/cboard-org/cboard/pull/2710",
           "availability": "Merged, coming after 1.43"
@@ -8155,7 +8165,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed tests for how a board decides when it needs to scroll."
+          "line": "Wrote tests for when a board needs room to scroll."
         },
         "focus": null,
         "stats": null,
@@ -8300,7 +8310,7 @@
       "recap": {
         "role": {
           "name": "Sync & safety",
-          "line": "Made board sync clearer and editing safer with PIN protection."
+          "line": "Made it easier to see when boards are syncing and added a PIN to protect edits."
         },
         "focus": "sync and caregiver tools",
         "stats": [
@@ -8317,7 +8327,7 @@
           "kind": "pr_merged",
           "number": 2101,
           "title": "Sync button component",
-          "summary": "A sync button that shows where your boards stand",
+          "summary": "A way to see when board changes are still waiting to sync",
           "date": "2026-03-17",
           "url": "https://github.com/cboard-org/cboard/pull/2101"
         }
@@ -8433,7 +8443,7 @@
       "recap": {
         "role": {
           "name": "Access",
-          "line": "Built blink to speak, so people can select symbols by blinking."
+          "line": "Turned a blink into a way to choose a word and published eight Cboard releases."
         },
         "focus": "accessibility and installed apps",
         "stats": [
@@ -8450,7 +8460,7 @@
           "kind": "pr_merged",
           "number": 2330,
           "title": "feat: introduce eye control (blink-as-switch) and improve row scanning",
-          "summary": "Blink to speak: select symbols by blinking at a camera",
+          "summary": "Blink to select a symbol",
           "date": "2026-09-02",
           "url": "https://github.com/cboard-org/cboard/pull/2330"
         }
@@ -8503,7 +8513,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed tiles that stay easy to tap with larger iOS text, plus tests for loading voices."
+          "line": "Worked on keeping tiles easy to tap with larger text on iPhones."
         },
         "focus": null,
         "stats": null,
@@ -8511,7 +8521,7 @@
           "kind": "pr_open",
           "number": 2158,
           "title": "fix: address TTS voices array safety (#2047) and iOS Dynamic Type tile hit-area (#2064)",
-          "summary": "Tiles that stay easy to tap with larger iOS text",
+          "summary": "Larger text and accurate taps on iOS",
           "date": "2026-04-21",
           "url": "https://github.com/cboard-org/cboard/pull/2158"
         }
@@ -8573,7 +8583,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made sure a single-board backup imports, even if it links to a deleted board."
+          "line": "Made it possible to restore a board even if a folder links to a deleted one."
         },
         "focus": "board backups",
         "stats": null,
@@ -8581,7 +8591,7 @@
           "kind": "pr_merged",
           "number": 2723,
           "title": "fix(export): skip missing folder targets in single-board backup",
-          "summary": "Single-board backups import cleanly",
+          "summary": "Restoring a single board from a backup",
           "date": "2026-12-19",
           "url": "https://github.com/cboard-org/cboard/pull/2723",
           "availability": "Merged, coming after 1.43"
@@ -8653,7 +8663,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Kept people’s boards safe when storage is slow."
+          "line": "Protected saved boards on devices that take longer to load them."
         },
         "focus": "saving and storage",
         "stats": null,
@@ -8661,7 +8671,7 @@
           "kind": "pr_merged",
           "number": 2581,
           "title": "fix(storage): stop a failed or slow storage read from wiping boards",
-          "summary": "Boards stay safe when storage is slow",
+          "summary": "Keeping saved boards intact during a slow start",
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2581"
         }
@@ -8714,7 +8724,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed keeping stored symbols ready in memory, so repeated ones load once."
+          "line": "Proposed letting several tiles share a single copy of a picture in memory."
         },
         "focus": null,
         "stats": null,
@@ -8778,7 +8788,7 @@
       "recap": {
         "role": {
           "name": "Translator",
-          "line": "Checked Cboard’s Hungarian and volunteered to proofread it."
+          "line": "Checked Cboard’s Hungarian vocabulary and offered to proofread the translation."
         },
         "focus": null,
         "stats": null,
@@ -8786,9 +8796,9 @@
           "kind": "translation",
           "number": 89,
           "title": "Proof read machine translations",
-          "summary": "Proofreading the Hungarian translation",
+          "summary": "An offer to review Hungarian vocabulary",
           "date": "2026-09-17",
-          "url": "https://github.com/cboard-org/cboard/issues/89"
+          "url": "https://github.com/cboard-org/cboard/issues/89#issuecomment-5715578351"
         }
       }
     },
@@ -8842,7 +8852,7 @@
       "recap": {
         "role": {
           "name": "Translator",
-          "line": "Proofread all of Cboard’s Italian, with over 5,000 corrections."
+          "line": "Proofread Cboard’s Italian translation, making over 5,000 corrections."
         },
         "focus": "Italian translation",
         "stats": null,
@@ -8850,9 +8860,9 @@
           "kind": "translation",
           "number": 89,
           "title": "Proof read machine translations",
-          "summary": "A full proofread of the Italian translation",
-          "date": "2026-11-06",
-          "url": "https://github.com/cboard-org/cboard/issues/89"
+          "summary": "The same Italian terms on the board and in the guide",
+          "date": "2026-11-13",
+          "url": "https://github.com/cboard-org/cboard/issues/89#issuecomment-6849028375"
         }
       }
     },
@@ -8895,7 +8905,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Set up Cboard locally and offered to improve printing, as a first contribution."
+          "line": "Set up Cboard and offered to help people retry a print job."
         },
         "focus": null,
         "stats": null,
@@ -8903,9 +8913,9 @@
           "kind": "comment",
           "number": 2479,
           "title": "Reset the Print spinner when the export fails",
-          "summary": "Print ready again after a failed export",
+          "summary": "A plan to test printing after an error",
           "date": "2026-12-13",
-          "url": "https://github.com/cboard-org/cboard/issues/2479"
+          "url": "https://github.com/cboard-org/cboard/issues/2479#issuecomment-7670114301"
         }
       }
     },
@@ -8956,7 +8966,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed headings and landmarks to help screen-reader users move around Cboard Access."
+          "line": "Proposed headings to help screen reader users move around Cboard Access."
         },
         "focus": null,
         "stats": null,
@@ -9028,9 +9038,9 @@
           "kind": "translation",
           "number": 89,
           "title": "Proof read machine translations",
-          "summary": "Proofreading the Brazilian Portuguese translation",
+          "summary": "An offer to review Brazilian Portuguese",
           "date": "2026-11-04",
-          "url": "https://github.com/cboard-org/cboard/issues/89"
+          "url": "https://github.com/cboard-org/cboard/issues/89#issuecomment-6642979668"
         }
       }
     },
@@ -9082,7 +9092,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed keeping every board when an import shares IDs with boards you already have."
+          "line": "Worked out how to keep both boards when an import shares an existing board’s ID."
         },
         "focus": null,
         "stats": null,
@@ -9090,7 +9100,7 @@
           "kind": "pr_open",
           "number": 2217,
           "title": "Fix/import collide ids",
-          "summary": "Imports that keep every board",
+          "summary": "Keeping boards that share an ID",
           "date": "2026-06-07",
           "url": "https://github.com/cboard-org/cboard/pull/2217"
         }
@@ -9154,7 +9164,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Kept people signed in when other services fail."
+          "line": "Kept people signed in to Cboard when a voice service was unavailable."
         },
         "focus": "sign-in",
         "stats": null,
@@ -9162,7 +9172,7 @@
           "kind": "pr_merged",
           "number": 2585,
           "title": "fix: only log out on a 403 from the Cboard API",
-          "summary": "Boards stay put when other services fail",
+          "summary": "Staying signed in across voice requests",
           "date": "2026-12-12",
           "url": "https://github.com/cboard-org/cboard/pull/2585"
         }
@@ -9215,7 +9225,7 @@
       "recap": {
         "role": {
           "name": "Co-author",
-          "line": "Co-wrote the fix that keeps pictures in backups."
+          "line": "Helped restore the right picture to each tile in older backups."
         },
         "focus": "board backups",
         "stats": null,
@@ -9223,7 +9233,7 @@
           "kind": "pr_merged",
           "number": 2667,
           "title": "fix(Settings): restore tile images from OBZ backups",
-          "summary": "Backups that keep every picture",
+          "summary": "Recovering pictures from older backups",
           "date": "2026-12-15",
           "url": "https://github.com/cboard-org/cboard/pull/2667"
         }
@@ -9285,7 +9295,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made it easy to just try again when a board import doesn’t work."
+          "line": "Made it easier to retry a board import with the same file."
         },
         "focus": "board import",
         "stats": null,
@@ -9293,7 +9303,7 @@
           "kind": "pr_merged",
           "number": 2757,
           "title": "fix(import): don't leave the Import button stuck when a file can't be read",
-          "summary": "Try a board import again without leaving the page",
+          "summary": "A second try with the same file",
           "date": "2026-12-23",
           "url": "https://github.com/cboard-org/cboard/pull/2757",
           "availability": "Merged, coming after 1.43"
@@ -9356,7 +9366,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Brought the repeat-last-spoken shortcut to the Windows app."
+          "line": "Made Ctrl+Y repeat the last spoken message on Windows."
         },
         "focus": "Windows app",
         "stats": null,
@@ -9364,7 +9374,7 @@
           "kind": "pr_merged",
           "number": 2694,
           "title": "Fix repeat last spoken shortcut on Windows by replacing Array.prototype.findLast",
-          "summary": "Repeat last spoken works in the Windows app",
+          "summary": "Repeat a message with Ctrl+Y",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2694"
         }
@@ -9432,7 +9442,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Kept people’s symbol searches out of app telemetry."
+          "line": "Protected the privacy of searches in two symbol libraries."
         },
         "focus": "privacy",
         "stats": null,
@@ -9440,7 +9450,7 @@
           "kind": "pr_merged",
           "number": 2693,
           "title": "fix(telemetry): redact symbol search terms from Application Insights",
-          "summary": "Symbol searches stay out of telemetry",
+          "summary": "More privacy for symbol searches",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2693"
         }
@@ -9485,17 +9495,17 @@
       "recap": {
         "role": {
           "name": "Tester",
-          "line": "Tested other people’s fixes and caught two more problems, both now fixed."
+          "line": "Caught two backup issues and tested both fixes, from saving boards to restoring them."
         },
         "focus": "testing",
         "stats": null,
         "highlight": {
-          "kind": "issue",
-          "number": 2755,
-          "title": "Slashes, colons and other characters in board names can break mobile exports",
-          "summary": "Mobile exports for boards with slashes or colons in their names",
+          "kind": "comment",
+          "number": 2751,
+          "title": "fix(export): wait for mobile file writes before reporting success",
+          "summary": "Testing separate backups for similarly named boards",
           "date": "2026-12-23",
-          "url": "https://github.com/cboard-org/cboard/issues/2755"
+          "url": "https://github.com/cboard-org/cboard/pull/2751#issuecomment-7977248452"
         }
       }
     },
@@ -9679,9 +9689,9 @@
       "recap": {
         "role": {
           "name": "Sync lead",
-          "line": "Shipped board sync across devices and moved storage to IndexedDB."
+          "line": "Helped sync boards across devices and built a dashboard to manage them in one place."
         },
-        "focus": "board sync and storage",
+        "focus": "board sync, storage and the dashboard",
         "stats": [
           {
             "num": "51",
@@ -9753,7 +9763,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed updated speech tests for ElevenLabs voices and refined them in review."
+          "line": "Refined tests for ElevenLabs voices with feedback from the team."
         },
         "focus": null,
         "stats": null,
@@ -9761,7 +9771,7 @@
           "kind": "pr_closed",
           "number": 2135,
           "title": "fix: update SpeechProvider tests for ElevenLabs API key integration",
-          "summary": "Speech tests for ElevenLabs voices",
+          "summary": "A proposed update to voice tests",
           "date": "2026-03-21",
           "url": "https://github.com/cboard-org/cboard/pull/2135"
         }
@@ -9815,7 +9825,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Worked with fellow students on headings and landmarks for screen-reader users."
+          "line": "Teamed up with classmates to make boards easier to navigate with a screen reader."
         },
         "focus": null,
         "stats": null,
@@ -9823,7 +9833,7 @@
           "kind": "pr_open",
           "number": 2557,
           "title": "fix: add landmarks and h1 to board view (#2440)",
-          "summary": "Headings and landmarks for the board view",
+          "summary": "Headings and a name for the selected pictures",
           "date": "2026-12-10",
           "url": "https://github.com/cboard-org/cboard/pull/2557"
         }
@@ -9876,7 +9886,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed moving the Export page to React hooks and updated its tests to match."
+          "line": "Wrote tests that use the Export buttons the way a person would."
         },
         "focus": null,
         "stats": null,
@@ -9884,7 +9894,7 @@
           "kind": "pr_closed",
           "number": 2182,
           "title": "Refactor Export component to use hooks",
-          "summary": "React hooks for the Export page",
+          "summary": "Tests for the Export page’s controls",
           "date": "2026-04-28",
           "url": "https://github.com/cboard-org/cboard/pull/2182"
         }
@@ -9955,7 +9965,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made sure folders still open the right board after a sync."
+          "line": "Kept folders linked to the right boards after a sync."
         },
         "focus": "board sync",
         "stats": null,
@@ -9963,7 +9973,7 @@
           "kind": "pr_merged",
           "number": 2727,
           "title": "fix(board): keep current folder links when syncing marked boards",
-          "summary": "Folders open the right board after a sync",
+          "summary": "A test that follows both folder links after syncing",
           "date": "2026-12-19",
           "url": "https://github.com/cboard-org/cboard/pull/2727",
           "availability": "Merged, coming after 1.43"
@@ -10207,10 +10217,10 @@
       ],
       "recap": {
         "role": {
-          "name": "Reliability",
-          "line": "Modernized Cboard’s tests and teamed up on backups that keep every picture."
+          "name": "Maintainer",
+          "line": "Overhauled Cboard’s tests, improved board backups and merged 21 contributors’ first pull requests."
         },
-        "focus": "backups, testing and reliability",
+        "focus": "testing, board backups and contributor support",
         "stats": [
           {
             "num": "129",
@@ -10229,7 +10239,7 @@
           "kind": "pr_merged",
           "number": 2667,
           "title": "fix(Settings): restore tile images from OBZ backups",
-          "summary": "Backups that keep every picture",
+          "summary": "Restoring the right picture to each tile",
           "date": "2026-12-15",
           "url": "https://github.com/cboard-org/cboard/pull/2667"
         }
@@ -10353,7 +10363,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made exports keep empty boards and print every tile."
+          "line": "Kept empty boards in backups and made sure every tile prints."
         },
         "focus": "board export and printing",
         "stats": null,
@@ -10361,7 +10371,7 @@
           "kind": "pr_merged",
           "number": 2698,
           "title": "fix(export): keep boards with no tiles, and print tiles without a colour",
-          "summary": "Exports keep empty boards and print every tile",
+          "summary": "Backups that keep empty boards and their links",
           "date": "2026-12-16",
           "url": "https://github.com/cboard-org/cboard/pull/2698",
           "availability": "Merged, coming after 1.43"
@@ -10460,7 +10470,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Fixed the sync status, then made it easier to see where you are when using a keyboard."
+          "line": "Improved sync status and made it easier to see which button has keyboard focus."
         },
         "focus": "sync and project health",
         "stats": null,
@@ -10468,7 +10478,7 @@
           "kind": "pr_merged",
           "number": 2610,
           "title": "fix: reset stale board sync flags after restart",
-          "summary": "The sync button shows the right status after a restart",
+          "summary": "Sync status after a restart",
           "date": "2026-12-13",
           "url": "https://github.com/cboard-org/cboard/pull/2610"
         }
@@ -10521,7 +10531,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed a shorter version of the Export page’s code, with unused parts removed."
+          "line": "Proposed a simpler Export page by removing unused menu code."
         },
         "focus": null,
         "stats": null,
@@ -10594,7 +10604,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made a language dialog work for keyboard and screen-reader users."
+          "line": "Made the language download dialog easier to use with a keyboard or screen reader."
         },
         "focus": "accessibility",
         "stats": null,
@@ -10602,7 +10612,7 @@
           "kind": "pr_merged",
           "number": 2583,
           "title": "fix(language): fix Escape crash and aria-labelledby in error dialog",
-          "summary": "A language dialog for keyboards and screen readers",
+          "summary": "Keyboard and screen reader access in the language dialog",
           "date": "2026-12-12",
           "url": "https://github.com/cboard-org/cboard/pull/2583"
         }
@@ -10666,7 +10676,7 @@
       "recap": {
         "role": {
           "name": "Translator",
-          "line": "Proofread 1,000 of Cboard’s Japanese translations."
+          "line": "Reviewed 1,000 Japanese translations in batches of 100 so others could follow along."
         },
         "focus": "Japanese translation",
         "stats": null,
@@ -10674,7 +10684,7 @@
           "kind": "pr_closed",
           "number": 2341,
           "title": "docs: proofread Japanese translations (items 1-1000)",
-          "summary": "A proofread of 1,000 Japanese translations",
+          "summary": "Japanese corrections shared with the translation team",
           "date": "2026-09-09",
           "url": "https://github.com/cboard-org/cboard/pull/2341"
         }
@@ -10728,7 +10738,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed sending each board change to the server once instead of twice."
+          "line": "Found a way to send each board change to the server just once."
         },
         "focus": null,
         "stats": null,
@@ -10736,7 +10746,7 @@
           "kind": "pr_closed",
           "number": 2555,
           "title": "Fix redundant board update and delete API calls  ( #2446)",
-          "summary": "Board changes sent once",
+          "summary": "One request per board change",
           "date": "2026-12-10",
           "url": "https://github.com/cboard-org/cboard/pull/2555"
         }
@@ -10789,7 +10799,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed an optional tile border for PDF exports, with tests."
+          "line": "Proposed a border to make white tiles easier to see on printed boards."
         },
         "focus": null,
         "stats": null,
@@ -10797,7 +10807,7 @@
           "kind": "pr_closed",
           "number": 2389,
           "title": "Move order item e tdd issue 1954",
-          "summary": "Optional tile borders in PDF exports",
+          "summary": "An outline for tiles in PDF exports",
           "date": "2026-11-02",
           "url": "https://github.com/cboard-org/cboard/pull/2389"
         }
@@ -10920,7 +10930,7 @@
       "recap": {
         "role": {
           "name": "Sync architecture",
-          "line": "Designed the sync engine and added a fourth symbol library."
+          "line": "Helped design board sync and added Cboard Symbols as a fourth picture library."
         },
         "focus": "sync architecture and symbols",
         "stats": [
@@ -10937,7 +10947,7 @@
           "kind": "pr_merged",
           "number": 2120,
           "title": "Cleaner arch sync",
-          "summary": "A cleaner architecture for board sync",
+          "summary": "Tracking which boards need to sync",
           "date": "2026-03-04",
           "url": "https://github.com/cboard-org/cboard/pull/2120"
         }
@@ -10990,7 +11000,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed a People screen that fits small phones."
+          "line": "Proposed a layout for the People screen that fits small phones."
         },
         "focus": null,
         "stats": null,
@@ -11060,7 +11070,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed keeping communication history on the device until it can be sent."
+          "line": "Explored how to save communication history offline and sync it later."
         },
         "focus": null,
         "stats": null,
@@ -11068,7 +11078,7 @@
           "kind": "pr_closed",
           "number": 2190,
           "title": "feat: implement persisted client-side communication event queue",
-          "summary": "Communication history that waits for a connection",
+          "summary": "A proposed queue for offline activity",
           "date": "2026-05-14",
           "url": "https://github.com/cboard-org/cboard/pull/2190"
         }
@@ -11113,7 +11123,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Offered to modernize the Export page’s code."
+          "line": "Outlined a simpler way to build the Export page."
         },
         "focus": null,
         "stats": null,
@@ -11121,9 +11131,9 @@
           "kind": "comment",
           "number": 2150,
           "title": "Refactor Export.component.js from class to functional component",
-          "summary": "Modernizing the Export page",
+          "summary": "A plan to simplify the Export page",
           "date": "2026-05-21",
-          "url": "https://github.com/cboard-org/cboard/issues/2150"
+          "url": "https://github.com/cboard-org/cboard/issues/2150#issuecomment-4513082983"
         }
       }
     },
@@ -11174,7 +11184,7 @@
       "recap": {
         "role": {
           "name": "Contributor",
-          "line": "Proposed taking first-time visitors straight to a board when they close the sign-in screen."
+          "line": "Proposed taking new visitors straight to a board if they skip sign-in."
         },
         "focus": null,
         "stats": null,
@@ -11182,7 +11192,7 @@
           "kind": "pr_open",
           "number": 2728,
           "title": "fix(auth): redirect first-time visitor closing AuthScreen to /board/root",
-          "summary": "From the sign-in screen straight to a board",
+          "summary": "A first visit that goes straight to a board",
           "date": "2026-12-19",
           "url": "https://github.com/cboard-org/cboard/pull/2728"
         }
@@ -11235,7 +11245,7 @@
       "recap": {
         "role": {
           "name": "Co-author",
-          "line": "Co-wrote the fix that keeps pictures in backups."
+          "line": "Kept both photos in a backup even when two tiles have the same name."
         },
         "focus": "board backups",
         "stats": null,
@@ -11243,7 +11253,7 @@
           "kind": "pr_merged",
           "number": 2667,
           "title": "fix(Settings): restore tile images from OBZ backups",
-          "summary": "Backups that keep every picture",
+          "summary": "Different photos for tiles with the same label",
           "date": "2026-12-15",
           "url": "https://github.com/cboard-org/cboard/pull/2667"
         }
@@ -11306,7 +11316,7 @@
       "recap": {
         "role": {
           "name": "First merged PR",
-          "line": "Made keyboard navigation skip greyed-out buttons."
+          "line": "Made the Tab key skip disabled buttons after @breitbarth spotted the issue."
         },
         "focus": "keyboard access",
         "stats": null,
@@ -11314,7 +11324,7 @@
           "kind": "pr_merged",
           "number": 2729,
           "title": "fix(NavigationButtons): disable greyed-out side buttons for keyboard users",
-          "summary": "Keyboard navigation skips unavailable buttons",
+          "summary": "Tab skips greyed-out navigation buttons",
           "date": "2026-12-19",
           "url": "https://github.com/cboard-org/cboard/pull/2729",
           "availability": "Merged, coming after 1.43"
@@ -11360,7 +11370,7 @@
       "recap": {
         "role": {
           "name": "Community member",
-          "line": "Tracked down the cause of an off-target highlight in the guided tour."
+          "line": "Tracked down why the guided tour’s spotlight missed the Boards tab."
         },
         "focus": null,
         "stats": null,
@@ -11368,9 +11378,9 @@
           "kind": "comment",
           "number": 2368,
           "title": "Communicator tour spotlight highlights the app bar instead of the Boards tab",
-          "summary": "Guided tour highlights",
+          "summary": "A more precise spotlight for the guided tour",
           "date": "2026-11-28",
-          "url": "https://github.com/cboard-org/cboard/issues/2368"
+          "url": "https://github.com/cboard-org/cboard/issues/2368#issuecomment-7237347902"
         }
       }
     },
@@ -11423,7 +11433,7 @@
       "recap": {
         "role": {
           "name": "Translator",
-          "line": "Read through Cboard’s Japanese and offered to proofread it."
+          "line": "Reviewed Cboard’s Japanese and offered to proofread the translation."
         },
         "focus": null,
         "stats": null,
@@ -11431,7 +11441,7 @@
           "kind": "issue",
           "number": 2383,
           "title": "Request to review and correct the Japanese translation on Crowdin",
-          "summary": "Proofreading the Japanese translation",
+          "summary": "An offer to proofread Cboard in Japanese",
           "date": "2026-10-29",
           "url": "https://github.com/cboard-org/cboard/issues/2383"
         }

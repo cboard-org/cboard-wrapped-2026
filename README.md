@@ -6,7 +6,7 @@ A static, dependency-free recap of 2026 in [`cboard-org/cboard`](https://github.
 
 ## What's on the page
 
-- What's new in Cboard, trivia, greatest hits and monthly activity
+- What's new in Cboard, a four-question quiz, contributor stories and monthly activity with optional engineering details
 - A short story mode ("Play our story")
 - Every contributor, each with a personal recap and a downloadable 1200×630 card (`?contributor=<login>`)
 - Accessible throughout: keyboard support, data tables behind every chart, non-colour heatmap cues, light and dark themes, reduced motion
@@ -20,7 +20,7 @@ index.html              Page
 src/                    app.js, charts.js, personal.js, story.js, share-card.js, styles.css
 data/                   wrapped-2026.json (the dataset), discovery-audit.json
 scripts/                extract-raw, build-dataset, verify-dataset, og-image, serve
-assets/                 Logos, favicon, Mulberry symbols, og-card.png (link preview)
+assets/                 Logos, favicon, Mulberry and ARASAAC symbols, og-card.png (link preview)
 METHODOLOGY.md          How every number is defined and checked
 ```
 

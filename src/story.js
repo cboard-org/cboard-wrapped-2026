@@ -7,8 +7,8 @@
  */
 
 import { escapeHtml } from './charts.js';
-import { attachAvatarFallbacks, contributorInsights, linkMentions, longDate, recapLink } from './personal.js?v=4';
-import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js';
+import { attachAvatarFallbacks, contributorInsights, linkMentions, longDate, recapLink } from './personal.js?v=6';
+import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js?v=6';
 
 const DURATION = 6500;
 const HOLD_MS = 220;
@@ -31,8 +31,12 @@ function countUp(n) {
 function communitySlides(data) {
   const h = data.headline;
   const mission = data.missionHighlights.find((m) => m.id === 'eye-control');
-  const languages = data.greatestHits.find((g) => g.id === 'nine-year-thread')?.languages;
+  const credits = data.greatestHits.find((g) => g.id === 'nine-year-thread')?.proofreaders || {};
+  const proofreaders = data.contributors.filter((c) => Object.prototype.hasOwnProperty.call(credits, c.login));
   const firsts = data.recognition.firstEverMergedPrClass;
+  const months = data.rhythm.monthly;
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const peak = Math.max(1, ...months.map((m) => m.prsMerged));
   const end = new Date(data.meta.windowEndUtc).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
   const slides = [
@@ -42,64 +46,77 @@ function communitySlides(data) {
       html: `
         <p class="story-kicker">Cboard Wrapped</p>
         <p class="story-mega story-accent">2026</p>
-        <p class="story-lead">An open-source community helping people communicate.</p>
-        <p class="story-meta">Jan 1 – ${escapeHtml(end)} · cboard-org/cboard</p>`
+        ${document.querySelector('.hero-tiles')?.outerHTML || ''}
+        <p class="story-body">${escapeHtml(document.getElementById('about-cboard').textContent)}</p>`
     },
     mission && {
       tone: 'lavender',
-      label: 'New this year',
+      label: 'What’s new',
       html: `
-        <p class="story-kicker">New this year</p>
+        ${document.querySelector('#mission-grid .mission-symbol')?.outerHTML || ''}
+        <p class="story-kicker">What’s new</p>
         <p class="story-title">${escapeHtml(mission.title)}</p>
         <p class="story-body">${escapeHtml(mission.benefit)}</p>
         <p class="story-meta">Thanks to ${mission.contributors.map((u) => recapLink(u)).join(', ')}</p>`
     },
-    {
-      tone: 'sky',
-      label: 'Contributors',
-      html: `
-        <p class="story-mega">${countUp(h.uniqueHumanContributors)}</p>
-        <p class="story-lead">people contributed to Cboard.</p>
-        <div class="story-mosaic" aria-hidden="true">
-          ${data.contributors.slice(0, 32).map((c) => avatar(c, 40)).join('')}
-        </div>`
-    },
-    {
-      tone: 'yellow',
-      label: 'Merged pull requests',
-      html: `
-        <p class="story-mega">${countUp(h.humanPrsMerged)}</p>
-        <p class="story-lead">pull requests merged.</p>`
-    },
-    languages?.length && {
+    proofreaders.length && {
       tone: 'dark',
-      label: 'Translators',
+      label: 'Volunteer proofreaders',
+      duration: 9000,
       html: `
-        <p class="story-kicker">Translations</p>
-        <p class="story-mega story-accent">${countUp(languages.length)}</p>
-        <p class="story-lead">languages covered by volunteer proofreaders.</p>
-        <p class="story-body">${escapeHtml(languages.join(', ').replace(/, ([^,]*)$/, ' and $1'))}.</p>`
-    },
-    // Names stay plain text here: links would catch the taps meant for "next".
-    firsts.length && {
-      tone: 'green',
-      label: 'First-time contributors',
-      html: `
-        <p class="story-mega">${countUp(firsts.length)}</p>
-        <p class="story-lead">people got their first Cboard PR merged.</p>
-        <ul class="story-people">
-          ${firsts.map((f) => `<li>${avatar(f, 36)}<span>@${escapeHtml(f.login)}</span></li>`).join('')}
+        <p class="story-mega story-accent">${countUp(proofreaders.length)}</p>
+        <p class="story-lead">people volunteered to proofread Cboard’s translations.</p>
+        <ul class="story-people story-people--languages">
+          ${proofreaders.map((c) => `
+            <li>${avatar(c, 36)}<span>@${escapeHtml(c.login)}</span><span>${escapeHtml(credits[c.login])}</span></li>`).join('')}
         </ul>`
     },
     {
+      tone: 'sky',
+      label: 'The year in numbers',
+      html: `
+        <p class="story-kicker">The year in numbers</p>
+        <p class="story-mega">${countUp(h.humanPrsMerged)}</p>
+        <p class="story-lead">pull requests merged.</p>
+        <div class="story-bars" role="img" aria-label="${months.map((m, i) => monthNames[i] + ' ' + m.prsMerged).join(', ')}">
+          ${months.map(({ prsMerged }, i) => `
+            <div class="story-bar${prsMerged === peak ? ' is-peak' : ''}" style="--h:${100 * prsMerged / peak}%">
+              <span class="story-bar-label">${monthNames[i][0]}</span>
+            </div>`).join('')}
+        </div>
+        <p class="story-meta">Jan 1 – ${escapeHtml(end)}</p>`
+    },
+    // Keep the names plain so tapping anywhere still advances the story.
+    firsts.length && {
+      tone: 'green',
+      label: 'First merged pull requests',
+      duration: 12000,
+      html: `
+        <p class="story-mega">${countUp(firsts.length)}</p>
+        <p class="story-lead">people had their first Cboard pull request merged.</p>
+        <ul class="story-people">
+          ${firsts.map((c) => `<li>${avatar(c, 36)}<span>@${escapeHtml(c.login)}</span></li>`).join('')}
+        </ul>`
+    },
+    {
+      tone: 'yellow',
+      label: 'Contributors',
+      html: `
+        <p class="story-mega">${countUp(h.uniqueHumanContributors)}</p>
+        <p class="story-lead">people helped build, test and translate Cboard.</p>
+        <div class="story-mosaic" aria-hidden="true">
+          ${data.contributors.map((c) => avatar(c, 40)).join('')}
+        </div>`
+    },
+    {
       tone: 'hero',
-      label: 'Your turn',
+      label: 'Thank you',
       final: true,
       html: `
-        <p class="story-title">Your turn.</p>
+        <p class="story-title story-title--sm">Thank you for helping people be heard.</p>
         <div class="story-actions">
-          <button type="button" class="story-btn story-btn--primary" data-story-action="find-recap">Find your recap</button>
-          <button type="button" class="story-btn" data-story-action="explore">Explore the full year</button>
+          <button type="button" class="story-btn story-btn--primary" data-story-action="find-recap">Contributor recaps</button>
+          <a class="story-btn" href="#mission" data-story-action="explore">Explore the full year</a>
           <button type="button" class="story-btn story-btn--quiet" data-story-action="replay">Watch again</button>
         </div>`
     }
@@ -111,7 +128,7 @@ function personalSlides(data, c) {
   const insights = contributorInsights(c, data);
   const [lead, ...rest] = insights.stats;
   const hl = insights.highlight;
-  const kind = { pr_merged: 'Merged PR', pr_open: 'Open PR', pr_closed: 'PR', issue: 'Issue', comment: 'Comment', discussion: 'Discussion', translation: 'Translations' };
+  const kind = { pr_merged: 'Merged PR', pr_open: 'Open PR', pr_closed: 'Proposal', issue: 'Issue', comment: 'Comment on', discussion: 'Discussion', translation: 'Translation on' };
 
   const slides = [
     {
@@ -120,51 +137,36 @@ function personalSlides(data, c) {
       html: `
         ${avatar(c, 120, 'story-avatar--hero')}
         <p class="story-title"><span class="story-fit">@${escapeHtml(c.login)}</span></p>
-        <p class="story-lead">Your year in Cboard</p>`
+        <p class="story-lead">2026 contributor recap</p>`
     },
     {
       tone: 'lavender',
-      label: 'Your 2026',
+      label: 'Contribution',
       html: `
-        <p class="story-mega story-mega--word">${escapeHtml(insights.role.name)}</p>
-        <p class="story-lead">${linkMentions(insights.role.line)}</p>`
+        <p class="story-kicker">${escapeHtml(insights.role.name)}</p>
+        <p class="story-title story-title--sm">${linkMentions(insights.role.line)}</p>
+        ${hl ? `
+          <p class="story-meta">${escapeHtml(kind[hl.kind] || 'Contribution')} #${hl.number} · ${longDate(hl.date)}</p>
+          ${hl.availability ? `<p class="story-meta">${escapeHtml(hl.availability)}</p>` : ''}
+          <div class="story-actions">
+            <a class="story-btn" href="${escapeHtml(hl.url)}" target="_blank" rel="noopener noreferrer">Read on GitHub ↗</a>
+          </div>` : ''}`
     },
     lead && {
       tone: 'yellow',
-      label: 'Your numbers',
+      label: 'Contributions in numbers',
       html: `
         <p class="story-mega">${countUp(lead.num)}</p>
         <p class="story-lead">${escapeHtml(sentence(lead.label))}.</p>
         ${rest.length ? `<ul class="story-chips">${rest.map((s) => `<li><strong>${fmt(s.num)}</strong> ${escapeHtml(sentence(s.label))}</li>`).join('')}</ul>` : ''}`
     },
-    c.activeDaysCount > 1 && insights.busiestMonth && {
-      tone: 'sky',
-      label: 'Your busiest month',
-      html: `
-        <p class="story-kicker">Your busiest month</p>
-        <p class="story-mega story-mega--word">${escapeHtml(insights.busiestMonth)}</p>
-        ${insights.focus ? `<p class="story-lead">Mostly worked on ${escapeHtml(insights.focus)}.</p>` : ''}
-`
-    },
-    hl && {
-      tone: 'dark',
-      label: 'Your highlight',
-      html: `
-        <p class="story-kicker">Your highlight</p>
-        <p class="story-title story-title--sm">${escapeHtml(hl.summary || hl.title)}</p>
-        <p class="story-meta">${escapeHtml(kind[hl.kind] || 'Contribution')} #${hl.number} · ${longDate(hl.date)}</p>
-        ${hl.availability ? `<p class="story-meta">${escapeHtml(hl.availability)}</p>` : ''}
-        <div class="story-actions">
-          <a class="story-btn" href="${escapeHtml(hl.url)}" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
-        </div>`
-    },
     {
       tone: 'hero',
-      label: 'Share your card',
+      label: 'Share this card',
       final: true,
       html: `
         <p class="story-title story-title--sm">Thank you, <span class="story-fit">@${escapeHtml(c.login)}.</span></p>
-        <canvas class="story-card" data-story-card width="1200" height="630" role="img" aria-label="Your personal Cboard Wrapped 2026 card"></canvas>
+        <canvas class="story-card" data-story-card width="1200" height="630" role="img" aria-label="Cboard Wrapped 2026 card for @${escapeHtml(c.login)}"></canvas>
         <div class="story-actions">
           <button type="button" class="story-btn story-btn--primary" data-story-action="download">Download card</button>
           <button type="button" class="story-btn" data-story-action="copy">Copy link</button>
@@ -260,8 +262,12 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     root.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-story-action]');
       if (btn) handleAction(btn.dataset.storyAction, btn);
-      // On very short screens the list of names scrolls and covers the tap zones, so a tap on it continues.
+      // A scrollable list sits above the tap zones on short screens.
       else if (e.target.closest('.story-people')) go(idx + 1);
+    });
+
+    window.addEventListener('resize', () => {
+      if (!root.hidden) fitSlide(root);
     });
 
     // Listen on the document: focus can sit outside the dialog right after a deep link opens it.
@@ -309,6 +315,7 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     root.classList.toggle('is-paused', paused);
   };
 
+  const duration = () => slides[idx].duration || DURATION;
   const autoAdvances = () => !reduceMotion() && idx < slides.length - 1;
   /** True while keyboard focus is on a link or button inside the slide: the story waits so focus isn't lost. */
   const focusInSlide = () => root.querySelector('.story-slide').contains(document.activeElement);
@@ -318,7 +325,7 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     fills.forEach((f, i) => {
       let v = 0;
       if (i < idx) v = 1;
-      else if (i === idx) v = autoAdvances() ? Math.min(1, elapsed / DURATION) : 1;
+      else if (i === idx) v = autoAdvances() ? Math.min(1, elapsed / duration()) : 1;
       f.style.transform = `scaleX(${v})`;
     });
   };
@@ -328,12 +335,18 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     if (!paused && !holding && !focusInSlide() && autoAdvances()) elapsed += t - last;
     last = t;
     paintProgress();
-    if (elapsed >= DURATION) go(idx + 1);
+    if (elapsed >= duration()) go(idx + 1);
     raf = requestAnimationFrame(tick);
   };
 
-  /** Shrink a GitHub handle until it fits on one line, so it never breaks mid-word. */
-  const fitHandles = (el) => {
+  const fitSlide = (el) => {
+    // Only add a keyboard stop when the list needs scrolling.
+    const people = el.querySelector('.story-people');
+    if (people) {
+      if (people.scrollHeight > people.clientHeight) people.tabIndex = 0;
+      else people.removeAttribute('tabindex');
+    }
+    // Keep a featured GitHub handle on one line.
     el.querySelectorAll('.story-fit').forEach((span) => {
       span.style.fontSize = '';
       const base = parseFloat(getComputedStyle(span).fontSize);
@@ -372,8 +385,8 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     el.innerHTML = `<div class="story-content">${slide.html}</div>`;
     [...el.querySelector('.story-content').children].forEach((child, i) => child.style.setProperty('--i', i));
     attachAvatarFallbacks(el);
-    fitHandles(el);
-    document.fonts?.ready.then(() => el.isConnected && fitHandles(el));
+    fitSlide(el);
+    document.fonts?.ready.then(() => el.isConnected && fitSlide(el));
     animateCounts(el);
     slide.onShow?.(el);
     if (hadFocus) root.querySelector('[data-story-close]').focus({ preventScroll: true });
@@ -386,6 +399,7 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     if (on) {
       url.searchParams.set('story', '1');
       if (current) url.searchParams.set('contributor', current.login);
+      else url.searchParams.delete('contributor');
     } else {
       url.searchParams.delete('story');
     }
@@ -438,10 +452,8 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     const feedback = root.querySelector('.story-feedback');
     if (action === 'replay') go(0);
     else if (action === 'community') open(null);
-    else if (action === 'explore') {
-      close();
-      document.getElementById('mission')?.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth' });
-    } else if (action === 'find-recap') {
+    else if (action === 'explore') close();
+    else if (action === 'find-recap') {
       close();
       onFindRecap?.();
     } else if (action === 'download' && current) {
@@ -458,7 +470,7 @@ export function initStoryMode(data, { onFindRecap } = {}) {
       url.searchParams.set('story', '1');
       try {
         await navigator.clipboard.writeText(url.href);
-        if (feedback) feedback.textContent = 'Link copied. It opens straight into your story.';
+        if (feedback) feedback.textContent = 'Story link copied.';
       } catch {
         if (feedback) feedback.textContent = url.href;
       }
