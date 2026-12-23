@@ -104,7 +104,7 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
               pr
                 ? `<p class="first-pr-title">
                      <a href="${escapeHtml(pr.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pr.summary || pr.title)}&nbsp;↗</a>
-                   </p>`
+                   </p>${pr.availability ? `<p class="pr-availability">${escapeHtml(pr.availability)}</p>` : ''}`
                 : ''
             }
           </div>
@@ -229,10 +229,9 @@ export function contributorInsights(c, data) {
   const monthIdx = c.mostActiveMonth ? Number(c.mostActiveMonth.slice(5, 7)) - 1 : -1;
   const busiestMonth = MONTH_NAMES[monthIdx] || null;
   const monthLine = busiestMonth ? `${c.activeDaysCount > 1 ? 'Busiest' : 'Active'} in ${busiestMonth}` : null;
-  const focus = c.topAreas && c.topAreas.length ? c.topAreas[0] : null;
 
   if (c.recap) {
-    return { role: c.recap.role, busiestMonth, monthLine, focus: c.recap.focus || focus, highlight: c.recap.highlight };
+    return { role: c.recap.role, busiestMonth, monthLine, focus: c.recap.focus, highlight: c.recap.highlight };
   }
 
   const featured = featuredNumbers(data);
@@ -242,7 +241,7 @@ export function contributorInsights(c, data) {
     .sort((a, b) => a.at - b.at);
   const highlight = ranked.length ? ranked[0].h : c.highlights[0] || null;
 
-  return { role: pickRole(c), busiestMonth, monthLine, focus, highlight };
+  return { role: pickRole(c), busiestMonth, monthLine, focus: null, highlight };
 }
 
 export function initPersonalWrapped(data, { onPlayStory } = {}) {
@@ -446,6 +445,7 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
       pr_open: 'Open PR',
       pr_closed: 'PR',
       issue: 'Issue',
+      comment: 'Comment',
       discussion: 'Discussion',
       translation: 'Translations'
     };
@@ -480,7 +480,8 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
                <a href="${escapeHtml(highlight.url)}" target="_blank" rel="noopener noreferrer">
                  #${highlight.number} — ${escapeHtml(highlight.summary || highlight.title)} ↗
                </a>
-               <time>${escapeHtml(highlight.date)}</time>`
+               <time>${escapeHtml(highlight.date)}</time>${highlight.availability ? `
+               <span class="pr-availability">${escapeHtml(highlight.availability)}</span>` : ''}`
             : escapeHtml(c.firstEventDesc || 'Participated in cboard-org/cboard discussions in 2026.')}
         </div>
         <div class="personal-actions">

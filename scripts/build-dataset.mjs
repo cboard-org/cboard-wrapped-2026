@@ -1122,19 +1122,26 @@ function withPrSummary(item) {
   return summary ? { ...item, summary } : item;
 }
 
+// Highlighted PRs merged to master after release/1.43 branched, so 1.43 does not include them.
+// Checked by commit ancestry against qa-v1.43.0-rc.7. Remove each one once a release ships it.
+const MERGED_AFTER_1_43 = new Set([2388, 2451, 2472, 2600, 2698, 2710, 2723, 2727, 2729, 2733, 2734, 2756, 2757]);
+
 /** Hand-picked recap (scripts/recap-curated.mjs), with the highlight's title, URL and date taken from GitHub data. */
 function buildCuratedRecap(raw) {
   const { login } = raw;
   const entry = RECAP_CURATED[login];
   if (!entry) return null;
-  const { number, kind = 'pr_merged' } = entry.highlight;
-  const isPr = kind === 'pr_merged' || kind === 'pr_closed';
+  const { number, kind: named = 'pr_merged' } = entry.highlight;
+  const isPr = named === 'pr_merged' || named === 'pr';
   const item = (isPr ? prDeepMap : issueDeepMap).get(number);
-  if (!item || (kind === 'pr_merged' && !item.mergedAt)) {
-    throw new Error(`Curated highlight #${number} for ${login} is not a ${kind}`);
+  // A 'pr' that has since been merged needs a new line: the current one says it was only proposed.
+  if (!item || (isPr && (named === 'pr_merged') !== Boolean(item.mergedAt))) {
+    throw new Error(`Curated highlight #${number} for ${login} is not a ${named}`);
   }
-  // Translators joined the 2017 thread #89 in 2026, so its own date would mislead.
-  const date = kind === 'pr_merged' ? item.mergedAt : kind === 'translation' ? raw.firstEventAt : item.createdAt;
+  const kind = named === 'pr' ? (item.state === 'OPEN' ? 'pr_open' : 'pr_closed') : named;
+  // Commenters and translators joined threads that others started, so the thread's own date would mislead.
+  const joined = kind === 'translation' || kind === 'comment';
+  const date = kind === 'pr_merged' ? item.mergedAt : joined ? raw.firstEventAt : item.createdAt;
   if (entry.stats && entry.stats.length > 4) throw new Error(`Curated recap for ${login} has more than 4 stats`);
   return {
     role: entry.role,
@@ -1146,7 +1153,8 @@ function buildCuratedRecap(raw) {
       title: item.title,
       summary: entry.highlight.summary,
       date: toUtcDay(date),
-      url: item.url
+      url: item.url,
+      ...(kind === 'pr_merged' && MERGED_AFTER_1_43.has(number) ? { availability: 'Merged, coming after 1.43' } : {})
     }
   };
 }
@@ -1220,6 +1228,11 @@ const contributorsList = [...humansMap.values()]
   })
   .sort((a, b) => a.login.toLowerCase().localeCompare(b.login.toLowerCase()));
 
+const withoutRecap = contributorsList.filter((c) => !c.recap).map((c) => c.login);
+if (withoutRecap.length) {
+  console.warn(`Needs a hand-written recap in scripts/recap-curated.mjs (${withoutRecap.length}): ${withoutRecap.join(', ')}`);
+}
+
 const firstTimeContributorsCount = contributorsList.filter((c) => c.isFirstTime).length;
 const returningContributorsCount = contributorsList.filter((c) => !c.isFirstTime).length;
 const firstEverMergedPrClass = contributorsList
@@ -1289,8 +1302,29 @@ const quizBusiestDayNewcomers = firstEverMergedPrClass.filter((c) => {
     .sort()[0];
   return firstMerge && toUtcDay(firstMerge) === quizBusiestDay.date;
 }).length;
+// The answer names who did most of that day's work, so the total doesn't read as a crowd.
+const quizBusiestDayTop = (() => {
+  const count = (logins) => {
+    const by = new Map();
+    logins.forEach((l) => by.set(l, (by.get(l) || 0) + 1));
+    return [...by.entries()].sort((a, b) => b[1] - a[1])[0];
+  };
+  const [committer, commits] = count(humanCommits.filter((c) => toUtcDay(c.committerDateUtc) === quizBusiestDay.date).map((c) => c.authorLogin));
+  const [opener, prs] = count(humanPrsOpened.filter((p) => toUtcDay(p.createdAt) === quizBusiestDay.date).map((p) => p.author.login));
+  if (committer !== opener || commits * 2 <= quizBusiestDay.commits || prs * 2 <= quizBusiestDay.prs) {
+    throw new Error(`Quiz q2 copy assumes one person made most commits and PRs that day; got ${committer} (${commits}) and ${opener} (${prs})`);
+  }
+  return committer;
+})();
 if (!quizBusiestDay.date.startsWith('2026-12') || quizBusiestDayNewcomers < 2) {
   throw new Error(`Quiz q2 copy assumes a December busiest day with newcomers; got ${quizBusiestDay.date} (${quizBusiestDayNewcomers})`);
+}
+
+// Languages volunteers took on in the 2017 thread (#89) during 2026, in the order they joined.
+const proofreadLanguages = ['Japanese', 'Hungarian', 'Arabic', 'Brazilian Portuguese', 'Italian', 'Spanish', 'Indonesian'];
+const proofreaders = contributorsList.filter((c) => c.issue89Comments > 0 && !c.isCoreMaintainer);
+if (proofreaders.length !== proofreadLanguages.length) {
+  throw new Error(`Translation copy assumes one volunteer per language; got ${proofreaders.map((c) => c.login).join(', ')}`);
 }
 
 const greatestHits = [
@@ -1332,7 +1366,8 @@ const greatestHits = [
     statLabel: '',
     title: 'Volunteers proofreading translations',
     description:
-      'Six volunteers joined a 2017 translation thread to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese, Italian and Indonesian on Crowdin.',
+      `${capWord(proofreaders.length)} volunteers joined a 2017 translation thread to proofread ${proofreadLanguages.join(', ').replace(/, ([^,]*)$/, ' and $1')}.`,
+    languages: proofreadLanguages,
     url: iss89.url,
     primaryLabel: 'Read the thread',
     accent: 'green'
@@ -1495,7 +1530,7 @@ const dataset = {
       category: 'Storage & Offline',
       title: 'Symbols that work offline',
       benefit:
-        'Global Symbols on your boards now show without an internet connection, and Cboard can store many more boards and pictures.',
+        'Global Symbols already loaded on your boards now show without an internet connection, and Cboard can store many more boards and pictures.',
       contributors: ['eturino', 'RodriSanchez1', 'MikeFTV', 'shayc'],
       links: [
         { label: 'PR #2102', url: 'https://github.com/cboard-org/cboard/pull/2102' },
@@ -1595,7 +1630,7 @@ const dataset = {
         ]
       },
       {
-        title: 'Stronger CI and contributor workflows',
+        title: 'More checks on every PR',
         detail: 'Every PR now runs a production build and a translation-key check, and contributors get templates and clearer guides.',
         links: [
           { label: '#2539', url: 'https://github.com/cboard-org/cboard/pull/2539' },
@@ -1632,7 +1667,7 @@ const dataset = {
         id: 'q1',
         question: 'Who made Global Symbols work offline?',
         options: [
-          { id: 'a', label: 'The core team' },
+          { id: 'a', label: 'The core team on its own' },
           { id: 'b', label: 'The person who asked for it' },
           { id: 'c', label: 'A company partner' },
           { id: 'd', label: 'A translation volunteer' }
@@ -1652,7 +1687,7 @@ const dataset = {
           { id: 'd', label: '300' }
         ],
         correctId: 'c',
-        explanation: `On ${fmtDay(quizBusiestDay.date).replace(/^Dec /, 'December ')}, people made ${quizBusiestDay.commits} commits and ${quizBusiestDay.prs} pull requests, plus reviews, comments and issues. ${capWord(quizBusiestDayNewcomers)} newcomers had their first PR merged that day.`,
+        explanation: `On ${fmtDay(quizBusiestDay.date).replace(/^Dec /, 'December ')} there were ${quizBusiestDay.commits} commits and ${quizBusiestDay.prs} pull requests, most of them by @${quizBusiestDayTop}, plus reviews, comments and issues. ${capWord(quizBusiestDayNewcomers)} newcomers had their first PR merged that day.`,
         linkLabel: 'See the activity calendar',
         linkUrl: '#rhythm'
       },
@@ -1680,7 +1715,7 @@ const dataset = {
           { id: 'd', label: '40 people' }
         ],
         correctId: 'c',
-        explanation: `${capWord(firstEverMergedPrClass.length)} people got their first Cboard PR merged in 2026, ${numberWords[waveAuthors.length] || waveAuthors.length} of them in ${numberWords[waveDays] || waveDays} days in December.`,
+        explanation: `${capWord(waveAuthors.length)} of them had a PR merged between ${fmtDay(waveFirstDay).replace(/^Dec /, 'December ')} and ${fmtDay(waveLastDay).replace(/^Dec /, '')}.`,
         linkLabel: 'See the first merged PRs',
         linkUrl: '#recognition'
       }

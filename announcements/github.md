@@ -2,6 +2,8 @@
 
 **Title:** Cboard Wrapped 2026 — A Year in Open Source
 
+**Post after:** Cboard 1.43 is released. Some features below ship with it. Refresh the numbers first, including the release count and range.
+
 ---
 
 We published **Cboard Wrapped 2026**, a recap of the people and work behind `cboard-org/cboard` this year. It covers January 1 to December 23, 2026 (UTC); we'll refresh it for the full year in January.
@@ -10,7 +12,7 @@ We published **Cboard Wrapped 2026**, a recap of the people and work behind `cbo
 
 ### 2026 at a glance
 
-Bot activity is excluded from all numbers.
+Automated accounts are excluded from all numbers. Commits people wrote with AI tools are counted as theirs; `METHODOLOGY.md` says how many.
 
 - **90 people** took part, through code, reviews, issues, comments and translation proofreading
 - **24 contributors** had their **first Cboard PR merged**

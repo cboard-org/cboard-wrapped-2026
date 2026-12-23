@@ -989,6 +989,7 @@ function extractLocalGitData(repoPath, defaultBranch, windowStart, windowEnd) {
   const cutoffDocs = listTree(cutoffOid, 'docs');
 
   const isTestFile = (p) => /\.(test|spec)\.(js|jsx|ts|tsx)$/.test(p);
+  const isDoc = (p) => p.endsWith('.md'); // docs/ also holds images
   const isLocaleJson = (p) => /^src\/translations\/[a-zA-Z0-9_-]+\.json$/.test(p);
 
   const treeComparison = {
@@ -1007,8 +1008,8 @@ function extractLocalGitData(repoPath, defaultBranch, windowStart, windowEnd) {
       cutoff: cutoffSrc.filter(isLocaleJson).length
     },
     docsFiles: {
-      baseline: baselineDocs.length,
-      cutoff: cutoffDocs.length
+      baseline: baselineDocs.filter(isDoc).length,
+      cutoff: cutoffDocs.filter(isDoc).length
     },
     tsFiles: {
       baseline:

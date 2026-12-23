@@ -226,7 +226,7 @@ function renderInvisibleWork(data) {
       label: 'Unit test files (src/)',
       from: tc.unitTestFiles.baseline,
       to: tc.unitTestFiles.cutoff,
-      delta: `+${Math.round(((tc.unitTestFiles.cutoff - tc.unitTestFiles.baseline) / tc.unitTestFiles.baseline) * 100)}% more test files`
+      delta: `+${Math.round(((tc.unitTestFiles.cutoff - tc.unitTestFiles.baseline) / tc.unitTestFiles.baseline) * 100)}%`
     },
     {
       label: 'Playwright end-to-end specs',
@@ -238,7 +238,7 @@ function renderInvisibleWork(data) {
       label: 'Architecture docs (docs/)',
       from: tc.docsFiles.baseline,
       to: tc.docsFiles.cutoff,
-      delta: 'Sync engine & telemetry specs added'
+      delta: 'Sync engine and sync telemetry'
     },
     {
       label: 'Dependencies',

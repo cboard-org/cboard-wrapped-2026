@@ -31,7 +31,7 @@ function countUp(n) {
 function communitySlides(data) {
   const h = data.headline;
   const mission = data.missionHighlights[0];
-  const translators = data.greatestHits.find((g) => g.id === 'nine-year-thread');
+  const languages = data.greatestHits.find((g) => g.id === 'nine-year-thread')?.languages;
   const firsts = data.recognition.firstEverMergedPrClass;
   const end = new Date(data.meta.windowEndUtc).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
@@ -42,14 +42,13 @@ function communitySlides(data) {
       html: `
         <p class="story-kicker">Cboard Wrapped</p>
         <p class="story-mega story-accent">2026</p>
-        <p class="story-lead">A year of helping people be heard.</p>
+        <p class="story-lead">A look back at the year in Cboard.</p>
         <p class="story-meta">Jan 1 – ${escapeHtml(end)} · cboard-org/cboard</p>`
     },
     {
       tone: 'sky',
       label: 'Contributors',
       html: `
-        <p class="story-kicker">This year</p>
         <p class="story-mega">${countUp(h.uniqueHumanContributors)}</p>
         <p class="story-lead">people contributed to Cboard this year.</p>
         <div class="story-mosaic" aria-hidden="true">
@@ -61,8 +60,7 @@ function communitySlides(data) {
       label: 'Merged pull requests',
       html: `
         <p class="story-mega">${countUp(h.humanPrsMerged)}</p>
-        <p class="story-lead">pull requests merged.</p>
-        <p class="story-note">Across ${fmt(h.releasesPublished)} releases.</p>`
+        <p class="story-lead">pull requests merged.</p>`
     },
     mission && {
       tone: 'lavender',
@@ -73,14 +71,14 @@ function communitySlides(data) {
         <p class="story-body">${escapeHtml(mission.benefit)}</p>
         <p class="story-meta">Thanks to ${mission.contributors.map((u) => `@${escapeHtml(u)}`).join(', ')}</p>`
     },
-    translators && {
+    languages?.length && {
       tone: 'dark',
       label: 'Translators',
       html: `
         <p class="story-kicker">Volunteers</p>
-        <p class="story-mega story-accent">${countUp(5)}</p>
+        <p class="story-mega story-accent">${countUp(languages.length)}</p>
         <p class="story-lead">languages taken on by volunteer proofreaders, on a translation thread from 2017.</p>
-        <p class="story-body">Japanese, Hungarian, Arabic, Brazilian Portuguese and Italian.</p>`
+        <p class="story-body">${escapeHtml(languages.join(', ').replace(/, ([^,]*)$/, ' and $1'))}.</p>`
     },
     firsts.length && {
       tone: 'green',
@@ -114,7 +112,7 @@ function personalSlides(data, c) {
   const stats = personalStats(c);
   const [lead, ...rest] = stats;
   const hl = insights.highlight;
-  const kind = { pr_merged: 'Merged PR', pr_open: 'Open PR', pr_closed: 'PR', issue: 'Issue', discussion: 'Discussion', translation: 'Translations' };
+  const kind = { pr_merged: 'Merged PR', pr_open: 'Open PR', pr_closed: 'PR', issue: 'Issue', comment: 'Comment', discussion: 'Discussion', translation: 'Translations' };
 
   const slides = [
     {
@@ -127,9 +125,9 @@ function personalSlides(data, c) {
     },
     {
       tone: 'lavender',
-      label: 'Your role',
+      label: 'Your 2026',
       html: `
-        <p class="story-kicker">Your 2026 role</p>
+        <p class="story-kicker">Your 2026</p>
         <p class="story-mega story-mega--word">${escapeHtml(insights.role.name)}</p>
         <p class="story-lead">${escapeHtml(insights.role.line)}</p>`
     },
@@ -157,6 +155,7 @@ function personalSlides(data, c) {
         <p class="story-kicker">Your 2026 highlight</p>
         <p class="story-title story-title--sm">${escapeHtml(hl.summary || hl.title)}</p>
         <p class="story-meta">${escapeHtml(kind[hl.kind] || 'Contribution')} #${hl.number} · ${escapeHtml(hl.date)}</p>
+        ${hl.availability ? `<p class="story-meta">${escapeHtml(hl.availability)}</p>` : ''}
         <div class="story-actions">
           <a class="story-btn" href="${escapeHtml(hl.url)}" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
         </div>`

@@ -34,6 +34,9 @@ Every account active in 2026 was audited manually. Accounts with `type === 'Bot'
 - **Bot PR reviews:** 27
 - **Bot comments (issue/PR + inline review):** 132
 
+### AI-Assisted Commits
+Commits that people wrote with AI tools count as their own: `280` of the `1,003` human commits on `master` carry an AI co-author line (`Co-Authored-By:` Claude or Copilot). Not every tool adds that line, so read it as a minimum. Commits authored by the AI accounts themselves are excluded as listed above.
+
 ### Identity Resolution
 - Commits are matched to verified GitHub logins via GitHub’s commits API (`author.login`).
 - GitHub returned no author login for five commits in [PR #2149](https://github.com/cboard-org/cboard/pull/2149). The builder credits those five commits to `@emjlinn` by their full commit IDs.
@@ -50,6 +53,7 @@ Every account active in 2026 was audited manually. Accounts with `type === 'Bot'
 | **Issues closed vs. resolved (198 / 143)** | GitHub issues (strictly excluding PRs) closed during 2026: `42` closed as `NOT_PLANNED` (33) or `DUPLICATE` (9); `156` closed as `COMPLETED`. During manual inspection of the December 11, December 17 and December 20 backlog triage, `13` `COMPLETED` issues (`#758`, `#950`, `#1296`, `#1337`, `#1420`, `#1461`, `#1508`, `#1578`, `#1579`, `#1580`, `#1810`, `#1843`, `#2001`) were explicitly noted as having been resolved in prior years (2019–2025) and are separated as **historical housekeeping closures**, leaving **143** issues resolved by 2026 work. |
 | **Open backlog (Jan 1 → Dec 23)** | Reconstructed from each issue/PR’s `createdAt`, `CLOSED_EVENT`, and `REOPENED_EVENT` timeline timestamps so reopened items are counted accurately at both boundaries. |
 | **PR change types & product areas** | Deterministic rule-based classification combining PR titles, conventional commit prefixes, labels, and changed file paths. **Change types** are mutually exclusive (sum = 264); **Product areas** are multi-label (a single PR can touch multiple areas). |
+| **Architecture docs (0 → 2)** | Markdown files under `docs/` at the baseline and snapshot commits. Images are not counted. |
 | **Dependency changes (14 added / 15 removed / 28 updated)** | `dependencies` and `devDependencies` in `package.json` compared between the baseline commit (`3b2dcfec`) and the snapshot commit (`e03d1128`). |
 | **CHAOSS Contributor Absence Factor** | Minimum number of distinct human contributors accounting for ≥50% of merged human PRs (2) or human commits (2). |
 | **CHAOSS Time to First Human Response** | Elapsed hours from item creation to the first comment, review, or merge event by a **different human** (strictly excluding bots and self-comments). Reported as medians and interquartile ranges (IQR) rather than means. |
@@ -64,6 +68,10 @@ Each feature in “What’s new” credits the people who wrote merged code for 
 3. Supporting fixes, alphabetically.
 
 Reviews, tests and documentation alone are not credited as building a feature. Board sync links #2114, the version that shipped; the first implementation (#2097) was reverted in #2113 the same day.
+
+### Release status
+
+The three features in “What’s new” are in release `1.42.5` or earlier; one supporting fix, #2581, ships with 1.43. Newcomers’ highlighted PRs marked “Merged, coming after 1.43” were merged to `master` after `release/1.43` branched, checked by commit ancestry against `qa-v1.43.0-rc.7`.
 
 ## 5. Independent Verification
 
