@@ -947,7 +947,8 @@ main[data-state='loading'] ~ .site-footer {
   color: var(--ink-secondary);
 }
 
-.mission-contributors a {
+.mission-contributors a,
+.personal-role a {
   font-weight: 700;
   color: var(--brand-ink);
   text-decoration: underline;
@@ -955,7 +956,8 @@ main[data-state='loading'] ~ .site-footer {
   text-underline-offset: 2px;
 }
 
-.mission-contributors a:hover {
+.mission-contributors a:hover,
+.personal-role a:hover {
   text-decoration-color: currentColor;
 }
 
@@ -1755,7 +1757,7 @@ main[data-state='loading'] ~ .site-footer {
   overflow-wrap: anywhere;
 }
 
-.personal-identity a {
+.personal-identity h3 a {
   text-decoration: none;
 }
 
@@ -1944,7 +1946,8 @@ main[data-state='loading'] ~ .site-footer {
   #personal .chapter-header { margin-bottom: 18px; }
   .text-input, .select-input { width: 100%; min-width: 0; font-size: 1rem; }
   .personal-actions button { width: 100%; }
-  .seg-btn { flex: 1 1 auto; padding: 6px 8px; }
+  .segmented-control { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .seg-btn { padding: 6px 8px; }
   .quiz-card { padding: 14px; }
   .quiz-question { min-height: 0; }
 }
@@ -2138,6 +2141,11 @@ html.story-open body {
   pointer-events: auto;
 }
 
+.story-content a[data-pick-contributor] {
+  color: inherit;
+  outline-color: var(--story-accent);
+}
+
 .story-kicker {
   margin: 0 0 8px;
   font: 800 0.85rem var(--font-display);
@@ -2262,13 +2270,32 @@ html.story-open body {
   to { transform: scaleY(1); }
 }
 
+/* Keep the headline in view and let the names share the height that is left. */
+.story-slide:has(.story-people) { padding-inline: 16px; }
+
+.story-content:has(.story-people) {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
 .story-people {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px 12px;
+  grid-auto-rows: minmax(24px, 1fr);
+  gap: 8px 12px;
   margin: 22px 0 0;
   padding: 0;
   list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.story-people .story-avatar {
+  width: auto;
+  height: 100%;
+  max-height: 36px;
+  aspect-ratio: 1;
 }
 
 .story-people li {
@@ -2276,13 +2303,27 @@ html.story-open body {
   align-items: center;
   gap: 8px;
   min-width: 0;
-  font: 700 0.85rem var(--font-body);
+  font: 700 0.8rem/1.1 var(--font-body);
 }
 
 .story-people span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+@media (max-height: 840px) {
+  .story-content:has(.story-people) .story-mega { font-size: max(2.5rem, 8dvh); }
+  .story-people { margin-top: 12px; row-gap: clamp(2px, 2dvh - 10px, 8px); }
+}
+
+@media (max-width: 365px), (max-height: 640px) {
+  .story-people li { font-size: 0.75rem; line-height: 1; }
+}
+
+/* Too short for every name: let the list scroll. */
+@media (max-height: 567px) {
+  .story-people { pointer-events: auto; }
 }
 
 .story-chips {
@@ -2366,6 +2407,13 @@ html.story-open body {
   font: 600 0.75rem var(--font-body);
   color: var(--story-muted);
   pointer-events: none;
+}
+
+.story-hint-touch { display: none; }
+
+@media (pointer: coarse) {
+  .story-hint-touch { display: inline; }
+  .story-hint-keys { display: none; }
 }
 
 .story.is-final .story-hint,

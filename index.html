@@ -31,7 +31,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./src/styles.css?v=2" />
+    <link rel="stylesheet" href="./src/styles.css?v=3" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -45,8 +45,8 @@
 
         <nav class="chapter-nav" aria-label="Story chapters">
           <ul class="chapter-nav-list">
-            <li><a href="#trivia" class="chapter-pill">Quiz</a></li>
             <li><a href="#mission" class="chapter-pill">What’s new</a></li>
+            <li><a href="#trivia" class="chapter-pill">Quiz</a></li>
             <li><a href="#hits" class="chapter-pill">Stories</a></li>
             <li><a href="#under-the-hood" class="chapter-pill">Under the hood</a></li>
             <li><a href="#recognition" class="chapter-pill">People</a></li>
@@ -109,7 +109,17 @@
       <!-- Shown under the hero while loading; moves above it if the data can't load. -->
       <div id="app-status" class="app-status" role="status" aria-live="polite">Loading…</div>
 
-      <section id="trivia" class="chapter chapter--tinted" aria-labelledby="trivia-heading">
+      <section id="mission" class="chapter chapter--tinted" aria-labelledby="mission-heading">
+        <div class="container">
+          <div class="chapter-header">
+            <h2 id="mission-heading">What’s new</h2>
+          </div>
+
+          <div class="mission-grid" id="mission-grid"></div>
+        </div>
+      </section>
+
+      <section id="trivia" class="chapter" aria-labelledby="trivia-heading">
         <div class="container">
           <div class="quiz-header-row">
             <div>
@@ -119,16 +129,6 @@
             <span class="quiz-score-pill" id="quiz-score" aria-live="polite">0 of 4 answered</span>
           </div>
           <div class="quiz-grid" id="quiz-grid"></div>
-        </div>
-      </section>
-
-      <section id="mission" class="chapter" aria-labelledby="mission-heading">
-        <div class="container">
-          <div class="chapter-header">
-            <h2 id="mission-heading">What’s new</h2>
-          </div>
-
-          <div class="mission-grid" id="mission-grid"></div>
         </div>
       </section>
 
@@ -249,7 +249,7 @@
         <div class="container">
           <div class="chapter-header">
             <h2 id="personal-heading">Find your 2026 recap</h2>
-            <p class="viz-subtitle personal-lead">Every contribution counts, from a single comment to a hundred PRs.</p>
+            <p class="viz-subtitle personal-lead">Contributed to Cboard on GitHub this year? Find your personal recap.</p>
           </div>
           <div class="picker-field">
             <label for="contributor-search" class="sr-only">Search by GitHub username</label>
@@ -307,6 +307,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./src/app.js?v=2"></script>
+    <script type="module" src="./src/app.js?v=3"></script>
   </body>
 </html>

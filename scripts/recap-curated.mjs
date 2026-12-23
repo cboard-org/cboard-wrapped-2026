@@ -25,7 +25,7 @@
 export const RECAP_CURATED = {
   shayc: {
     role: { name: 'Reliability', line: 'Modernized Cboard’s tests and teamed up on backups that keep every picture.' },
-    focus: 'Backups, testing and reliability',
+    focus: 'backups, testing and reliability',
     highlight: { number: 2667, summary: 'Backups that keep every picture' },
     stats: [
       { num: '129', label: 'PRs merged' },
@@ -38,7 +38,7 @@ export const RECAP_CURATED = {
   },
   RodriSanchez1: {
     role: { name: 'Sync lead', line: 'Shipped board sync across devices and moved storage to IndexedDB.' },
-    focus: 'Board sync and storage',
+    focus: 'board sync and storage',
     highlight: { number: 2114, summary: 'Boards that follow you across devices' },
     stats: [
       { num: '51', label: 'PRs merged' },
@@ -49,7 +49,7 @@ export const RECAP_CURATED = {
   },
   martinbedouret: {
     role: { name: 'Access', line: 'Built blink to speak, so people can select symbols by blinking.' },
-    focus: 'Accessibility and installed apps',
+    focus: 'accessibility and installed apps',
     highlight: { number: 2330, summary: 'Blink to speak: select symbols by blinking at a camera' },
     stats: [
       { num: '20', label: 'PRs merged' },
@@ -58,7 +58,7 @@ export const RECAP_CURATED = {
   },
   magush27: {
     role: { name: 'Sync & safety', line: 'Made board sync clearer and editing safer with PIN protection.' },
-    focus: 'Sync and caregiver tools',
+    focus: 'sync and caregiver tools',
     highlight: { number: 2101, summary: 'A sync button that shows where your boards stand' },
     stats: [
       { num: '15', label: 'PRs merged' },
@@ -67,7 +67,7 @@ export const RECAP_CURATED = {
   },
   tomivm: {
     role: { name: 'Sync architecture', line: 'Designed the sync engine and added a fourth symbol library.' },
-    focus: 'Sync architecture and symbols',
+    focus: 'sync architecture and symbols',
     // Merged into the sync branch that shipped through #2114.
     highlight: { number: 2120, summary: 'A cleaner architecture for board sync' },
     stats: [
@@ -77,47 +77,47 @@ export const RECAP_CURATED = {
   },
   eturino: {
     role: { name: 'First merged PR', line: 'Asked for offline Global Symbols, then built it with @RodriSanchez1.' },
-    focus: 'Offline symbols',
+    focus: 'offline symbols',
     highlight: { number: 2244, summary: 'Symbols stay visible offline' }
   },
   MikeFTV: {
     role: { name: 'First merged PR', line: 'Kept people’s boards safe when storage is slow.' },
-    focus: 'Saving and storage',
+    focus: 'saving and storage',
     highlight: { number: 2581, summary: 'Boards stay safe when storage is slow' }
   },
   'pando-b': {
     role: { name: 'First merged PR', line: 'Kept people signed in when other services fail.' },
-    focus: 'Sign-in',
+    focus: 'sign-in',
     highlight: { number: 2585, summary: 'Boards stay put when other services fail' }
   },
   emjlinn: {
     role: { name: 'First merged PR', line: 'Made board export clearer, with its own buttons.' },
-    focus: 'Board export',
+    focus: 'board export',
     highlight: { number: 2149, summary: 'A clearer Export page with its own buttons' }
   },
   ctalegre: {
     role: { name: 'First merged PR', line: 'Brought the guided tours into dark mode.' },
-    focus: 'Guided tours',
+    focus: 'guided tours',
     highlight: { number: 2435, summary: 'Readable guided tours in dark mode' }
   },
   '1sh22': {
     role: { name: 'First merged PR', line: 'Made keyboard navigation and symbol-pack imports dependable.' },
-    focus: 'Keyboard navigation and symbol imports',
+    focus: 'keyboard navigation and symbol imports',
     highlight: { number: 2603, summary: 'Smooth arrow-key navigation on fixed boards' }
   },
   TafsirFaiyaz: {
     role: { name: 'First merged PR', line: 'Made a language dialog work for keyboard and screen-reader users.' },
-    focus: 'Accessibility',
+    focus: 'accessibility',
     highlight: { number: 2583, summary: 'A language dialog for keyboards and screen readers' }
   },
   Cat441: {
     role: { name: 'First merged PR', line: 'Made printing and tile sound uploads more dependable.' },
-    focus: 'Printing and tile sounds',
+    focus: 'printing and tile sounds',
     highlight: { number: 2611, summary: 'Print is ready again after a failed export' }
   },
   'Subhadip-Paul2006': {
     role: { name: 'First merged PR', line: 'Fixed the sync status, then made it easier to see where you are when using a keyboard.' },
-    focus: 'Sync and project health',
+    focus: 'sync and project health',
     highlight: { number: 2610, summary: 'The sync button shows the right status after a restart' }
   },
   Basheer009: {
@@ -127,17 +127,17 @@ export const RECAP_CURATED = {
   },
   kalongol: {
     role: { name: 'First merged PR', line: 'Made board import accept only files that hold a real board.' },
-    focus: 'Board import',
+    focus: 'board import',
     highlight: { number: 2472, summary: 'Board imports check for a real board first' }
   },
   jay23606: {
     role: { name: 'First merged PR', line: 'Kept board collections tidy when someone deletes a board.' },
-    focus: 'Board management',
+    focus: 'board management',
     highlight: { number: 2600, summary: 'Board collections stay tidy when a board is deleted' }
   },
   'Puneet-S16': {
     role: { name: 'First merged PR', line: 'Kept people’s symbol searches out of app telemetry.' },
-    focus: 'Privacy',
+    focus: 'privacy',
     highlight: { number: 2693, summary: 'Symbol searches stay out of telemetry' }
   },
   'pranaykhodade1922-dot': {
@@ -147,63 +147,63 @@ export const RECAP_CURATED = {
   },
   slvs26: {
     role: { name: 'First merged PR', line: 'Made exports keep empty boards and print every tile.' },
-    focus: 'Board export and printing',
+    focus: 'board export and printing',
     highlight: { number: 2698, summary: 'Exports keep empty boards and print every tile' }
   },
   lkienkle11: {
     role: { name: 'First merged PR', line: 'Kept offline pictures loading, then came back to make copying boards more reliable.' },
-    focus: 'Offline pictures',
+    focus: 'offline pictures',
     highlight: { number: 2710, summary: 'Offline pictures keep loading without an app restart' }
   },
   searchformyusername: {
     role: { name: 'First merged PR', line: 'Made sure folders still open the right board after a sync.' },
-    focus: 'Board sync',
+    focus: 'board sync',
     highlight: { number: 2727, summary: 'Folders open the right board after a sync' }
   },
   'Yosr-Bejaoui': {
     role: { name: 'First merged PR', line: 'Made keyboard navigation skip greyed-out buttons.' },
-    focus: 'Keyboard access',
+    focus: 'keyboard access',
     highlight: { number: 2729, summary: 'Keyboard navigation skips unavailable buttons' }
   },
   DeepakMeena77: {
     role: { name: 'First merged PR', line: 'Named the navigation buttons for screen readers and improved voice recording.' },
-    focus: 'Accessibility and stability',
+    focus: 'accessibility and stability',
     highlight: { number: 2451, summary: 'Navigation buttons with names for screen readers' }
   },
   mdabydeen: {
     role: { name: 'First merged PR', line: 'Made sure a single-board backup imports, even if it links to a deleted board.' },
-    focus: 'Board backups',
+    focus: 'board backups',
     highlight: { number: 2723, summary: 'Single-board backups import cleanly' }
   },
   'eddyflores100-lang': {
     role: { name: 'First merged PR', line: 'Gave the Scanning and Speech settings names that screen readers can use.' },
-    focus: 'Accessibility',
+    focus: 'accessibility',
     highlight: { number: 2733, summary: 'Scanning and Speech settings with names for screen readers' }
   },
   FawwazLawal: {
     role: { name: 'First merged PR', line: 'Made sure you can still choose which board a folder opens when the server is down.' },
-    focus: 'Board loading',
+    focus: 'board loading',
     highlight: { number: 2734, summary: 'Choose a folder’s board from those saved on the device' }
   },
   'Abdullah-5603': {
     role: { name: 'First merged PR', line: 'Sorted out mobile exports for boards with names like “Home/Food”.' },
-    focus: 'Mobile export',
+    focus: 'mobile export',
     highlight: { number: 2756, summary: 'Export boards with names like “Home/Food” on mobile' }
   },
   'peteti-avinash': {
     role: { name: 'First merged PR', line: 'Made it easy to just try again when a board import doesn’t work.' },
-    focus: 'Board import',
+    focus: 'board import',
     highlight: { number: 2757, summary: 'Try a board import again without leaving the page' }
   },
   // Co-authors of #2667; their own PRs (#2430, #2434) were closed because it carries their work.
   paytida: {
     role: { name: 'Co-author', line: 'Co-wrote the fix that keeps pictures in backups.' },
-    focus: 'Board backups',
+    focus: 'board backups',
     highlight: { number: 2667, summary: 'Backups that keep every picture' }
   },
   yasiraj: {
     role: { name: 'Co-author', line: 'Co-wrote the fix that keeps pictures in backups.' },
-    focus: 'Board backups',
+    focus: 'board backups',
     highlight: { number: 2667, summary: 'Backups that keep every picture' }
   },
   // Their Nov 13 update on #89: full Italian pass done, over 5,000 strings corrected.
@@ -221,13 +221,13 @@ export const RECAP_CURATED = {
   // WCAG 2.1 AA audit: #2437-#2443. #2439 and #2443 are fixed.
   hectoritr: {
     role: { name: 'Accessibility', line: 'Audited the board view for accessibility and reported seven issues.' },
-    focus: 'Accessibility',
+    focus: 'accessibility',
     highlight: { number: 2439, kind: 'issue', summary: 'Keyboard focus you can see around the board' }
   },
   // Found #2755 (reported on #2751, fixed in #2756) and choosing the same import file twice (fixed in #2757).
   rafinskipg: {
     role: { name: 'Tester', line: 'Tested other people’s fixes and caught two more problems, both now fixed.' },
-    focus: 'Testing',
+    focus: 'testing',
     highlight: { number: 2755, kind: 'issue', summary: 'Mobile exports for boards with slashes or colons in their names' }
   },
   // ----- Proposals, reports, offers and comments. Lines say what the person did, without implying it was merged. -----

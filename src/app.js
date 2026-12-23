@@ -4,8 +4,9 @@
  */
 
 import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js';
-import { initPersonalWrapped, renderRecognitionAndWall } from './personal.js';
-import { initStoryMode } from './story.js';
+// Raise ?v= here, in story.js and in index.html together, so a cached file never meets a newer one.
+import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=3';
+import { initStoryMode } from './story.js?v=3';
 
 function fmt(n) {
   return Number(n).toLocaleString('en-US');
@@ -191,9 +192,7 @@ function renderMission(data) {
         <h3>${escapeHtml(m.title)}</h3>
         <p>${escapeHtml(m.benefit)}</p>
         <div class="mission-contributors">
-          Built by ${m.contributors
-            .map((u) => `<a href="?contributor=${encodeURIComponent(u)}#personal" data-pick-contributor="${escapeHtml(u)}">@${escapeHtml(u)}</a>`)
-            .join(', ')}
+          Built by ${m.contributors.map((u) => recapLink(u)).join(', ')}
         </div>
       </article>
     `
@@ -314,7 +313,7 @@ function renderGreatestHits(data) {
       return `
       <article class="hit-card">
         ${head}
-        <p>${escapeHtml(hit.description)}</p>
+        <p>${linkMentions(hit.description)}</p>
         <div class="artifact-links">
           <a class="artifact-link" aria-label="${escapeHtml(label)}: ${escapeHtml(hit.title)}" href="${escapeHtml(hit.url)}" target="_blank" rel="noopener noreferrer">
             ${escapeHtml(label)} ↗
@@ -391,7 +390,7 @@ function renderQuiz(data) {
     fb.hidden = false;
     const isExternal = /^https?:\/\//.test(q.linkUrl);
     fb.innerHTML = `
-      <p><strong>${isRight ? 'Spot on!' : 'Not quite.'}</strong> ${escapeHtml(q.explanation)}</p>
+      <p><strong>${isRight ? 'Spot on!' : 'Not quite.'}</strong> ${linkMentions(q.explanation)}</p>
       <a class="artifact-link" href="${escapeHtml(q.linkUrl)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>
         ${escapeHtml(q.linkLabel)}${isExternal ? ' ↗' : ''}
       </a>
@@ -437,11 +436,12 @@ async function boot() {
     let story = null;
     const selectContributor = initPersonalWrapped(data, { onPlayStory: (login) => story?.open(login) });
     renderRecognitionAndWall(data, selectContributor);
-    // "Built by" names open that person's recap in place; modified clicks keep the link's default.
-    document.getElementById('mission-grid').addEventListener('click', (e) => {
+    // Names open that person's recap in place; modified clicks keep the link's default.
+    document.addEventListener('click', (e) => {
       const link = e.target.closest('a[data-pick-contributor]');
       if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      story?.close();
       selectContributor(link.dataset.pickContributor, true);
     });
     initScrollSpy();

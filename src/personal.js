@@ -6,6 +6,21 @@
 import { escapeHtml } from './charts.js';
 import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js';
 
+export function recapLink(login, className = '') {
+  const name = escapeHtml(login);
+  return `<a${className ? ` class="${className}"` : ''} href="?contributor=${encodeURIComponent(login)}#personal" data-pick-contributor="${name}">@${name}</a>`;
+}
+
+/** Escape text and turn each @name in it into a link to that person's recap. */
+export function linkMentions(text) {
+  return escapeHtml(text).replace(/@([a-z\d-]+)/gi, (_, login) => recapLink(login));
+}
+
+/** "2026-09-11" -> "September 11, 2026" */
+export function longDate(date) {
+  return new Date(date).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+}
+
 function makeFallbackAvatar(login) {
   const letter = escapeHtml((login || '?').slice(0, 2).toUpperCase());
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#5D3BCB"/><text x="32" y="40" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="24" fill="#FFFFFF">${letter}</text></svg>`;
@@ -47,18 +62,12 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
         <article class="core-card">
           <img src="${escapeHtml(c.avatarUrl)}" alt="" class="avatar" width="44" height="44" loading="lazy" data-fallback-login="${escapeHtml(c.login)}" />
           <div>
-            <a class="core-login" href="?contributor=${encodeURIComponent(c.login)}#personal" data-pick-contributor="${escapeHtml(c.login)}">@${escapeHtml(c.login)}</a>
+            ${recapLink(c.login, 'core-login')}
             <p class="core-line">${escapeHtml(c.recap.role.line)}</p>
           </div>
         </article>`
       )
       .join('');
-    coreGrid.addEventListener('click', (e) => {
-      const link = e.target.closest('a[data-pick-contributor]');
-      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      onSelectContributor(link.dataset.pickContributor, true);
-    });
     attachAvatarFallbacks(coreGrid);
   }
 
@@ -97,9 +106,7 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
             data-fallback-login="${escapeHtml(item.login)}"
           />
           <div class="first-pr-body">
-            <a class="first-pr-login" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
-              @${escapeHtml(item.login)}
-            </a>
+            ${recapLink(item.login, 'first-pr-login')}
             ${
               pr
                 ? `<p class="first-pr-title">
@@ -461,7 +468,7 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
             width="68" height="68" data-fallback-login="${escapeHtml(c.login)}" />
           <div>
             <h3><a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">@${escapeHtml(c.login)}</a></h3>
-            <p class="personal-role"><span class="personal-role-name">${escapeHtml(insights.role.name)}</span> ${escapeHtml(insights.role.line)}</p>
+            <p class="personal-role"><span class="personal-role-name">${escapeHtml(insights.role.name)}</span> ${linkMentions(insights.role.line)}</p>
           </div>
         </div>
         ${facts.length ? `<ul class="personal-facts">${facts.map((f) => `<li${f.cls ? ` class="${f.cls}"` : ''}>${escapeHtml(f.text)}</li>`).join('')}</ul>` : ''}
@@ -480,7 +487,7 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
                <a href="${escapeHtml(highlight.url)}" target="_blank" rel="noopener noreferrer">
                  #${highlight.number} — ${escapeHtml(highlight.summary || highlight.title)} ↗
                </a>
-               <time>${escapeHtml(highlight.date)}</time>${highlight.availability ? `
+               <time datetime="${escapeHtml(highlight.date)}">${longDate(highlight.date)}</time>${highlight.availability ? `
                <span class="pr-availability">${escapeHtml(highlight.availability)}</span>` : ''}`
             : escapeHtml(c.firstEventDesc || 'Participated in cboard-org/cboard discussions in 2026.')}
         </div>

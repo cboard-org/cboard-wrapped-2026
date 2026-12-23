@@ -4061,7 +4061,7 @@
       "id": "community-breakthrough",
       "award": "From Idea to Impact",
       "subtitle": "",
-      "stat": "Idea → feature",
+      "stat": "Asked for it. Then built it.",
       "statLabel": "",
       "title": "From requesting a feature to building it",
       "description": "@eturino asked for Global Symbols pictures to work without a connection (#2243), then built on-device image caching with @RodriSanchez1.",
@@ -4960,7 +4960,7 @@
           "name": "First merged PR",
           "line": "Made keyboard navigation and symbol-pack imports dependable."
         },
-        "focus": "Keyboard navigation and symbol imports",
+        "focus": "keyboard navigation and symbol imports",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -5036,7 +5036,7 @@
           "name": "First merged PR",
           "line": "Sorted out mobile exports for boards with names like “Home/Food”."
         },
-        "focus": "Mobile export",
+        "focus": "mobile export",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -5954,7 +5954,7 @@
           "name": "First merged PR",
           "line": "Made printing and tile sound uploads more dependable."
         },
-        "focus": "Printing and tile sounds",
+        "focus": "printing and tile sounds",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -6099,7 +6099,7 @@
           "name": "First merged PR",
           "line": "Brought the guided tours into dark mode."
         },
-        "focus": "Guided tours",
+        "focus": "guided tours",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -6255,7 +6255,7 @@
           "name": "First merged PR",
           "line": "Named the navigation buttons for screen readers and improved voice recording."
         },
-        "focus": "Accessibility and stability",
+        "focus": "accessibility and stability",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -6395,7 +6395,7 @@
           "name": "First merged PR",
           "line": "Gave the Scanning and Speech settings names that screen readers can use."
         },
-        "focus": "Accessibility",
+        "focus": "accessibility",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -6474,7 +6474,7 @@
           "name": "First merged PR",
           "line": "Made board export clearer, with its own buttons."
         },
-        "focus": "Board export",
+        "focus": "board export",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -6572,7 +6572,7 @@
           "name": "First merged PR",
           "line": "Asked for offline Global Symbols, then built it with @RodriSanchez1."
         },
-        "focus": "Offline symbols",
+        "focus": "offline symbols",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -6704,7 +6704,7 @@
           "name": "First merged PR",
           "line": "Made sure you can still choose which board a folder opens when the server is down."
         },
-        "focus": "Board loading",
+        "focus": "board loading",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -7213,7 +7213,7 @@
           "name": "Accessibility",
           "line": "Audited the board view for accessibility and reported seven issues."
         },
-        "focus": "Accessibility",
+        "focus": "accessibility",
         "stats": null,
         "highlight": {
           "kind": "issue",
@@ -7416,7 +7416,7 @@
           "name": "First merged PR",
           "line": "Kept board collections tidy when someone deletes a board."
         },
-        "focus": "Board management",
+        "focus": "board management",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -7701,7 +7701,7 @@
           "name": "First merged PR",
           "line": "Made board import accept only files that hold a real board."
         },
-        "focus": "Board import",
+        "focus": "board import",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -8088,7 +8088,7 @@
           "name": "First merged PR",
           "line": "Kept offline pictures loading, then came back to make copying boards more reliable."
         },
-        "focus": "Offline pictures",
+        "focus": "offline pictures",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -8302,7 +8302,7 @@
           "name": "Sync & safety",
           "line": "Made board sync clearer and editing safer with PIN protection."
         },
-        "focus": "Sync and caregiver tools",
+        "focus": "sync and caregiver tools",
         "stats": [
           {
             "num": "15",
@@ -8435,7 +8435,7 @@
           "name": "Access",
           "line": "Built blink to speak, so people can select symbols by blinking."
         },
-        "focus": "Accessibility and installed apps",
+        "focus": "accessibility and installed apps",
         "stats": [
           {
             "num": "20",
@@ -8575,7 +8575,7 @@
           "name": "First merged PR",
           "line": "Made sure a single-board backup imports, even if it links to a deleted board."
         },
-        "focus": "Board backups",
+        "focus": "board backups",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -8655,7 +8655,7 @@
           "name": "First merged PR",
           "line": "Kept people’s boards safe when storage is slow."
         },
-        "focus": "Saving and storage",
+        "focus": "saving and storage",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -9156,7 +9156,7 @@
           "name": "First merged PR",
           "line": "Kept people signed in when other services fail."
         },
-        "focus": "Sign-in",
+        "focus": "sign-in",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -9217,7 +9217,7 @@
           "name": "Co-author",
           "line": "Co-wrote the fix that keeps pictures in backups."
         },
-        "focus": "Board backups",
+        "focus": "board backups",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -9287,7 +9287,7 @@
           "name": "First merged PR",
           "line": "Made it easy to just try again when a board import doesn’t work."
         },
-        "focus": "Board import",
+        "focus": "board import",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -9434,7 +9434,7 @@
           "name": "First merged PR",
           "line": "Kept people’s symbol searches out of app telemetry."
         },
-        "focus": "Privacy",
+        "focus": "privacy",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -9487,7 +9487,7 @@
           "name": "Tester",
           "line": "Tested other people’s fixes and caught two more problems, both now fixed."
         },
-        "focus": "Testing",
+        "focus": "testing",
         "stats": null,
         "highlight": {
           "kind": "issue",
@@ -9681,7 +9681,7 @@
           "name": "Sync lead",
           "line": "Shipped board sync across devices and moved storage to IndexedDB."
         },
-        "focus": "Board sync and storage",
+        "focus": "board sync and storage",
         "stats": [
           {
             "num": "51",
@@ -9957,7 +9957,7 @@
           "name": "First merged PR",
           "line": "Made sure folders still open the right board after a sync."
         },
-        "focus": "Board sync",
+        "focus": "board sync",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -10210,7 +10210,7 @@
           "name": "Reliability",
           "line": "Modernized Cboard’s tests and teamed up on backups that keep every picture."
         },
-        "focus": "Backups, testing and reliability",
+        "focus": "backups, testing and reliability",
         "stats": [
           {
             "num": "129",
@@ -10355,7 +10355,7 @@
           "name": "First merged PR",
           "line": "Made exports keep empty boards and print every tile."
         },
-        "focus": "Board export and printing",
+        "focus": "board export and printing",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -10462,7 +10462,7 @@
           "name": "First merged PR",
           "line": "Fixed the sync status, then made it easier to see where you are when using a keyboard."
         },
-        "focus": "Sync and project health",
+        "focus": "sync and project health",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -10596,7 +10596,7 @@
           "name": "First merged PR",
           "line": "Made a language dialog work for keyboard and screen-reader users."
         },
-        "focus": "Accessibility",
+        "focus": "accessibility",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -10922,7 +10922,7 @@
           "name": "Sync architecture",
           "line": "Designed the sync engine and added a fourth symbol library."
         },
-        "focus": "Sync architecture and symbols",
+        "focus": "sync architecture and symbols",
         "stats": [
           {
             "num": "13",
@@ -11237,7 +11237,7 @@
           "name": "Co-author",
           "line": "Co-wrote the fix that keeps pictures in backups."
         },
-        "focus": "Board backups",
+        "focus": "board backups",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",
@@ -11308,7 +11308,7 @@
           "name": "First merged PR",
           "line": "Made keyboard navigation skip greyed-out buttons."
         },
-        "focus": "Keyboard access",
+        "focus": "keyboard access",
         "stats": null,
         "highlight": {
           "kind": "pr_merged",

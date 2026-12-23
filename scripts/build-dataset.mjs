@@ -1349,7 +1349,7 @@ const greatestHits = [
     id: 'community-breakthrough',
     award: 'From Idea to Impact',
     subtitle: '',
-    stat: 'Idea → feature',
+    stat: 'Asked for it. Then built it.',
     statLabel: '',
     title: 'From requesting a feature to building it',
     description:

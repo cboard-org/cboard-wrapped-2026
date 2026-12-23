@@ -7,7 +7,7 @@
  */
 
 import { escapeHtml } from './charts.js';
-import { attachAvatarFallbacks, contributorInsights } from './personal.js';
+import { attachAvatarFallbacks, contributorInsights, linkMentions, longDate, recapLink } from './personal.js?v=3';
 import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js';
 
 const DURATION = 6500;
@@ -30,7 +30,7 @@ function countUp(n) {
 
 function communitySlides(data) {
   const h = data.headline;
-  const mission = data.missionHighlights[0];
+  const mission = data.missionHighlights.find((m) => m.id === 'eye-control');
   const languages = data.greatestHits.find((g) => g.id === 'nine-year-thread')?.languages;
   const firsts = data.recognition.firstEverMergedPrClass;
   const end = new Date(data.meta.windowEndUtc).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -44,6 +44,15 @@ function communitySlides(data) {
         <p class="story-mega story-accent">2026</p>
         <p class="story-lead">A look back at the year in Cboard.</p>
         <p class="story-meta">Jan 1 – ${escapeHtml(end)} · cboard-org/cboard</p>`
+    },
+    mission && {
+      tone: 'lavender',
+      label: 'A highlight of the year',
+      html: `
+        <p class="story-kicker">A highlight of the year</p>
+        <p class="story-title">${escapeHtml(mission.title)}</p>
+        <p class="story-body">${escapeHtml(mission.benefit)}</p>
+        <p class="story-meta">Thanks to ${mission.contributors.map((u) => recapLink(u)).join(', ')}</p>`
     },
     {
       tone: 'sky',
@@ -62,15 +71,6 @@ function communitySlides(data) {
         <p class="story-mega">${countUp(h.humanPrsMerged)}</p>
         <p class="story-lead">pull requests merged.</p>`
     },
-    mission && {
-      tone: 'lavender',
-      label: 'A highlight of the year',
-      html: `
-        <p class="story-kicker">A highlight of the year</p>
-        <p class="story-title">${escapeHtml(mission.title)}</p>
-        <p class="story-body">${escapeHtml(mission.benefit)}</p>
-        <p class="story-meta">Thanks to ${mission.contributors.map((u) => `@${escapeHtml(u)}`).join(', ')}</p>`
-    },
     languages?.length && {
       tone: 'dark',
       label: 'Translators',
@@ -80,6 +80,7 @@ function communitySlides(data) {
         <p class="story-lead">languages taken on by volunteer proofreaders, on a translation thread from 2017.</p>
         <p class="story-body">${escapeHtml(languages.join(', ').replace(/, ([^,]*)$/, ' and $1'))}.</p>`
     },
+    // Names stay plain text here: links would catch the taps meant for "next".
     firsts.length && {
       tone: 'green',
       label: 'First-time contributors',
@@ -96,7 +97,7 @@ function communitySlides(data) {
       final: true,
       html: `
         <p class="story-title">Now see yours.</p>
-        <p class="story-lead">A comment, a translation, a bug report or a hundred PRs: every 2026 contributor has a recap.</p>
+        <p class="story-lead">Contributed to Cboard on GitHub this year? Find your personal recap.</p>
         <div class="story-actions">
           <button type="button" class="story-btn story-btn--primary" data-story-action="find-recap">Find your recap</button>
           <button type="button" class="story-btn" data-story-action="explore">Explore the full year</button>
@@ -129,7 +130,7 @@ function personalSlides(data, c) {
       html: `
         <p class="story-kicker">Your 2026</p>
         <p class="story-mega story-mega--word">${escapeHtml(insights.role.name)}</p>
-        <p class="story-lead">${escapeHtml(insights.role.line)}</p>`
+        <p class="story-lead">${linkMentions(insights.role.line)}</p>`
     },
     lead && {
       tone: 'yellow',
@@ -145,7 +146,7 @@ function personalSlides(data, c) {
       html: `
         <p class="story-kicker">${c.activeDaysCount > 1 ? 'Your busiest month' : 'You showed up in'}</p>
         <p class="story-mega story-mega--word">${escapeHtml(insights.busiestMonth)}</p>
-        ${insights.focus ? `<p class="story-lead">Mostly working on ${escapeHtml(insights.focus)}.</p>` : ''}
+        ${insights.focus ? `<p class="story-lead">Mostly worked on ${escapeHtml(insights.focus)}.</p>` : ''}
 `
     },
     hl && {
@@ -154,7 +155,7 @@ function personalSlides(data, c) {
       html: `
         <p class="story-kicker">Your 2026 highlight</p>
         <p class="story-title story-title--sm">${escapeHtml(hl.summary || hl.title)}</p>
-        <p class="story-meta">${escapeHtml(kind[hl.kind] || 'Contribution')} #${hl.number} · ${escapeHtml(hl.date)}</p>
+        <p class="story-meta">${escapeHtml(kind[hl.kind] || 'Contribution')} #${hl.number} · ${longDate(hl.date)}</p>
         ${hl.availability ? `<p class="story-meta">${escapeHtml(hl.availability)}</p>` : ''}
         <div class="story-actions">
           <a class="story-btn" href="${escapeHtml(hl.url)}" target="_blank" rel="noopener noreferrer">Open on GitHub ↗</a>
@@ -219,7 +220,10 @@ export function initStoryMode(data, { onFindRecap } = {}) {
         <button type="button" class="story-zone story-zone--prev" aria-label="Previous slide"></button>
         <button type="button" class="story-zone story-zone--next" aria-label="Next slide"></button>
         <div class="story-slide" role="group" aria-live="polite"></div>
-        <p class="story-hint" aria-hidden="true">Tap to continue · hold to pause</p>
+        <p class="story-hint" aria-hidden="true">
+          <span class="story-hint-touch">Tap to continue · hold to pause</span>
+          <span class="story-hint-keys">← → to navigate · Space to pause</span>
+        </p>
       </div>`;
     document.body.appendChild(root);
 
@@ -259,6 +263,8 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     root.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-story-action]');
       if (btn) handleAction(btn.dataset.storyAction, btn);
+      // On very short screens the list of names scrolls and covers the tap zones, so a tap on it continues.
+      else if (e.target.closest('.story-people')) go(idx + 1);
     });
 
     // Listen on the document: focus can sit outside the dialog right after a deep link opens it.
