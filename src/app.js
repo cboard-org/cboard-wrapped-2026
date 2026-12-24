@@ -3,10 +3,10 @@
  * Loads precomputed ./data/wrapped-2026.json (zero runtime GitHub API calls).
  */
 
-import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js?v=9';
+import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js?v=10';
 // Raise ?v= here, in story.js and in index.html together, so a cached file never meets a newer one.
-import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=9';
-import { initStoryMode } from './story.js?v=9';
+import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=10';
+import { initStoryMode } from './story.js?v=10';
 
 function fmt(n) {
   return Number(n).toLocaleString('en-US');
@@ -141,7 +141,7 @@ function renderMission(data) {
   grid.innerHTML = data.missionHighlights.slice(0, 3)
     .map(
       (m) => `
-      <article class="mission-card">
+      <article class="mission-card" data-feature="${escapeHtml(m.id)}">
         <h3>${escapeHtml(titles[m.id])}</h3>
         <p hidden>${escapeHtml(m.benefit)}</p>
         <div class="mission-contributors">
@@ -241,6 +241,28 @@ function renderInvisibleWork(data) {
   `;
 }
 
+function celebratePerfectScore(result) {
+  result.classList.add('is-perfect');
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const colors = ['var(--sky-bar)', 'var(--sun)', 'var(--lavender-bar)', 'var(--green-bar)'];
+  const spread = result.offsetWidth * 0.46;
+  for (let i = 0; i < 16; i++) {
+    const piece = document.createElement('span');
+    piece.setAttribute('aria-hidden', 'true');
+    piece.style.background = colors[i % colors.length];
+    result.append(piece);
+    const x = (i / 7.5 - 1) * spread;
+    const y = 38 + Math.random() * 42;
+    const burst = piece.animate([
+      { transform: 'translate(0, 0)', easing: 'ease-out' },
+      { transform: `translate(${x * 0.7}px, -${y}px) rotate(150deg)`, offset: 0.4, opacity: 1, easing: 'ease-in' },
+      { transform: `translate(${x}px, -6px) rotate(360deg)`, opacity: 0 }
+    ], { duration: 650 + Math.random() * 250, fill: 'forwards' });
+    burst.onfinish = () => piece.remove();
+  }
+}
+
 function renderQuiz({ trivia: { quiz } }) {
   const grid = document.getElementById('quiz-grid');
   const title = document.getElementById('trivia-heading');
@@ -258,11 +280,11 @@ function renderQuiz({ trivia: { quiz } }) {
       <div class="quiz-round" inert>
         <h3 class="quiz-question" tabindex="-1">${escapeHtml(q.question)}</h3>
         <div class="quiz-options">
-          ${q.tiles ? `<span class="quiz-tiles">${q.tiles.map(tile => `
-            <span><img src="./assets/mulberry/${escapeHtml(tile.file)}" alt="" width="54" height="54">${escapeHtml(tile.label)}</span>`).join('')}</span>` : ''}
           ${q.options.map((opt) => `
             <button type="button" class="quiz-opt-btn" data-opt="${escapeHtml(opt.id)}">
-              <span>${escapeHtml(opt.label)}</span>
+              ${opt.sample
+                ? `<span class="quiz-letter" aria-hidden="true">${escapeHtml(opt.sample)}</span><span class="sr-only">${escapeHtml(opt.label)}</span>`
+                : escapeHtml(opt.label)}
             </button>`).join('')}
         </div>
         <div class="quiz-feedback" tabindex="-1" inert>
@@ -318,11 +340,13 @@ function renderQuiz({ trivia: { quiz } }) {
     const round = grid.children[index];
     if (progress.value === quiz.length) {
       // Finish where Next used to be. Only a separate, deliberate replay can restart the quiz.
-      const result = `${correct} of ${quiz.length} correct`;
-      title.textContent = 'Quiz complete';
+      const perfect = correct === quiz.length;
+      const result = round.querySelector('.quiz-result');
+      result.textContent = `${correct} of ${quiz.length} correct`;
+      title.textContent = perfect ? 'Perfect score!' : 'Quiz complete';
       score.classList.add('sr-only');
-      score.textContent = `Quiz complete. ${result}.`;
-      round.querySelector('.quiz-result').textContent = result;
+      score.textContent = `${title.textContent} ${result.textContent}.`;
+      if (perfect) celebratePerfectScore(result);
       replay.hidden = false;
     }
 
@@ -387,7 +411,7 @@ async function boot() {
   const statusEl = document.getElementById('app-status');
 
   try {
-    const res = await fetch('./data/wrapped-2026.json?v=9');
+    const res = await fetch('./data/wrapped-2026.json?v=10');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     // Everything below runs before the next paint, so the page appears already filled.
@@ -400,26 +424,18 @@ async function boot() {
     renderRhythm(data);
     renderInvisibleWork(data);
 
-    let story = null;
-    const selectContributor = initPersonalWrapped(data, { onPlayStory: (login) => story?.open(login) });
+    const story = initStoryMode(data);
+    const selectContributor = initPersonalWrapped(data, { onPlayStory: story.open });
     renderRecognitionAndWall(data, selectContributor);
     // Names open that person's recap in place; modified clicks keep the link's default.
     document.addEventListener('click', (e) => {
       const link = e.target.closest('a[data-pick-contributor]');
       if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
-      story?.close();
+      story.close();
       selectContributor(link.dataset.pickContributor, true);
     });
     initScrollSpy();
-
-    story = initStoryMode(data, {
-      onFindRecap: () => {
-        document.getElementById('personal')?.scrollIntoView({ behavior: 'auto' });
-        document.getElementById('contributor-search')?.focus({ preventScroll: true });
-      }
-    });
-    document.querySelectorAll('[data-play-story]').forEach((btn) => btn.addEventListener('click', () => story.open(null)));
 
     statusEl.textContent = '';
     statusEl.classList.add('is-hidden');

@@ -3,8 +3,8 @@
  * Inclusive of both heavy code maintainers and single-comment translators / issue reporters.
  */
 
-import { escapeHtml } from './charts.js?v=9';
-import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js?v=9';
+import { escapeHtml } from './charts.js?v=10';
+import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js?v=10';
 
 export function recapLink(login, className = '') {
   const name = escapeHtml(login);
@@ -266,6 +266,7 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
   const recapUrl = (login) => {
     const url = new URL(window.location.href);
     url.searchParams.set('contributor', login);
+    url.searchParams.delete('story');
     url.hash = 'personal';
     return url.href;
   };
@@ -511,7 +512,7 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
       confirmAction(download, `Downloaded personal card for @${c.login} (1200×630 PNG).`);
     });
 
-    document.getElementById('play-personal-story')?.addEventListener('click', () => onPlayStory(c.login));
+    document.getElementById('play-personal-story')?.addEventListener('click', () => onPlayStory(c));
 
     const copy = document.getElementById('copy-personal-link');
     copy.addEventListener('click', async () => {
@@ -549,10 +550,20 @@ export function initPersonalWrapped(data, { onPlayStory } = {}) {
   });
 
   // Preserve old contributor-only links and normalize stale chapter fragments.
-  const requested = (new URLSearchParams(location.search).get('contributor') || '').trim().replace(/^@/, '');
+  const url = new URL(location.href);
+  const requested = (url.searchParams.get('contributor') || '').trim().replace(/^@/, '');
   const found = requested ? byLower.get(requested.toLowerCase()) : null;
-  if (found) renderRecap(found.login);
-  // Only echo values shaped like GitHub usernames, so a crafted link can't put arbitrary text on the page.
-  else renderEmpty(/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(requested) ? requested : null);
+  if (found) {
+    renderRecap(found.login);
+    if (url.searchParams.get('story') === '1') onPlayStory?.(found);
+  } else {
+    // Old community story links now land on the page.
+    if (url.searchParams.has('story')) {
+      url.searchParams.delete('story');
+      history.replaceState(null, '', url.href);
+    }
+    // Only echo values shaped like GitHub usernames.
+    renderEmpty(/^[a-z\d](?:[a-z\d-]{0,38})$/i.test(requested) ? requested : null);
+  }
   return renderRecap;
 }

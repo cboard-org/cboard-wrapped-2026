@@ -4280,6 +4280,27 @@
       },
       {
         "id": "q2",
+        "question": "A contributor asked for fonts with a “single-storey” a. Can you spot it?",
+        "options": [
+          {
+            "id": "a",
+            "sample": "a",
+            "label": "A small loop with a curved stroke above it"
+          },
+          {
+            "id": "b",
+            "sample": "ɑ",
+            "label": "A round loop with a straight stem on the right"
+          }
+        ],
+        "correctId": "b",
+        "explanation": "It’s the one many of us write by hand. @hectoritr asked for this shape because some people find it easier to read.",
+        "linkLabel": "Read the request",
+        "linkUrl": "https://github.com/cboard-org/cboard/issues/2433",
+        "period": "November"
+      },
+      {
+        "id": "q3",
         "question": "What did an automatic translation of Cboard’s blog turn the name “Martin” into?",
         "options": [
           {
@@ -4304,35 +4325,6 @@
         "linkLabel": "Read the note",
         "linkUrl": "https://github.com/cboard-org/cboard/issues/89#issuecomment-6849028375",
         "period": "November"
-      },
-      {
-        "id": "q3",
-        "period": "December",
-        "question": "You tap these two tiles in order. What does Ctrl+Y repeat on Windows?",
-        "tiles": [
-          {
-            "label": "I want",
-            "file": "want_,_to.svg"
-          },
-          {
-            "label": "pizza",
-            "file": "pizza_2.svg"
-          }
-        ],
-        "options": [
-          {
-            "id": "a",
-            "label": "Just “pizza”"
-          },
-          {
-            "id": "b",
-            "label": "The whole phrase “I want pizza”"
-          }
-        ],
-        "correctId": "a",
-        "explanation": "“Pizza!” The shortcut repeats the last spoken tile. @pranaykhodade1922-dot fixed it in their first Cboard pull request.",
-        "linkLabel": "See the December fix",
-        "linkUrl": "https://github.com/cboard-org/cboard/pull/2694"
       }
     ]
   },

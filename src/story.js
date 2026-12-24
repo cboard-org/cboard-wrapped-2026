@@ -1,14 +1,14 @@
 /**
  * Story mode: a full-screen, tap-through "Wrapped" player.
- * Two stories: Cboard's year (no contributor) and one person's year (?contributor=x&story=1).
+ * Each contributor has a shareable personal story (?contributor=x&story=1).
  *
  * Controls: tap right / → for next, tap left / ← for back, hold or Space to pause, Esc to close.
  * Slides auto-advance unless the person prefers reduced motion; a Pause button is always shown.
  */
 
-import { escapeHtml } from './charts.js?v=9';
-import { attachAvatarFallbacks, contributorInsights, longDate, recapLink } from './personal.js?v=9';
-import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js?v=9';
+import { escapeHtml } from './charts.js?v=10';
+import { attachAvatarFallbacks, contributorInsights, longDate, recapLink } from './personal.js?v=10';
+import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js?v=10';
 
 const DURATION = 6500;
 const HOLD_MS = 220;
@@ -18,105 +18,14 @@ const fmt = (n) => Number(n).toLocaleString('en-US');
 /** "PRs Merged" -> "PRs merged": sentence case that keeps the PR acronym. */
 const sentence = (label) => label.toLowerCase().replace(/\bpr(s?)\b/g, 'PR$1');
 
-function avatar(c, size, extraClass = '') {
-  return `<img src="${escapeHtml(c.avatarUrl)}" alt="" width="${size}" height="${size}" class="story-avatar ${extraClass}" data-fallback-login="${escapeHtml(c.login)}" />`;
+function avatar(c) {
+  return `<img src="${escapeHtml(c.avatarUrl)}" alt="" width="120" height="120" class="story-avatar" data-fallback-login="${escapeHtml(c.login)}" />`;
 }
 
 /** A big number that counts up when its slide appears. */
 function countUp(n) {
   // Screen readers get the final number once; the animating copy is hidden so it isn't read digit by digit.
   return `<span class="story-count" data-count="${Number(n)}" aria-hidden="true">${fmt(n)}</span><span class="sr-only">${fmt(n)}</span>`;
-}
-
-function communitySlides(data) {
-  const h = data.headline;
-  const mission = data.missionHighlights.find((m) => m.id === 'eye-control');
-  const credits = data.greatestHits.find((g) => g.id === 'nine-year-thread')?.proofreaders || {};
-  const proofreaders = data.contributors.filter((c) => Object.prototype.hasOwnProperty.call(credits, c.login));
-  const firsts = data.recognition.firstEverMergedPrClass;
-  const lead = data.greatestHits.find((hit) => hit.id === 'community-breakthrough');
-  const author = data.contributors.find((c) => c.login === lead?.login);
-
-  const slides = [
-    {
-      tone: 'hero',
-      label: 'Intro',
-      html: `
-        <p class="story-kicker">Cboard Wrapped</p>
-        <p class="story-mega story-accent">2026</p>
-        ${document.querySelector('.hero-tiles')?.outerHTML || ''}
-        <p class="story-body">${escapeHtml(document.getElementById('about-cboard').textContent)}</p>`
-    },
-    mission && {
-      tone: 'lavender',
-      label: 'What’s new',
-      html: `
-        <img class="mission-symbol" src="./assets/mulberry/blink_,_to.svg" alt="" width="96" height="96" />
-        <p class="story-kicker">What’s new</p>
-        <p class="story-title">${escapeHtml(mission.title)}</p>
-        <p class="story-body">${escapeHtml(mission.benefit)}</p>`,
-      links: `Thanks to ${mission.contributors.map((u) => recapLink(u)).join(', ')}`
-    },
-    proofreaders.length && {
-      tone: 'dark',
-      label: 'Volunteer proofreaders',
-      html: `
-        <div class="story-languages">
-          <p class="story-mega story-accent">${countUp(proofreaders.length)}</p>
-          <div class="story-greetings" aria-hidden="true">
-            <span lang="ja">こんにちは</span>
-            <span lang="ar" dir="rtl">مرحبًا</span>
-          </div>
-        </div>
-        <p class="story-lead">people volunteered to proofread Cboard’s translations.</p>`
-    },
-    lead && {
-      tone: 'sky',
-      label: lead.title,
-      html: `
-        ${author ? avatar(author, 128, 'story-avatar--feature') : ''}
-        <p class="story-title">${escapeHtml(lead.stat)}</p>
-        <p class="story-body">${escapeHtml(lead.description)}</p>`,
-      links: author ? `Meet ${recapLink(author.login)}` : ''
-    },
-    firsts.length && {
-      tone: 'green',
-      label: 'First merged pull requests',
-      html: `
-        <div class="story-firsts">
-          <p class="story-mega">${countUp(firsts.length)}</p>
-          <svg viewBox="0 0 360 232" fill="none" aria-hidden="true">
-            <path d="M72 16l9 21M38 40l17 14M24 77l20 3M310 157l21 6M298 178l17 17M277 191l8 21" stroke="#216a45" stroke-width="6" stroke-linecap="round"/>
-            <path d="M293 9q0 29-24 29 24 0 24 29 0-29 24-29-24 0-24-29M42 148q0 24-20 24 20 0 20 24 0-24 20-24-20 0-20-24" fill="#5d3bcb"/>
-            <path d="M325 58q0 13-11 13 11 0 11 13 0-13 11-13-11 0-11-13M81 180q0 13-11 13 11 0 11 13 0-13 11-13-11 0-11-13" fill="#216a45"/>
-          </svg>
-        </div>
-        <p class="story-lead">people had their first Cboard pull request merged.</p>`
-    },
-    {
-      tone: 'yellow',
-      label: 'Contributors',
-      html: `
-        <p class="story-mega">${countUp(h.uniqueHumanContributors)}</p>
-        <p class="story-lead">people helped build, test and translate Cboard.</p>
-        <div class="story-mosaic" aria-hidden="true">
-          ${data.contributors.map((c) => avatar(c, 40)).join('')}
-        </div>`
-    },
-    {
-      tone: 'hero',
-      label: 'Thank you',
-      final: true,
-      html: `
-        <p class="story-title story-title--sm">Thank you for building Cboard with us.</p>
-        <div class="story-actions">
-          <button type="button" class="story-btn story-btn--primary" data-story-action="find-recap">Contributor recaps</button>
-          <a class="story-btn" href="#mission" data-story-action="explore">Explore the full year</a>
-          <button type="button" class="story-btn story-btn--quiet" data-story-action="replay">Watch again</button>
-        </div>`
-    }
-  ];
-  return slides.filter(Boolean);
 }
 
 function personalSlides(data, c) {
@@ -139,7 +48,7 @@ function personalSlides(data, c) {
       label: 'Intro',
       duration: 3200,
       html: `
-        ${avatar(c, 120, 'story-avatar--hero')}
+        ${avatar(c)}
         <p class="story-title"><span class="story-fit">@${escapeHtml(c.login)}</span></p>
         <p class="story-lead">2026 contributor recap</p>`
     },
@@ -174,7 +83,6 @@ function personalSlides(data, c) {
         <div class="story-actions">
           <button type="button" class="story-btn story-btn--primary" data-story-action="download">Download card</button>
           <button type="button" class="story-btn" data-story-action="copy">Copy link</button>
-          <button type="button" class="story-btn story-btn--quiet" data-story-action="community">Watch Cboard’s year</button>
         </div>
         <p class="story-feedback" aria-live="polite"></p>`,
       onShow: (el) => {
@@ -188,11 +96,10 @@ function personalSlides(data, c) {
       }
     }
   ];
-  return { slides: slides.filter(Boolean), insights };
+  return slides.filter(Boolean);
 }
 
-export function initStoryMode(data, { onFindRecap } = {}) {
-  const byLogin = new Map(data.contributors.map((c) => [c.login, c]));
+export function initStoryMode(data) {
   let root = null;
   let slides = [];
   let idx = 0;
@@ -203,7 +110,7 @@ export function initStoryMode(data, { onFindRecap } = {}) {
   let holding = false;
   let held = false;
   let holdTimer = 0;
-  let current = null; // contributor or null
+  let current = null;
   let opener = null;
 
   const build = () => {
@@ -399,20 +306,18 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     const url = new URL(window.location.href);
     if (on) {
       url.searchParams.set('story', '1');
-      if (current) url.searchParams.set('contributor', current.login);
-      else url.searchParams.delete('contributor');
+      url.searchParams.set('contributor', current.login);
     } else {
       url.searchParams.delete('story');
     }
     window.history.replaceState(null, '', url.href);
   };
 
-  function open(login = null) {
+  function open(contributor) {
     if (!root) build();
-    current = login ? byLogin.get(login) || null : null;
-    const built = current ? personalSlides(data, current).slides : communitySlides(data);
-    slides = built;
-    root.setAttribute('aria-label', current ? `@${current.login}’s 2026 Cboard story` : 'Cboard’s 2026 story');
+    current = contributor;
+    slides = personalSlides(data, current);
+    root.setAttribute('aria-label', `@${current.login}’s 2026 Cboard story`);
     root.querySelector('.story-progress').innerHTML = slides
       .map(() => '<span class="story-progress-seg"><span class="story-progress-fill"></span></span>')
       .join('');
@@ -444,20 +349,14 @@ export function initStoryMode(data, { onFindRecap } = {}) {
     });
     setUrl(false);
     // After a deep link there is no opener, so land on the nearest Play button instead of <body>.
-    const fallback = document.getElementById('play-personal-story') || document.querySelector('[data-play-story]');
+    const fallback = document.getElementById('play-personal-story');
     const target = opener && opener.isConnected && opener !== document.body ? opener : fallback;
     target?.focus({ preventScroll: true });
   }
 
   async function handleAction(action, btn) {
     const feedback = root.querySelector('.story-feedback');
-    if (action === 'replay') go(0);
-    else if (action === 'community') open(null);
-    else if (action === 'explore') close();
-    else if (action === 'find-recap') {
-      close();
-      onFindRecap?.();
-    } else if (action === 'download' && current) {
+    if (action === 'download' && current) {
       const canvas = root.querySelector('[data-story-card]');
       await loadContributorAvatar(current);
       renderPersonalShareCard(canvas, current, data.meta, contributorInsights(current, data));
@@ -477,13 +376,6 @@ export function initStoryMode(data, { onFindRecap } = {}) {
       }
     }
     btn.blur?.();
-  }
-
-  // Deep link: ?story=1 (Cboard's year) or ?contributor=x&story=1 (one person's year)
-  const params = new URLSearchParams(location.search);
-  if (params.get('story') === '1') {
-    const login = params.get('contributor');
-    open(byLogin.has(login) ? login : null);
   }
 
   return { open, close };
