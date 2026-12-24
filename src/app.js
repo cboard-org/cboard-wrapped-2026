@@ -3,10 +3,10 @@
  * Loads precomputed ./data/wrapped-2026.json (zero runtime GitHub API calls).
  */
 
-import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js?v=10';
+import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js?v=11';
 // Raise ?v= here, in story.js and in index.html together, so a cached file never meets a newer one.
-import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=10';
-import { initStoryMode } from './story.js?v=10';
+import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=11';
+import { initStoryMode } from './story.js?v=11';
 
 function fmt(n) {
   return Number(n).toLocaleString('en-US');
@@ -130,20 +130,12 @@ function renderMission(data) {
     'offline-resilience': 'Use Global Symbols offline',
     'board-sync': 'Sync boards across devices'
   };
-  const details = document.getElementById('mission-details');
-  details.addEventListener('click', () => {
-    const brief = grid.classList.toggle('brief');
-    details.setAttribute('aria-expanded', String(!brief));
-    details.textContent = brief ? 'Show details' : 'Hide details';
-    grid.querySelectorAll('p').forEach(p=>p.hidden = brief);
-  });
   const grid = document.getElementById('mission-grid');
   grid.innerHTML = data.missionHighlights.slice(0, 3)
     .map(
       (m) => `
       <article class="mission-card" data-feature="${escapeHtml(m.id)}">
         <h3>${escapeHtml(titles[m.id])}</h3>
-        <p hidden>${escapeHtml(m.benefit)}</p>
         <div class="mission-contributors">
           Built by ${m.contributors.map((u) => recapLink(u)).join(', ')}
         </div>
@@ -411,7 +403,7 @@ async function boot() {
   const statusEl = document.getElementById('app-status');
 
   try {
-    const res = await fetch('./data/wrapped-2026.json?v=10');
+    const res = await fetch('./data/wrapped-2026.json?v=11');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     // Everything below runs before the next paint, so the page appears already filled.

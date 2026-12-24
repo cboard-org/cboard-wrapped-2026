@@ -862,8 +862,6 @@ main[data-state='loading'] ~ .site-footer {
   background: #cce7fd url('../assets/mulberry/networked_computers.svg') center / 96% no-repeat;
 }
 
-.mission-card p, .mission-contributors { grid-column: 1 / -1; }
-
 .mission-card h3 {
   align-self: center;
   margin: 0;
@@ -875,29 +873,16 @@ main[data-state='loading'] ~ .site-footer {
   text-wrap: balance;
 }
 
-.mission-card p {
-  margin: 8px 0 14px;
-  font-size: 1rem;
-  color: var(--ink-secondary);
-  text-wrap: pretty;
-}
-
-/* Align feature headlines and credits with or without descriptions. */
 @media (min-width: 961px) {
   #mission { padding-block: clamp(32px, 4vw, 48px); }
   .mission-grid { gap: 0 clamp(22px, 2.55vw, 36px); }
   .mission-card {
-    grid-row: span 3;
+    grid-row: span 2;
     grid-template-rows: subgrid;
     align-content: start;
   }
   .mission-card h3 { font-size: clamp(1.15rem, 1.9vw, 1.4rem); }
-  .mission-grid.brief .mission-card { grid-row: span 2; }
-  .mission-grid.brief .mission-contributors { margin-top: 14px; }
-  .mission-grid:not(.brief) .mission-contributors {
-    padding-top: 10px;
-    border-top: 1px solid var(--border);
-  }
+  .mission-contributors { grid-column: 1 / -1; margin-top: 14px; }
 }
 
 .artifact-links {
@@ -2061,13 +2046,10 @@ main[data-state='loading'] ~ .site-footer {
   .hero-band { padding: 32px 0 42px; }
   .hero-title { font-size: clamp(1.85rem, 9.8vw, 3.5rem); }
   .mission-grid { gap: 0; }
-  .mission-grid.brief .mission-contributors { line-height: 1.6; }
-  .mission-card { --mark: clamp(68px, 18.5vw, 76px); row-gap: 12px; }
-  .mission-grid.brief .mission-card { row-gap: 6px; }
-  .mission-grid.brief .mission-card::before { grid-row: 1 / span 2; }
-  .mission-grid.brief h3 { align-self: end; }
-  .mission-grid.brief .mission-contributors { grid-column: 2; align-self: start; }
-  .mission-card h3, .mission-card p { margin: 0; }
+  .mission-card { --mark: clamp(68px, 18.5vw, 76px); row-gap: 6px; }
+  .mission-card::before { grid-row: 1 / span 2; }
+  .mission-card h3 { align-self: end; }
+  .mission-contributors { grid-column: 2; align-self: start; line-height: 1.6; }
   .mission-card + .mission-card {
     border-top: 1px solid var(--border);
     margin-top: 17px;
@@ -2601,14 +2583,8 @@ html.story-open body {
   text-wrap: pretty;
 }
 
-#mission .chapter-header {display:flex;align-items:center;justify-content:space-between;gap:12px;}
-#mission .chapter-header button {display:inline-flex;align-items:center;gap:8px;flex-shrink:0;min-height:44px;color:var(--brand-ink);font:600 .9rem/1.4 var(--font-body);background:none;border:none;cursor:pointer;padding:0 2px;}
-#mission .chapter-header button:after {content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);}
-#mission .chapter-header button[aria-expanded="true"]:after {transform:translateY(2px) rotate(225deg);}
-#mission .chapter-header button:hover {text-decoration:underline;text-underline-offset:4px;}
 @media(max-width:540px) {
   #mission .chapter-header {margin-bottom:24px;}
-  #mission .chapter-header button {font-size:.86rem;}
   #mission-heading span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;}
   .mission-card h3 {font-size:1.18rem;}
 }

@@ -6,9 +6,9 @@
  * Slides auto-advance unless the person prefers reduced motion; a Pause button is always shown.
  */
 
-import { escapeHtml } from './charts.js?v=10';
-import { attachAvatarFallbacks, contributorInsights, longDate, recapLink } from './personal.js?v=10';
-import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js?v=10';
+import { escapeHtml } from './charts.js?v=11';
+import { attachAvatarFallbacks, contributorInsights, longDate, recapLink } from './personal.js?v=11';
+import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js?v=11';
 
 const DURATION = 6500;
 const HOLD_MS = 220;
