@@ -1003,17 +1003,11 @@ main[data-state='loading'] ~ .site-footer {
 .quiz-xena[data-pose='M']   { background-position-y: 0%; --first: 66.6667%; } /* knowing smirk */
 .quiz-xena[data-pose='MMM'] { background-position-y: 100%; --first: 66.6667%; --paws: 93%; }
 
-.quiz-xena[data-pose='RR'] {
-  --paws: 93%;
-  --second: 98.5%; /* The second drawing sits 5px left in its 336px frame. */
-  background-image: url('../assets/xena-objection.webp');
-  background-size: 200% 200%;
-}
-
-.quiz-xena:is([data-pose='RM'], [data-pose='MR'], [data-pose='RMM']) {
+.quiz-xena:is([data-pose='RR'], [data-pose='RM'], [data-pose='MR'], [data-pose='RMM']) {
   --paws: 94.5%;
   background-image: url('../assets/xena-reactions.webp?v=15');
 }
+.quiz-xena[data-pose='RR'] { --first: 66.6667%; background-position-y: 33.3333%; } /* sly, impressed */
 .quiz-xena[data-pose='MR'] { --first: 66.6667%; }
 .quiz-xena[data-pose='RMM'] {
   background-position-y: 66.6667%;
@@ -1039,7 +1033,7 @@ main[data-state='loading'] ~ .site-footer {
 /* Each resting pose is paired with its own blink or ear flick. */
 .quiz-xena:is([data-pose='RMR'], [data-pose='MRM'],
               [data-pose='RRM'], [data-pose='MRR'], [data-pose='MMR']) {
-  background-image: url('../assets/xena-endings.webp');
+  background-image: url('../assets/xena-endings.webp?v=23');
 }
 .quiz-xena[data-pose='RMR'] { --paws: 95.4%; --first: 66.6667%; }
 .quiz-xena[data-pose='MRM'] { --paws: 94.3%; --first: 66.6667%; background-position-y: 33.3333%; }

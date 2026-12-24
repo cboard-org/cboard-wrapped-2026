@@ -272,8 +272,7 @@ function initXena() {
     [8, 8, 9, 9, 8, 8, 9, 9, 10, 11, 11, 10] // slow clap
   ];
   const finale = './assets/xena-finale.webp';
-  const endings = './assets/xena-endings.webp';
-  const objection = './assets/xena-objection.webp';
+  const endings = './assets/xena-endings.webp?v=23';
   const comebacks = './assets/xena-comebacks.webp';
   const reactions = './assets/xena-reactions.webp?v=15';
   let keyboardSpot = 0;
@@ -333,7 +332,7 @@ function initXena() {
     } else if (path === 'MRM') {
       play(endings, [4, 4, 5, 5, 5], 165); // Slow blink before looking away.
     } else if (path === 'RRM') {
-      play(objection, [2], 520, 2, 2);
+      play(reactions, [2], 520); // One uneasy glance, then smug again.
     } else if (path === 'MRR' || path === 'MMR') {
       play(comebacks, [path === 'MRR' ? 0 : 6], 520, 4, 2);
     } else if (path === 'RMM') {
@@ -351,7 +350,7 @@ function initXena() {
     xena.style.setProperty('--pause', `${(last ? 1800 : 0) + Math.round(Math.random() * 1400)}ms`);
     if (path.length === 1) {
       new Image().src = reactions;
-      new Image().src = path === 'R' ? objection : comebacks;
+      if (path === 'M') new Image().src = comebacks;
     } else if (path.length === 2) {
       new Image().src = endings;
       if (path === 'RR') new Image().src = finale;
