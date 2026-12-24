@@ -254,7 +254,7 @@ function initXena() {
   xena.addEventListener('pointerenter', warmUp, { once: true });
   xena.addEventListener('focus', warmUp, { once: true });
 
-  // Read the 4×4 sheets left to right. Repeated frames hold a beat.
+  // Read the sheets left to right. Repeated frames hold a beat.
   const spots = {
     left:     [wash, [0, 1, 0, 1, 2, 3, 2, 3, 0], 'Xena licks her paw and rubs the ear on the left.'],
     leftEye:  [poke, [0, 1, 1, 2, 2, 2, 3, 3], 'Xena squeezes the left eye shut. The other eye investigates.', 95],
@@ -272,22 +272,25 @@ function initXena() {
     [8, 8, 9, 9, 8, 8, 9, 9, 10, 11, 11, 10] // slow clap
   ];
   const finale = './assets/xena-finale.webp';
+  const endings = './assets/xena-endings.webp';
+  const objection = './assets/xena-objection.webp';
+  const comebacks = './assets/xena-comebacks.webp';
+  const reactions = './assets/xena-reactions.webp?v=15';
   let keyboardSpot = 0;
   let nextDance = 0;
   let animation;
 
   // A temporary action covers the ongoing reaction without resetting its timing.
-  function play(sheet, frames, beat) {
-    // Align the paws on whole pixels so her ink stays sharp at small sizes.
-    const size = xena.offsetWidth;
-    const transform = sheet === poke.src
-      ? `translate(${Math.round(-0.04 * size)}px, ${Math.round(-0.05 * size)}px)`
-      : 'none';
+  function play(sheet, frames, beat, columns = 4, rows = 4) {
+    // Register the idle interactions against the seated paws at any screen size.
+    let transform = 'none';
+    if (sheet === wash.src) transform = 'translate(-3%, -1.55%)';
+    if (sheet === poke.src) transform = 'translate(-4.3%, -5.3%)';
     const keys = frames.map(i => ({
       backgroundImage: `url("${sheet}")`,
-      backgroundSize: '400% 400%',
-      backgroundPosition: `${i % 4 * 100 / 3}% ${Math.floor(i / 4) * 100 / 3}%`,
-      transform,
+      backgroundSize: `${columns * 100}% ${rows * 100}%`,
+      backgroundPosition: `${i % columns * 100 / (columns - 1)}% ${Math.floor(i / columns) * 100 / (rows - 1)}%`,
+      transform: sheet === poke.src && i >= 12 ? 'translate(-4.3%, -5.7%)' : transform,
       easing: 'steps(1, end)'
     }));
     keys.push(keys[keys.length - 1]);
@@ -320,21 +323,40 @@ function initXena() {
 
   new Image().src = './assets/xena-shrug.webp?v=15';
 
+  // Play the punchline once. CSS keeps just a blink or a twitch after it.
+  function finish(path) {
+    if (path === 'RRR') {
+      play(finale, [12, 12, ...dances[nextDance], 12, 13, 13], 140);
+      nextDance = (nextDance + 1) % dances.length;
+    } else if (path === 'RMR') {
+      play(endings, [1, 0, 0, 1, 1, 1], 135); // Check twice before conceding.
+    } else if (path === 'MRM') {
+      play(endings, [4, 4, 5, 5, 5], 165); // Slow blink before looking away.
+    } else if (path === 'RRM') {
+      play(objection, [2], 520, 2, 2);
+    } else if (path === 'MRR' || path === 'MMR') {
+      play(comebacks, [path === 'MRR' ? 0 : 6], 520, 4, 2);
+    } else if (path === 'RMM') {
+      play(reactions, [8], 520);
+    }
+  }
+
   function react(path) {
     stop();
     xena.disabled = true;
     xena.dataset.pose = path;
-    xena.style.setProperty('--flick', Math.random() < 0.5 ? 'xena-twitch' : 'xena-double-twitch');
-    xena.style.setProperty('--pause', `${Math.round(Math.random() * 1400)}ms`);
+    const last = path.length === 3;
+    const flick = Math.random() < 0.5 ? 'xena-twitch' : 'xena-double-twitch';
+    xena.style.setProperty('--flick', last ? 'xena-rest' : flick);
+    xena.style.setProperty('--pause', `${(last ? 1800 : 0) + Math.round(Math.random() * 1400)}ms`);
     if (path.length === 1) {
-      new Image().src = './assets/xena-reactions.webp?v=15';
-      new Image().src = path === 'R' ? './assets/xena-objection.webp' : './assets/xena-comebacks.webp';
-    } else if (path === 'RR') {
-      new Image().src = finale;
-    } else if (path === 'RRR' && !reduced.matches) {
-      // Freeze, betray a little excitement, then pretend nobody saw.
-      play(finale, [12, 12, ...dances[nextDance], 12, 13, 13], 140);
-      nextDance = (nextDance + 1) % dances.length;
+      new Image().src = reactions;
+      new Image().src = path === 'R' ? objection : comebacks;
+    } else if (path.length === 2) {
+      new Image().src = endings;
+      if (path === 'RR' && !reduced.matches) new Image().src = finale;
+    } else if (!reduced.matches) {
+      finish(path);
     }
   }
 

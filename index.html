@@ -31,7 +31,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./src/styles.css?v=19" />
+    <link rel="stylesheet" href="./src/styles.css?v=21" />
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -120,6 +120,15 @@
             </p>
             <progress id="quiz-progress" aria-label="Questions answered" value="0"></progress>
           </div>
+          <!-- Match the ginger and cream midtones across Xena’s sprite sheets. -->
+          <svg aria-hidden="true" width="0" height="0" class="sr-only">
+            <filter id="xena-coat" color-interpolation-filters="sRGB">
+              <feComponentTransfer>
+                <feFuncG type="table" tableValues="0 .071 .143 .214 .286 .357 .429 .50 .573 .581 .70 .80 .853 .929 1" />
+                <feFuncB type="table" tableValues="0 .071 .143 .214 .308 .317 .349 .50 .571 .643 .714 .77 .857 .929 1" />
+              </feComponentTransfer>
+            </filter>
+          </svg>
           <button type="button" class="quiz-xena" aria-label="Pet Xena"></button>
           <span class="sr-only" id="xena-action" role="status"></span>
           <div id="quiz-grid"></div>
@@ -263,6 +272,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./src/app.js?v=19"></script>
+    <script type="module" src="./src/app.js?v=21"></script>
   </body>
 </html>
