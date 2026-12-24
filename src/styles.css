@@ -63,6 +63,11 @@
   --radius-md: 16px;
   --radius-lg: 22px;
   --radius-pill: 999px;
+
+  /* Vertical rhythm: section edge > block to block > heading to content > small gaps. */
+  --space-section: clamp(40px, 5vw, 56px);
+  --space-block: clamp(32px, 3.2vw, 40px);
+  --space-heading: clamp(24px, 2.5vw, 32px);
 }
 
 /* Honoring Cboard's beloved high-contrast Dark Mode */
@@ -334,7 +339,7 @@ main[data-state='loading'] ~ .site-footer {
   background: radial-gradient(ellipse at 80% 60%, #5633c4, transparent 53%),
     linear-gradient(125deg, var(--hero-start), var(--hero-mid) 56%, var(--hero-end));
   color: #ffffff;
-  padding: 52px 0 58px;
+  padding: var(--space-section) 0;
   overflow: hidden;
 }
 
@@ -478,7 +483,7 @@ main[data-state='loading'] ~ .site-footer {
 }
 
 .chapter {
-  padding: clamp(32px, 5vw, 54px) 0;
+  padding: var(--space-section) 0;
   background: var(--surface);
 }
 
@@ -490,7 +495,7 @@ main[data-state='loading'] ~ .site-footer {
 }
 
 .chapter-header {
-  margin-bottom: 32px;
+  margin-bottom: var(--space-heading);
 }
 
 .chapter h2 {
@@ -548,7 +553,7 @@ main[data-state='loading'] ~ .site-footer {
 }
 
 .chart-footnote {
-  margin: 8px 0 22px;
+  margin: 8px 0 24px;
   font-size: 0.92rem;
   color: var(--ink-secondary);
 }
@@ -723,7 +728,6 @@ main[data-state='loading'] ~ .site-footer {
 }
 
 @media (min-width: 961px) {
-  #mission { padding-block: clamp(32px, 4vw, 48px); }
   .mission-grid { gap: 0 clamp(22px, 2.55vw, 36px); }
   .mission-card {
     grid-row: span 2;
@@ -1001,7 +1005,7 @@ main[data-state='loading'] ~ .site-footer {
 
 .quiz-xena[data-pose='RR'] {
   --paws: 93%;
-  --second: 100%;
+  --second: 98.5%; /* The second drawing sits 5px left in its 336px frame. */
   background-image: url('../assets/xena-objection.webp');
   background-size: 200% 200%;
 }
@@ -1023,14 +1027,22 @@ main[data-state='loading'] ~ .site-footer {
   background-position-y: 100%;
 }
 
+/* Settle on the last deadpan frame of the dance, with an occasional wide eye. */
+.quiz-xena[data-pose='RRR'] {
+  --paws: 96.1%;
+  --first: 33.3333%;
+  --second: 0%;
+  background-image: url('../assets/xena-finale.webp');
+  background-position-y: 100%;
+}
+
 /* Each resting pose is paired with its own blink or ear flick. */
-.quiz-xena:is([data-pose='RMR'], [data-pose='MRM'], [data-pose='RRR'],
+.quiz-xena:is([data-pose='RMR'], [data-pose='MRM'],
               [data-pose='RRM'], [data-pose='MRR'], [data-pose='MMR']) {
   background-image: url('../assets/xena-endings.webp');
 }
 .quiz-xena[data-pose='RMR'] { --paws: 95.4%; --first: 66.6667%; }
 .quiz-xena[data-pose='MRM'] { --paws: 94.3%; --first: 66.6667%; background-position-y: 33.3333%; }
-.quiz-xena[data-pose='RRR'] { --paws: 96.1%; background-position-y: 66.6667%; }
 .quiz-xena[data-pose='RRM'] { --paws: 94.4%; --first: 66.6667%; background-position-y: 66.6667%; }
 .quiz-xena[data-pose='MRR'] { --paws: 94%; background-position-y: 100%; }
 .quiz-xena[data-pose='MMR'] { --paws: 95.8%; --first: 66.6667%; background-position-y: 100%; }
@@ -1235,7 +1247,7 @@ main[data-state='loading'] ~ .site-footer {
   align-items: center;
   gap: 32px;
   padding: clamp(22px, 4vw, 52px);
-  margin-bottom: 18px;
+  margin-bottom: 24px;
   background: var(--mint);
   color: #0f2a17;
   border-radius: var(--radius-lg);
@@ -1470,7 +1482,7 @@ main[data-state='loading'] ~ .site-footer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 14px;
-  margin-top: 26px;
+  margin-top: var(--space-heading);
 }
 
 #meet-contributor { color: var(--brand-ink); gap:10px; }
@@ -1766,12 +1778,12 @@ main[data-state='loading'] ~ .site-footer {
 .anniversary-inner {
   display: grid;
   justify-items: center;
-  gap: clamp(20px, 3.3svh, 48px);
+  gap: clamp(24px, 5svh, 60px);
   max-width: 68rem;
 }
 
 .anniversary-heart {
-  /* Keep the thank-you, all eleven rows and the footer together on desktop. */
+  /* Keep the thank-you, all ten rows and the footer together on desktop. */
   width: min(100%, max(410px, 92svh - 144px));
   display: grid;
   gap: 0;
@@ -1795,9 +1807,8 @@ main[data-state='loading'] ~ .site-footer {
   border-radius: 50%;
 }
 
-.anniversary-heart > div:first-child:not(:only-child) img:nth-child(4) { margin-left: 24%; }
-.anniversary-heart > div:nth-child(2) img:nth-child(6) { margin-left: 11%; }
-.anniversary-heart > div:nth-child(3) img:nth-child(7) { margin-left: 3%; }
+.anniversary-heart > div:first-child:not(:only-child) img:nth-child(5) { margin-left: 15.5%; }
+.anniversary-heart > div:nth-child(2) img:nth-child(7) { margin-left: 3%; }
 
 .anniversary-thanks {
   margin: 0;
@@ -1821,9 +1832,10 @@ main[data-state='loading'] ~ .site-footer {
 
 @media (max-width: 760px) {
   .anniversary-band {
-    padding-block: 52px;
+    padding-block: 48px;
     background: radial-gradient(ellipse 80% 63% at 50% 60%, #452993, #29185a 50%, #120d2a);
   }
+  .anniversary-inner { gap: 36px; }
   .anniversary-heart { width:min(100%,max(365px, 95svh - 222px)); }
   .anniversary-thanks { font-size: clamp(2.6rem, 12vw, 3.6rem); }
   .anniversary-thanks span { font-size: clamp(1.05rem, 4.7vw, 1.4rem); }
@@ -1926,7 +1938,6 @@ main[data-state='loading'] ~ .site-footer {
   .hero-split, .mission-grid, .deps-columns { grid-template-columns: 1fr; }
   .hero-split { gap: 32px; }
   .hero-inner { max-width: 600px; }
-  .hero-band { padding: 32px 0 42px; }
   .hero-title { font-size: clamp(1.85rem, 9.8vw, 3.5rem); }
   .mission-grid { gap: 0; }
   .mission-card { --mark: clamp(68px, 18.5vw, 76px); row-gap: 6px; }
@@ -1935,20 +1946,20 @@ main[data-state='loading'] ~ .site-footer {
   .mission-contributors { grid-column: 2; align-self: start; line-height: 1.6; }
   .mission-card + .mission-card {
     border-top: 1px solid var(--border);
-    margin-top: 17px;
-    padding-top: 17px;
+    margin-top: 16px;
+    padding-top: 16px;
   }
   .milestone-card { grid-template-columns: 1fr; gap: 8px; }
   .milestone-card .artifact-links { justify-content: flex-start; }
   .newcomer-banner { grid-template-columns: 1fr; gap: 24px; }
   .newcomer-mosaic { max-width: 580px; }
   .health-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hits-grid { gap: 22px; }
+  .hits-grid { gap: 24px; }
 }
 
 @media (max-width: 760px) {
   .monthly-svg { display: none; }
-  .monthly-rows { display: grid; gap: 8px; margin-bottom: 22px; }
+  .monthly-rows { display: grid; gap: 8px; margin-bottom: 16px; }
   .month-row {
     display: grid;
     grid-template-columns: 3em 1fr 3em;
@@ -1965,8 +1976,8 @@ main[data-state='loading'] ~ .site-footer {
   .hit-card:first-child { grid-row: auto; }
   #trivia .container {
     grid-template-columns: clamp(72px, 23vw, 108px) minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
-    gap: 18px 12px;
+    grid-template-rows: auto auto auto;
+    gap: 16px 12px;
   }
   #trivia .container > :first-child { grid-column: 1 / -1; }
   .quiz-xena { width: 100%; margin: 0; align-self: center; }
@@ -1974,8 +1985,9 @@ main[data-state='loading'] ~ .site-footer {
   .quiz-question { grid-area: 2 / 2; align-self: center; }
   .quiz-options { grid-area: 3 / 1 / 4 / -1; }
   .quiz-feedback { grid-area: 4 / 1 / 5 / -1; }
+  /* On one column, reserved space reads as a hole. Add the feedback row once there is an answer. */
+  .quiz-feedback[inert], .quiz-round[inert] .quiz-feedback { display: none; }
   #quiz-progress { width: 100%; }
-  .picker-field { margin-block: 18px; }
   .text-input, .select-input { width: 100%; min-width: 0; font-size: 1rem; }
 }
 
@@ -2436,11 +2448,11 @@ html.story-open body {
 
 /* Core maintainers */
 .core-team-showcase {
-  margin-bottom: 40px;
+  margin-bottom: var(--space-block);
 }
 
 .core-team-showcase h3 {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   font-family: var(--font-display);
 }
 
@@ -2478,7 +2490,6 @@ html.story-open body {
 }
 
 @media(max-width:540px) {
-  #mission .chapter-header {margin-bottom:24px;}
   #mission-heading span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap;}
   .mission-card h3 {font-size:1.18rem;}
 }
@@ -2495,7 +2506,6 @@ html.story-open body {
   display:flex;
   align-items:center;
   gap:22px;
-  margin-bottom:clamp(22px,3vw,34px);
 }
 #hits .chapter-header::after {content:"";height:1px;background:var(--border-strong);flex:1;}
 #hits-heading {font-size:clamp(1.3rem,2vw,1.65rem);letter-spacing:-.025em;}
@@ -2524,7 +2534,7 @@ html.story-open body {
 }
 @media(min-width:860px) {
   .core-team-grid {grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(16px,2vw,30px);}
-  .core-card {flex-direction:column;align-items:start;border-top:0;padding:8px 0 0;gap:12px;}
+  .core-card {flex-direction:column;align-items:start;border-top:0;padding:0;gap:12px;}
   .core-card .avatar {width:clamp(72px,6.5vw,88px);height:auto;aspect-ratio:1;}
   .core-line {margin-top:6px;}
 }

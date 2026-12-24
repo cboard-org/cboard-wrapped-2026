@@ -7,7 +7,7 @@
  */
 
 import { escapeHtml } from './charts.js?v=13';
-import { attachAvatarFallbacks, contributorInsights, longDate, recapLink } from './personal.js?v=13';
+import { attachAvatarFallbacks, contributorInsights, longDate, recapLink } from './personal.js?v=22';
 import { downloadCanvasPng, loadContributorAvatar, renderPersonalShareCard } from './share-card.js?v=13';
 
 const DURATION = 6500;

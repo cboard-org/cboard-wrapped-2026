@@ -51,7 +51,7 @@ function summarizeRoleLine(c) {
 
 function renderContributorHeart(contributors) {
   const heart = document.querySelector('.anniversary-heart');
-  const rows = [6, 10, 12, 13, 13, 11, 9, 7, 5, 3, 1];
+  const rows = [8, 12, 13, 13, 13, 11, 9, 6, 4, 1];
   const fits = contributors.length === rows.reduce((n, count) => n + count, 0);
   const faces = contributors.map(({login, avatarUrl}) =>
     `<img src="${escapeHtml(avatarUrl)}" width="36" height="36" loading="lazy" decoding="async" aria-hidden="true" alt="" data-fallback-login="${escapeHtml(login)}">`

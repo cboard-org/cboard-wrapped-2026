@@ -5,8 +5,8 @@
 
 import { escapeHtml, renderMonthlyChart, renderMonthlyTable } from './charts.js?v=13';
 // Raise ?v= here, in story.js and in index.html together, so a cached file never meets a newer one.
-import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=13';
-import { initStoryMode } from './story.js?v=13';
+import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=22';
+import { initStoryMode } from './story.js?v=22';
 
 function fmt(n) {
   return Number(n).toLocaleString('en-US');
@@ -354,7 +354,7 @@ function initXena() {
       new Image().src = path === 'R' ? objection : comebacks;
     } else if (path.length === 2) {
       new Image().src = endings;
-      if (path === 'RR' && !reduced.matches) new Image().src = finale;
+      if (path === 'RR') new Image().src = finale;
     } else if (!reduced.matches) {
       finish(path);
     }
