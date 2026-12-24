@@ -240,26 +240,6 @@ function renderQuiz({ trivia: { quiz } }) {
   const dances = ['knead', 'rave', 'jig'];
   let nextDance = 0;
 
-  // Only swap reactions with the same meaning. The crouch and its payoff stay together.
-  const variants = [
-    ['R', 'MR'],          // skeptical double takes
-    ['M', 'RM', 'MRM'],   // knowing looks
-    ['RMR', 'MRR']        // two right, finishing on a win
-  ];
-  const lastPoseByQuestion = [];
-
-  function react(path, index) {
-    let pose = path;
-    if (lastPoseByQuestion[index]) {
-      // On replay, skip this question's previous pose and any already shown this round.
-      const group = variants.find(group => group.includes(path));
-      const fresh = group?.filter(option => !lastPoseByQuestion.includes(option));
-      if (fresh?.length) pose = fresh[Math.floor(Math.random() * fresh.length)];
-    }
-    lastPoseByQuestion[index] = pose;
-    xena.dataset.pose = pose;
-  }
-
   // Both first answers use this sheet.
   new Image().src = './assets/xena-shrug.webp?v=15';
 
@@ -332,12 +312,16 @@ function renderQuiz({ trivia: { quiz } }) {
     answers.push(isRight);
     progress.value = answers.length;
     const path = answers.map(right => right ? 'R' : 'M').join('');
-    react(path, index);
+    // The answers determine her mood. Only the little ear and tail flicks vary.
+    xena.dataset.pose = path;
+    xena.style.setProperty('--flick', Math.random() < 0.5 ? 'xena-twitch' : 'xena-double-twitch');
+    xena.style.setProperty('--pause', `${Math.round(Math.random() * 1400)}ms`);
 
     // Warm up only the drawings reachable from this answer.
     if (index === 0) {
       new Image().src = './assets/xena-reactions.webp?v=15';
       if (isRight) new Image().src = './assets/xena-pounce.webp?v=15';
+      else new Image().src = './assets/xena-comebacks.webp';
     } else if (path === 'RR' && dances[nextDance] !== 'jig') {
       new Image().src = './assets/xena-dances.webp';
     }
