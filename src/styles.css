@@ -972,35 +972,33 @@ main[data-state='loading'] ~ .site-footer {
   background: url('../assets/xena.webp') var(--first) 0 / 400% 400% no-repeat;
 }
 
-.quiz-xena[data-pose='R']   { background-position-y: 33.3333%; }
-.quiz-xena[data-pose='M']   { background-position-y: 66.6667%; }
+/* First impressions, the shrug and the flop share a four-column sheet. */
+.quiz-xena:is([data-pose='R'], [data-pose='M'], [data-pose='MM'], [data-pose='MMM']) {
+  background-image: url('../assets/xena-shrug.webp?v=15');
+  background-size: 400% 200%;
+}
+.quiz-xena[data-pose='R']   { background-position-y: 0%; } /* double take */
+.quiz-xena[data-pose='M']   { background-position-y: 0%; --first: 66.6667%; } /* knowing smirk */
+.quiz-xena[data-pose='MM']  { background-position-y: 100%; }
+.quiz-xena[data-pose='MMM'] { background-position-y: 100%; --first: 66.6667%; }
 .quiz-xena[data-pose='RR'] {
-  background: url('../assets/xena-pounce.webp') 0 -7% / 200% 200% no-repeat;
+  background: url('../assets/xena-pounce.webp?v=15') 0 -7% / 200% 200% no-repeat;
 }
-
-.quiz-xena[data-pose='MM'],
-.quiz-xena[data-pose='MMM'] {
-  --second: 100%;
-  background-image: url('../assets/xena-shrug.webp');
-  background-size: 200% 200%;
-}
-
-.quiz-xena[data-pose='MM'] { background-position-y: 4%; }
-.quiz-xena[data-pose='MMM'] { background-position-y: 100%; }
 
 /* A switch in either direction uses the second sheet, two frames per reaction. */
 .quiz-xena:is([data-pose*='RM'], [data-pose*='MR']) {
-  background-image: url('../assets/xena-reactions.webp');
+  background-image: url('../assets/xena-reactions.webp?v=15');
 }
 
 .quiz-xena[data-pose='RM']  { background-position-y: 0%; } /* side-eye */
-.quiz-xena[data-pose='MR']  { background-position-y: 0%; --first: 66.6667%; } /* hopeful */
+.quiz-xena[data-pose='MR']  { background-position-y: 0%; --first: 66.6667%; } /* lucky guess */
 .quiz-xena[data-pose='RRM'] { background-position-y: 33.3333%; } /* frozen mid-pounce */
-.quiz-xena[data-pose='RMR'] { background-position-y: 33.3333%; --first: 66.6667%; } /* relief */
+.quiz-xena[data-pose='RMR'] { background-position-y: 33.3333%; --first: 66.6667%; } /* reluctant smile */
 .quiz-xena[data-pose='RMM'] { background-position-y: 66.6667%; } /* facepalm */
-.quiz-xena[data-pose='MRR'] { background-position-y: 66.6667%; --first: 66.6667%; } /* cheer */
-.quiz-xena[data-pose='MRM'] { background-position-y: 100%; } /* tongue out */
-.quiz-xena[data-pose='MMR'] { background-position-y: 100%; --first: 66.6667%; } /* delighted shrug */
+.quiz-xena[data-pose='MRR'] { background-position-y: 66.6667%; --first: 66.6667%; } /* startled grin */
+.quiz-xena[data-pose='MRM'] { background-position-y: 100%; } /* unimpressed */
+/* The last-minute recovery settles into a half smile, even with motion reduced. */
+.quiz-xena[data-pose='MMR'] { background-position: 100% 100%; --first: 66.6667%; }
 
 /* After the dance, hold up a paw for a high five. */
 .quiz-xena[data-pose='RRR'] { background-position-y: 66.6667%; --first: 66.6667%; }
@@ -1021,7 +1019,7 @@ main[data-state='loading'] ~ .site-footer {
   .quiz-xena[data-dance='jig'] { animation: xena-dance 440ms steps(1) 4; }
   .quiz-xena[data-pose='MRR'] { animation: xena-dance 620ms steps(1) 2, xena-twitch 5.6s steps(1) 1.24s infinite; }
   .quiz-xena[data-pose='RRM'] { animation: xena-blink 4.8s steps(1) infinite; }
-  .quiz-xena[data-pose='RMM'] { animation: xena-droop 5.8s steps(1) infinite; }
+  .quiz-xena:is([data-pose='RMM'], [data-pose='MMR']) { animation: xena-settle 5.8s steps(1) infinite; }
 
   .quiz-xena[data-pose='RR'] { animation: xena-wiggle 7s steps(1) infinite; }
 }
@@ -1039,7 +1037,7 @@ main[data-state='loading'] ~ .site-footer {
   18% { background-position-x: var(--second); }
 }
 
-@keyframes xena-droop {
+@keyframes xena-settle {
   0% { background-position-x: var(--first); }
   10%, 100% { background-position-x: var(--second); }
 }
