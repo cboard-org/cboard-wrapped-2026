@@ -3,8 +3,8 @@
  * Inclusive of both heavy code maintainers and single-comment translators / issue reporters.
  */
 
-import { escapeHtml } from './charts.js?v=11';
-import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js?v=11';
+import { escapeHtml } from './charts.js?v=12';
+import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js?v=12';
 
 export function recapLink(login, className = '') {
   const name = escapeHtml(login);
@@ -98,36 +98,6 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
     </a>`).join('');
   attachAvatarFallbacks(mosaic);
 
-  const firstPrGrid = document.getElementById('first-pr-grid');
-  firstPrGrid.innerHTML = firsts
-    .map((item) => {
-      const pr = item.firstMergedPr;
-      return `
-        <article class="first-pr-card">
-          <img
-            src="${escapeHtml(item.avatarUrl)}"
-            alt=""
-            class="avatar"
-            width="44"
-            height="44"
-            loading="lazy"
-            data-fallback-login="${escapeHtml(item.login)}"
-          />
-          <div class="first-pr-body">
-            ${recapLink(item.login, 'first-pr-login')}
-            ${
-              pr
-                ? `<p class="first-pr-title">
-                     <a href="${escapeHtml(pr.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(pr.summary || pr.title)}&nbsp;↗</a>
-                   </p>${pr.availability ? `<p class="pr-availability">${escapeHtml(pr.availability)}</p>` : ''}`
-                : ''
-            }
-          </div>
-        </article>
-      `;
-    })
-    .join('');
-
   // Contributor wall, listed alphabetically
   const wallTotalEl = document.getElementById('wall-total');
   const wallGrid = document.getElementById('contributor-wall');
@@ -202,7 +172,6 @@ export function renderRecognitionAndWall(data, onSelectContributor) {
   });
 
   renderWall();
-  attachAvatarFallbacks(firstPrGrid);
 }
 
 /** PR and issue numbers the rest of the page already celebrates, most user-facing first. */

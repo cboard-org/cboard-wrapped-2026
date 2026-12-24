@@ -1345,30 +1345,6 @@ main[data-state='loading'] ~ .site-footer {
 
 .newcomer-mosaic a:hover .avatar { border-color: #4322ad; }
 
-.first-pr-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 32px;
-}
-
-.first-pr-card {
-  display: flex;
-  gap: 12px;
-  padding: 18px 0;
-  border-top: 1px solid var(--border);
-  overflow-wrap: anywhere;
-}
-
-.first-pr-title a {
-  text-wrap: pretty;
-  color: inherit;
-  text-decoration: none;
-}
-
-.first-pr-title a:hover {
-  text-decoration: underline;
-}
-
 .avatar {
   width: 44px;
   height: 44px;
@@ -1382,33 +1358,6 @@ main[data-state='loading'] ~ .site-footer {
 .avatar--sm {
   width: 34px;
   height: 34px;
-}
-
-.first-pr-body {
-  min-width: 0;
-}
-
-.first-pr-login {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 0.94rem;
-  text-decoration: none;
-}
-
-.first-pr-title {
-  margin: 4px 0 6px;
-  font-size: 0.94rem;
-  color: var(--ink-secondary);
-  line-height: 1.45;
-}
-
-/* A highlighted PR that is merged but not in a release yet */
-.pr-availability {
-  display: block;
-  margin: 0;
-  color: var(--ink-muted);
-  font-size: 0.9rem;
-  font-weight: 600;
 }
 
 /* Contributor Wall */
@@ -2059,7 +2008,7 @@ main[data-state='loading'] ~ .site-footer {
   .milestone-card .artifact-links { justify-content: flex-start; }
   .newcomer-banner { grid-template-columns: 1fr; gap: 24px; }
   .newcomer-mosaic { max-width: 580px; }
-  .health-grid, .first-pr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .health-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hits-grid { gap: 22px; }
 }
 
@@ -2078,7 +2027,7 @@ main[data-state='loading'] ~ .site-footer {
   .month-row strong { text-align: right; }
   .month-track { background: var(--surface-subtle); }
   .month-track, .month-track span { display: block; height: 14px; border-radius: 6px; }
-  .hits-grid, #trivia .container, .health-grid, .first-pr-grid { grid-template-columns: 1fr; }
+  .hits-grid, #trivia .container, .health-grid { grid-template-columns: 1fr; }
   .before-after-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hit-card:first-child { grid-row: auto; }
   #trivia .container { gap: 24px; }
