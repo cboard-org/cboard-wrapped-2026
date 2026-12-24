@@ -231,9 +231,14 @@ function xenaSpot(xena, event) {
   const box = xena.getBoundingClientRect();
   const x = (event.clientX - box.left) / box.width;
   const y = (event.clientY - box.top) / box.height;
-  if (x < 0.34 && y > 0.3) return 'tail';
-  if (y > 0.59) return 'chest';
-  return x < 0.55 ? 'left' : 'right';
+  // Broad regions in the seated drawing, with left and right as seen on screen.
+  if (x < 0.39 && y > 0.32) {
+    if (y < 0.57) return 'tip';
+    return y < 0.77 ? 'tail' : 'base';
+  }
+  if (y < 0.34) return x < 0.57 ? 'left' : 'right';
+  if (y < 0.59) return x < 0.67 ? 'leftEye' : 'rightEye';
+  return 'chest';
 }
 
 function initXena() {
@@ -241,16 +246,24 @@ function initXena() {
   const action = document.getElementById('xena-action');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const wash = new Image();
-  const warmUp = () => { wash.src ||= './assets/xena-groom.webp'; };
+  const poke = new Image();
+  const warmUp = () => {
+    wash.src ||= './assets/xena-groom.webp';
+    poke.src ||= './assets/xena-pokes.webp';
+  };
   xena.addEventListener('pointerenter', warmUp, { once: true });
   xena.addEventListener('focus', warmUp, { once: true });
 
   // Read the 4×4 sheets left to right. Repeated frames hold a beat.
   const spots = {
-    left:  [[0, 1, 0, 1, 2, 3, 2, 3, 0], 'Xena licks her paw and rubs the ear on the left.'],
-    tail:  [[4, 4, 5, 6, 7, 5, 6, 7, 4], 'Xena turns to lick her tail.'],
-    chest: [[8, 8, 9, 10, 9, 10, 9, 11, 11], 'Xena washes her chest and leaves her tongue out.'],
-    right: [[12, 13, 12, 13, 14, 15, 14, 15, 12], 'Xena licks her paw and rubs the ear on the right.']
+    left:     [wash, [0, 1, 0, 1, 2, 3, 2, 3, 0], 'Xena licks her paw and rubs the ear on the left.'],
+    leftEye:  [poke, [0, 1, 1, 2, 2, 2, 3, 3], 'Xena squeezes the left eye shut. The other eye investigates.', 95],
+    rightEye: [poke, [4, 5, 5, 6, 6, 6, 7, 7], 'Xena shuts the right eye and gives you a long, suspicious look.', 130],
+    right:    [wash, [12, 13, 12, 13, 14, 15, 14, 15, 12], 'Xena licks her paw and rubs the ear on the right.'],
+    tip:      [poke, [8, 9, 10, 8, 9, 10, 11, 11, 11, 11], 'The tip of Xena’s tail flicks twice. She glares at it.', 100],
+    tail:     [wash, [4, 4, 5, 6, 7, 5, 6, 7, 4], 'Xena turns to lick her tail.'],
+    base:     [poke, [12, 13, 14, 15, 15, 15, 15, 15, 14, 13, 12], 'Xena tucks her tail around her paws and looks away.', 115],
+    chest:    [wash, [8, 8, 9, 10, 9, 10, 9, 11, 11], 'Xena washes her chest and leaves her tongue out.']
   };
   const targets = Object.keys(spots);
   const dances = [
@@ -265,11 +278,16 @@ function initXena() {
 
   // A temporary action covers the ongoing reaction without resetting its timing.
   function play(sheet, frames, beat) {
+    // Align the paws on whole pixels so her ink stays sharp at small sizes.
+    const size = xena.offsetWidth;
+    const transform = sheet === poke.src
+      ? `translate(${Math.round(-0.04 * size)}px, ${Math.round(-0.05 * size)}px)`
+      : 'none';
     const keys = frames.map(i => ({
       backgroundImage: `url("${sheet}")`,
       backgroundSize: '400% 400%',
       backgroundPosition: `${i % 4 * 100 / 3}% ${Math.floor(i / 4) * 100 / 3}%`,
-      transform: 'none',
+      transform,
       easing: 'steps(1, end)'
     }));
     keys.push(keys[keys.length - 1]);
@@ -278,6 +296,7 @@ function initXena() {
 
   function stop() {
     wash.onload = null;
+    poke.onload = null;
     animation?.cancel();
     action.textContent = '';
   }
@@ -285,16 +304,16 @@ function initXena() {
   xena.addEventListener('click', event => {
     if (animation?.playState === 'running') return;
     const spot = event.detail ? xenaSpot(xena, event) : targets[keyboardSpot++ % targets.length];
-    const [frames, description] = spots[spot];
+    const [sheet, frames, description, beat = 145] = spots[spot];
     stop();
-    function groom() {
+    function respond() {
       action.textContent = description;
-      if (reduced.matches) play(wash.src, [frames[4]], 950);
-      else play(wash.src, frames, 145);
+      if (reduced.matches) play(sheet.src, [frames[4]], 950);
+      else play(sheet.src, frames, beat);
     }
-    if (wash.naturalWidth) groom();
+    if (sheet.naturalWidth) respond();
     else {
-      wash.onload = groom;
+      sheet.onload = respond;
       warmUp();
     }
   });
@@ -309,7 +328,7 @@ function initXena() {
     xena.style.setProperty('--pause', `${Math.round(Math.random() * 1400)}ms`);
     if (path.length === 1) {
       new Image().src = './assets/xena-reactions.webp?v=15';
-      new Image().src = path === 'R' ? './assets/xena-pounce.webp?v=15' : './assets/xena-comebacks.webp';
+      new Image().src = path === 'R' ? './assets/xena-objection.webp' : './assets/xena-comebacks.webp';
     } else if (path === 'RR') {
       new Image().src = finale;
     } else if (path === 'RRR' && !reduced.matches) {

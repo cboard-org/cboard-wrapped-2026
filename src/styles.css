@@ -995,18 +995,21 @@ main[data-state='loading'] ~ .site-footer {
 .quiz-xena[data-pose='R']   { background-position-y: 0%; } /* double take */
 .quiz-xena[data-pose='M']   { background-position-y: 0%; --first: 66.6667%; } /* knowing smirk */
 .quiz-xena[data-pose='MMM'] { background-position-y: 100%; --first: 66.6667%; }
-.quiz-xena[data-pose='RR'] {
-  background: url('../assets/xena-pounce.webp?v=15') 0 -7% / 200% 200% no-repeat;
+/* Two right answers leave her mid-objection. A miss brings the paw down. */
+.quiz-xena:is([data-pose='RR'], [data-pose='RRM']) {
+  --second: 100%;
+  background-image: url('../assets/xena-objection.webp');
+  background-size: 200% 200%;
 }
+.quiz-xena[data-pose='RRM'] { background-position: 100% 100%; }
 
 /* A switch in either direction uses the second sheet, two frames per reaction. */
-.quiz-xena:is([data-pose^='RM'], [data-pose='RRM'], [data-pose='MR']) {
+.quiz-xena:is([data-pose^='RM'], [data-pose='MR']) {
   background-image: url('../assets/xena-reactions.webp?v=15');
 }
 
 .quiz-xena[data-pose='RM']  { background-position-y: 0%; } /* side-eye */
 .quiz-xena[data-pose='MR']  { background-position-y: 0%; --first: 66.6667%; } /* lucky guess */
-.quiz-xena[data-pose='RRM'] { background-position-y: 33.3333%; } /* frozen mid-pounce */
 .quiz-xena[data-pose='RMR'] { background-position-y: 33.3333%; --first: 66.6667%; } /* reluctant smile */
 .quiz-xena[data-pose='RMM'] { background-position-y: 66.6667%; } /* facepalm */
 
@@ -1030,25 +1033,9 @@ main[data-state='loading'] ~ .site-footer {
 @media (prefers-reduced-motion: no-preference) {
   .quiz-xena { animation: xena-idle 7s steps(1) infinite; }
   .quiz-xena[data-pose] { animation: var(--flick, xena-twitch) calc(3s + var(--pause)) steps(1) infinite; }
-  .quiz-xena[data-pose='RRM'] { animation: xena-blink calc(4s + var(--pause)) steps(1) infinite; }
-  .quiz-xena:is([data-pose='RMM'], [data-pose='MMR'], [data-pose='MRR']) {
+  .quiz-xena:is([data-pose='RRM'], [data-pose='RMM'], [data-pose='MMR'], [data-pose='MRR']) {
     animation: xena-settle calc(4.8s + var(--pause)) steps(1) infinite;
   }
-
-  .quiz-xena[data-pose='RR'] { animation: xena-wiggle 7s steps(1) infinite; }
-}
-
-/* The paws stay planted in all four drawings. Dip, wind up, settle, then wait. */
-@keyframes xena-wiggle {
-  0%, 6%, 10%, 16%, 20% { background-position: 0 -7%; }
-  2.5%, 14.5% { background-position: 100% 93%; }
-  4%, 12.5% { background-position: 100% -7%; }
-  7.5%, 18% { background-position: 0 93%; }
-}
-
-@keyframes xena-blink {
-  0%, 23% { background-position-x: var(--first); }
-  18% { background-position-x: var(--second); }
 }
 
 @keyframes xena-settle {
