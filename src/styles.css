@@ -966,8 +966,6 @@ main[data-state='loading'] ~ .site-footer {
   appearance: none;
   padding: 0;
   border: 0;
-  cursor: pointer;
-  touch-action: manipulation;
   --first: 0%;
   --second: calc(var(--first) + 33.3333%);
   --pause: 0s;
@@ -979,9 +977,15 @@ main[data-state='loading'] ~ .site-footer {
 }
 
 /* Match the idle and seated drawings at the paws. */
-.quiz-xena:not([data-pose]) {
+.quiz-xena:enabled {
+  cursor: pointer;
+  touch-action: manipulation;
   transform-origin: right 94%;
   transform: scale(1.1);
+}
+.quiz-xena:disabled {
+  pointer-events: none;
+  opacity: 1;
 }
 
 .quiz-xena:is([data-pose='R'], [data-pose='M'], [data-pose='MMM']) {

@@ -227,19 +227,13 @@ function renderInvisibleWork(data) {
   `;
 }
 
-// The tail curls above the back in a crouch. The two ears stay separate targets.
-function xenaSpot(xena, event, low) {
+function xenaSpot(xena, event) {
   const box = xena.getBoundingClientRect();
   const x = (event.clientX - box.left) / box.width;
   const y = (event.clientY - box.top) / box.height;
-  if (low) {
-    if (x < 0.41 && y < 0.6) return 'tail';
-    if (x < 0.48 && y >= 0.6) return 'chest';
-  } else if (x < 0.34 && y > 0.3) {
-    return 'tail';
-  }
-  if (y > (low ? 0.76 : 0.59)) return 'chest';
-  return x < (low ? 0.61 : 0.55) ? 'left' : 'right';
+  if (x < 0.34 && y > 0.3) return 'tail';
+  if (y > 0.59) return 'chest';
+  return x < 0.55 ? 'left' : 'right';
 }
 
 function initXena() {
@@ -289,8 +283,8 @@ function initXena() {
   }
 
   xena.addEventListener('click', event => {
-    const low = animation?.playState !== 'running' && ['RR', 'RRM', 'MMM'].includes(xena.dataset.pose);
-    const spot = event.detail ? xenaSpot(xena, event, low) : targets[keyboardSpot++ % targets.length];
+    if (animation?.playState === 'running') return;
+    const spot = event.detail ? xenaSpot(xena, event) : targets[keyboardSpot++ % targets.length];
     const [frames, description] = spots[spot];
     stop();
     function groom() {
@@ -309,6 +303,7 @@ function initXena() {
 
   function react(path) {
     stop();
+    xena.disabled = true;
     xena.dataset.pose = path;
     xena.style.setProperty('--flick', Math.random() < 0.5 ? 'xena-twitch' : 'xena-double-twitch');
     xena.style.setProperty('--pause', `${Math.round(Math.random() * 1400)}ms`);
@@ -326,6 +321,7 @@ function initXena() {
 
   function reset() {
     stop();
+    xena.disabled = false;
     delete xena.dataset.pose;
   }
   return { react, reset };
