@@ -3,10 +3,10 @@
  * Loads precomputed ./data/wrapped-2026.json (zero runtime GitHub API calls).
  */
 
-import { escapeHtml, renderHeatmap, renderMonthlyChart, renderMonthlyTable } from './charts.js?v=12';
+import { escapeHtml, renderMonthlyChart, renderMonthlyTable } from './charts.js?v=13';
 // Raise ?v= here, in story.js and in index.html together, so a cached file never meets a newer one.
-import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=12';
-import { initStoryMode } from './story.js?v=12';
+import { initPersonalWrapped, linkMentions, recapLink, renderRecognitionAndWall } from './personal.js?v=13';
+import { initStoryMode } from './story.js?v=13';
 
 function fmt(n) {
   return Number(n).toLocaleString('en-US');
@@ -116,12 +116,6 @@ function renderRhythm(data) {
       .join('');
 
   renderMonthlyTable(document.getElementById('monthly-data-table'), r.monthly);
-  renderHeatmap(
-    document.getElementById('heatmap-grid'),
-    document.getElementById('heatmap-inspector'),
-    document.getElementById('heatmap-summary-table'),
-    r.calendarDays
-  );
 }
 
 function renderMission(data) {
@@ -403,7 +397,7 @@ async function boot() {
   const statusEl = document.getElementById('app-status');
 
   try {
-    const res = await fetch('./data/wrapped-2026.json?v=12');
+    const res = await fetch('./data/wrapped-2026.json?v=13');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     // Everything below runs before the next paint, so the page appears already filled.

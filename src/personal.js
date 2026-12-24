@@ -3,8 +3,8 @@
  * Inclusive of both heavy code maintainers and single-comment translators / issue reporters.
  */
 
-import { escapeHtml } from './charts.js?v=12';
-import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js?v=12';
+import { escapeHtml } from './charts.js?v=13';
+import { downloadCanvasPng, loadContributorAvatar, personalStats, renderPersonalShareCard } from './share-card.js?v=13';
 
 export function recapLink(login, className = '') {
   const name = escapeHtml(login);

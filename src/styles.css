@@ -54,13 +54,6 @@
   --coral-bar: #c43232;
   --coral-ink: #8a1b1b;
 
-  /* Heatmap intensity tokens (plus shape encoding so never color-only) */
-  --hm-0: #ebe7f7;
-  --hm-1: #cbbbf5;
-  --hm-2: #9b7ee8;
-  --hm-3: #6c46d4;
-  --hm-4: #3e1ea8;
-
   /* Typography */
   --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -110,12 +103,6 @@
   --coral-border: #c45a68;
   --coral-bar: #ff8787;
   --coral-ink: #ffc9c9;
-
-  --hm-0: #292247;
-  --hm-1: #483882;
-  --hm-2: #6b52bd;
-  --hm-3: #9579f0;
-  --hm-4: #d0c0ff;
 }
 
 /* ==========================================================================
@@ -549,15 +536,6 @@ main[data-state='loading'] ~ .site-footer {
 #rhythm h2 { color: #174d89; }
 [data-theme='dark'] #rhythm h2 { color: var(--sky); }
 
-.viz-card-header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
 .viz-subtitle {
   margin: 4px 0 0;
   font-size: 0.9rem;
@@ -624,135 +602,6 @@ main[data-state='loading'] ~ .site-footer {
 
 [data-theme='dark'] .release-chip:hover {
   color: #110d20;
-}
-
-/* Heatmap */
-.heatmap-legend {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-}
-
-.heatmap-inspector {
-  padding: 11px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 16px;
-  min-height: 44px;
-}
-
-.heatmap-scroll {
-  --day-size: 18px;
-  overflow-x: auto;
-  padding: 6px;
-}
-
-.heatmap-months-row {
-  display: grid;
-  gap: 4px;
-  margin-bottom: 6px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--ink-muted);
-}
-
-.heatmap-body {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.heatmap-dow-labels {
-  align-items: center;
-  display: grid;
-  grid-template-rows: repeat(7, var(--day-size));
-  gap: 4px;
-  width: 28px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--ink-muted);
-  flex-shrink: 0;
-}
-
-.heatmap-weeks {
-  display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(7, var(--day-size));
-  gap: 4px;
-}
-
-.hm-cell {
-  width: var(--day-size, 15px);
-  height: var(--day-size, 15px);
-  border-radius: 4px;
-  border: 1px solid rgba(23, 16, 51, 0.08);
-  padding: 0;
-  cursor: pointer;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hm-cell--pad {
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.hm-l0 {
-  background: var(--hm-0);
-}
-.hm-l1 {
-  background: var(--hm-1);
-}
-.hm-l2 {
-  background: var(--hm-2);
-}
-.hm-l3 {
-  background: var(--hm-3);
-}
-.hm-l4 {
-  background: var(--hm-4);
-}
-
-/* Non-color shape/pattern cues inside heatmap cells for color-vision accessibility */
-.hm-l2::after {
-  content: '';
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.65);
-}
-.hm-l3::after {
-  content: '';
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.85);
-}
-.hm-l4::after {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  background: #fff176;
-}
-
-[data-theme='dark'] .hm-l4::after {
-  background: #171033;
-}
-
-.hm-cell.is-selected {
-  outline: 2.5px solid var(--focus-ring);
-  outline-offset: 1px;
-  z-index: 2;
 }
 
 /* Optional data and contributor details */
@@ -2013,7 +1862,6 @@ main[data-state='loading'] ~ .site-footer {
 }
 
 @media (max-width: 760px) {
-  .heatmap-scroll { --day-size: 28px; }
   .monthly-svg { display: none; }
   .monthly-rows { display: grid; gap: 8px; margin-bottom: 22px; }
   .month-row {
