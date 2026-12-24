@@ -1667,31 +1667,31 @@ const dataset = {
     quiz: [
       {
         id: 'q1',
-        question: 'How does Cboard’s new eye control tell a deliberate blink from an ordinary one?',
+        question: 'How many lines of code did Cboard remove to meet Google Play’s photo permission rules?',
         options: [
-          { id: 'a', label: 'It waits for two blinks' },
-          { id: 'b', label: 'It follows your gaze' },
-          { id: 'c', label: 'It looks for a nod' },
-          { id: 'd', label: 'It times the blink' }
+          { id: 'a', label: '1 line' },
+          { id: 'b', label: '12 lines' },
+          { id: 'c', label: '140 lines' },
+          { id: 'd', label: '900 lines' }
         ],
-        correctId: 'd',
-        explanation: 'By default, a half-second blink selects a symbol. @martinbedouret made the timing adjustable.',
-        linkLabel: 'See how it works',
-        linkUrl: 'https://github.com/cboard-org/cboard/pull/2330',
-        period: 'September'
+        correctId: 'a',
+        explanation: '@martinbedouret removed a single line to drop an unnecessary Android photo permission.',
+        linkLabel: 'See the one-line change',
+        linkUrl: 'https://github.com/cboard-org/cboard/pull/2355'
       },
       {
         id: 'q2',
-        question: 'A contributor asked for fonts with a “single-storey” a. Can you spot it?',
+        question: 'How old was the translation thread that volunteers joined in 2026?',
         options: [
-          { id: 'a', sample: 'a', label: 'A small loop with a curved stroke above it' },
-          { id: 'b', sample: 'ɑ', label: 'A round loop with a straight stem on the right' }
+          { id: 'a', label: '2 years' },
+          { id: 'b', label: '4 years' },
+          { id: 'c', label: '6 years' },
+          { id: 'd', label: '9 years' }
         ],
-        correctId: 'b',
-        explanation: 'It’s the one many of us write by hand. @hectoritr asked for this shape because some people find it easier to read.',
-        linkLabel: 'Read the request',
-        linkUrl: 'https://github.com/cboard-org/cboard/issues/2433',
-        period: 'November'
+        correctId: 'd',
+        explanation: 'Nine years! The thread opened in 2017. Seven volunteers signed up in 2026, each to proofread a different language.',
+        linkLabel: 'Read the thread',
+        linkUrl: 'https://github.com/cboard-org/cboard/issues/89'
       },
       {
         id: 'q3',
@@ -1705,8 +1705,7 @@ const dataset = {
         correctId: 'c',
         explanation: 'A bird! While proofreading the Italian, @mrCabez spotted “balestruccio” (a house martin) and restored the author’s name.',
         linkLabel: 'Read the note',
-        linkUrl: 'https://github.com/cboard-org/cboard/issues/89#issuecomment-6849028375',
-        period: 'November'
+        linkUrl: 'https://github.com/cboard-org/cboard/issues/89#issuecomment-6849028375'
       }
     ]
   },

@@ -31,7 +31,7 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./src/styles.css?v=13" />
+    <link rel="stylesheet" href="./src/styles.css?v=14" />
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -47,8 +47,8 @@
         <nav class="chapter-nav" aria-label="Story chapters">
           <ul class="chapter-nav-list">
             <li><a href="#mission" class="chapter-pill">What’s new</a></li>
-            <li><a href="#hits" class="chapter-pill">Stories</a></li>
             <li><a href="#trivia" class="chapter-pill">Quiz</a></li>
+            <li><a href="#hits" class="chapter-pill">Stories</a></li>
             <li><a href="#recognition" class="chapter-pill">People</a></li>
             <li class="recap-link"><a href="#personal" class="chapter-pill">Contributor recaps</a></li>
             <li><a href="#rhythm" class="chapter-pill">Numbers</a></li>
@@ -110,16 +110,7 @@
         </div>
       </section>
 
-      <section tabindex="-1" id="hits" class="chapter" aria-labelledby="hits-heading">
-        <div class="container">
-          <div class="chapter-header">
-            <h2 id="hits-heading">Greatest hits</h2>
-          </div>
-          <div class="hits-grid" id="hits-grid"></div>
-        </div>
-      </section>
-
-      <section tabindex="-1" id="trivia" class="chapter chapter--tinted" aria-labelledby="trivia-heading">
+      <section tabindex="-1" id="trivia" class="chapter" aria-labelledby="trivia-heading">
         <div class="container">
           <div>
             <h2 id="trivia-heading">Take a guess</h2>
@@ -129,7 +120,17 @@
             </p>
             <progress id="quiz-progress" aria-label="Questions answered" value="0"></progress>
           </div>
+          <div class="quiz-xena" aria-hidden="true"></div>
           <div id="quiz-grid"></div>
+        </div>
+      </section>
+
+      <section tabindex="-1" id="hits" class="chapter chapter--tinted" aria-labelledby="hits-heading">
+        <div class="container">
+          <div class="chapter-header">
+            <h2 id="hits-heading">Greatest hits</h2>
+          </div>
+          <div class="hits-grid" id="hits-grid"></div>
         </div>
       </section>
 
@@ -261,6 +262,6 @@
       </div>
     </footer>
 
-    <script type="module" src="./src/app.js?v=13"></script>
+    <script type="module" src="./src/app.js?v=14"></script>
   </body>
 </html>

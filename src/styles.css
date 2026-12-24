@@ -957,7 +957,116 @@ main[data-state='loading'] ~ .site-footer {
 #trivia .container {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 32px;
+  grid-template-rows: auto 1fr;
+  gap: 14px 32px;
+}
+
+/* R = right, M = miss. Keep the path so even the same score can feel different. */
+.quiz-xena {
+  --first: 0%;
+  --second: calc(var(--first) + 33.3333%);
+  grid-area: 2 / 1;
+  width: min(100%, 168px);
+  aspect-ratio: 1;
+  margin-left: min(10%, 26px);
+  background: url('../assets/xena.webp') var(--first) 0 / 400% 400% no-repeat;
+}
+
+.quiz-xena[data-pose='R']   { background-position-y: 33.3333%; }
+.quiz-xena[data-pose='M']   { background-position-y: 66.6667%; }
+.quiz-xena[data-pose='RR'] {
+  background: url('../assets/xena-pounce.webp') 0 -7% / 200% 200% no-repeat;
+}
+
+.quiz-xena[data-pose='MM'],
+.quiz-xena[data-pose='MMM'] {
+  --second: 100%;
+  background-image: url('../assets/xena-shrug.webp');
+  background-size: 200% 200%;
+}
+
+.quiz-xena[data-pose='MM'] { background-position-y: 4%; }
+.quiz-xena[data-pose='MMM'] { background-position-y: 100%; }
+
+/* A switch in either direction uses the second sheet, two frames per reaction. */
+.quiz-xena:is([data-pose*='RM'], [data-pose*='MR']) {
+  background-image: url('../assets/xena-reactions.webp');
+}
+
+.quiz-xena[data-pose='RM']  { background-position-y: 0%; } /* side-eye */
+.quiz-xena[data-pose='MR']  { background-position-y: 0%; --first: 66.6667%; } /* hopeful */
+.quiz-xena[data-pose='RRM'] { background-position-y: 33.3333%; } /* frozen mid-pounce */
+.quiz-xena[data-pose='RMR'] { background-position-y: 33.3333%; --first: 66.6667%; } /* relief */
+.quiz-xena[data-pose='RMM'] { background-position-y: 66.6667%; } /* facepalm */
+.quiz-xena[data-pose='MRR'] { background-position-y: 66.6667%; --first: 66.6667%; } /* cheer */
+.quiz-xena[data-pose='MRM'] { background-position-y: 100%; } /* tongue out */
+.quiz-xena[data-pose='MMR'] { background-position-y: 100%; --first: 66.6667%; } /* delighted shrug */
+
+/* After the dance, hold up a paw for a high five. */
+.quiz-xena[data-pose='RRR'] { background-position-y: 66.6667%; --first: 66.6667%; }
+.quiz-xena[data-dance='jig'] { background-position-y: 100%; --first: 66.6667%; }
+.quiz-xena:is([data-dance='knead'], [data-dance='rave']) {
+  background-image: url('../assets/xena-dances.webp');
+  background-size: 400% 200%;
+}
+.quiz-xena[data-dance='knead'] { background-position: 33.3333% 0; }
+.quiz-xena[data-dance='rave'] { background-position: 0 100%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-xena { animation: xena-idle 7s steps(1) infinite; }
+  .quiz-xena[data-pose] { animation: xena-twitch 3.6s steps(1) infinite; }
+  .quiz-xena[data-pose='RRR'] { animation: xena-blink 5.2s steps(1) infinite; }
+  .quiz-xena[data-dance='knead'] { animation: xena-four-step 820ms steps(1) 3; }
+  .quiz-xena[data-dance='rave'] { animation: xena-four-step 560ms steps(1) 4; }
+  .quiz-xena[data-dance='jig'] { animation: xena-dance 440ms steps(1) 4; }
+  .quiz-xena[data-pose='MRR'] { animation: xena-dance 620ms steps(1) 2, xena-twitch 5.6s steps(1) 1.24s infinite; }
+  .quiz-xena[data-pose='RRM'] { animation: xena-blink 4.8s steps(1) infinite; }
+  .quiz-xena[data-pose='RMM'] { animation: xena-droop 5.8s steps(1) infinite; }
+
+  .quiz-xena[data-pose='RR'] { animation: xena-wiggle 7s steps(1) infinite; }
+}
+
+/* The paws stay planted in all four drawings. Dip, wind up, settle, then wait. */
+@keyframes xena-wiggle {
+  0%, 6%, 10%, 16%, 20% { background-position: 0 -7%; }
+  2.5%, 14.5% { background-position: 100% 93%; }
+  4%, 12.5% { background-position: 100% -7%; }
+  7.5%, 18% { background-position: 0 93%; }
+}
+
+@keyframes xena-blink {
+  0%, 23% { background-position-x: var(--first); }
+  18% { background-position-x: var(--second); }
+}
+
+@keyframes xena-droop {
+  0% { background-position-x: var(--first); }
+  10%, 100% { background-position-x: var(--second); }
+}
+
+@keyframes xena-idle {
+  0%, 32%, 79% { background-position-x: 0%; }
+  23%, 28%, 74% { background-position-x: 33.3333%; }
+  26% { background-position-x: 66.6667%; }
+  70% { background-position-x: 99%; }
+}
+
+@keyframes xena-twitch {
+  0%, 30%, 87% { background-position-x: var(--first); }
+  16%, 78% { background-position-x: var(--second); }
+}
+
+/* A quick dip in the middle, with a longer hold on each side. */
+@keyframes xena-four-step {
+  0% { background-position-x: 0%; }
+  18% { background-position-x: 33.3333%; }
+  50% { background-position-x: 66.6667%; }
+  68% { background-position-x: 100%; }
+}
+
+@keyframes xena-dance {
+  0% { background-position-x: var(--first); }
+  50% { background-position-x: var(--second); }
 }
 
 .quiz-status {
@@ -988,18 +1097,7 @@ main[data-state='loading'] ~ .site-footer {
 }
 
 .quiz-result.is-perfect {
-  position: relative;
   color: var(--green-ink);
-}
-
-.quiz-result.is-perfect > span {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  width: 5px;
-  height: 9px;
-  border-radius: 1px;
-  pointer-events: none;
 }
 
 #quiz-progress {
@@ -1018,6 +1116,7 @@ main[data-state='loading'] ~ .site-footer {
 #quiz-progress::-moz-progress-bar { background: var(--brand); }
 
 #quiz-grid {
+  grid-area: 1 / 2 / 3 / 3;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 18px;
@@ -1041,13 +1140,6 @@ main[data-state='loading'] ~ .site-footer {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-auto-rows: 1fr;
   gap: 12px;
-}
-
-.quiz-letter {
-  display: block;
-  padding-left: 24px;
-  text-align: center;
-  font: 500 3.5rem/1 Arial, sans-serif;
 }
 
 .quiz-opt-btn {
@@ -1875,17 +1967,29 @@ main[data-state='loading'] ~ .site-footer {
   .month-row strong { text-align: right; }
   .month-track { background: var(--surface-subtle); }
   .month-track, .month-track span { display: block; height: 14px; border-radius: 6px; }
-  .hits-grid, #trivia .container, .health-grid { grid-template-columns: 1fr; }
+  .hits-grid, .health-grid { grid-template-columns: 1fr; }
   .before-after-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hit-card:first-child { grid-row: auto; }
-  #trivia .container { gap: 24px; }
+  #trivia .container {
+    grid-template-columns: clamp(72px, 23vw, 108px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    gap: 18px 12px;
+  }
+  #trivia .container > :first-child { grid-column: 1 / -1; }
+  .quiz-xena { width: 100%; margin: 0; align-self: center; }
+  #quiz-grid { display: contents; }
+  .quiz-question { grid-area: 2 / 2; align-self: center; }
+  .quiz-options { grid-area: 3 / 1 / 4 / -1; }
+  .quiz-feedback { grid-area: 4 / 1 / 5 / -1; }
   #quiz-progress { width: 100%; }
   .picker-field { margin-block: 18px; }
   .text-input, .select-input { width: 100%; min-width: 0; font-size: 1rem; }
 }
 
 @media (max-width: 540px) {
-  .quiz-options { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 8px; }
+  .quiz-options { gap: 8px; }
+  .quiz-opt-btn { padding-inline: 12px 30px; }
+  .quiz-mark { right: 9px; }
   .newcomer-mosaic { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .before-after-grid { gap: 10px; }
   .ba-card { padding: 14px; }
@@ -1920,7 +2024,7 @@ main[data-state='loading'] ~ .site-footer {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
     scroll-behavior: auto !important;
   }
 

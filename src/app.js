@@ -227,28 +227,6 @@ function renderInvisibleWork(data) {
   `;
 }
 
-function celebratePerfectScore(result) {
-  result.classList.add('is-perfect');
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const colors = ['var(--sky-bar)', 'var(--sun)', 'var(--lavender-bar)', 'var(--green-bar)'];
-  const spread = result.offsetWidth * 0.46;
-  for (let i = 0; i < 16; i++) {
-    const piece = document.createElement('span');
-    piece.setAttribute('aria-hidden', 'true');
-    piece.style.background = colors[i % colors.length];
-    result.append(piece);
-    const x = (i / 7.5 - 1) * spread;
-    const y = 38 + Math.random() * 42;
-    const burst = piece.animate([
-      { transform: 'translate(0, 0)', easing: 'ease-out' },
-      { transform: `translate(${x * 0.7}px, -${y}px) rotate(150deg)`, offset: 0.4, opacity: 1, easing: 'ease-in' },
-      { transform: `translate(${x}px, -6px) rotate(360deg)`, opacity: 0 }
-    ], { duration: 650 + Math.random() * 250, fill: 'forwards' });
-    burst.onfinish = () => piece.remove();
-  }
-}
-
 function renderQuiz({ trivia: { quiz } }) {
   const grid = document.getElementById('quiz-grid');
   const title = document.getElementById('trivia-heading');
@@ -256,9 +234,16 @@ function renderQuiz({ trivia: { quiz } }) {
   const replay = document.getElementById('quiz-replay');
   const score = document.getElementById('quiz-score');
   const progress = document.getElementById('quiz-progress');
+  const xena = document.querySelector('.quiz-xena');
   progress.max = quiz.length;
-  let index = 0;
-  let correct = 0;
+  const answers = [];
+  const dances = ['knead', 'rave', 'jig'];
+  let nextDance = 0;
+
+  // The dance plays once. Removing it reveals the looping high five.
+  xena.addEventListener('animationend', () => {
+    if (xena.dataset.dance) delete xena.dataset.dance;
+  });
 
   // All rounds share the same grid rows so the longest content sets the size.
   function roundMarkup(q, i) {
@@ -268,9 +253,7 @@ function renderQuiz({ trivia: { quiz } }) {
         <div class="quiz-options">
           ${q.options.map((opt) => `
             <button type="button" class="quiz-opt-btn" data-opt="${escapeHtml(opt.id)}">
-              ${opt.sample
-                ? `<span class="quiz-letter" aria-hidden="true">${escapeHtml(opt.sample)}</span><span class="sr-only">${escapeHtml(opt.label)}</span>`
-                : escapeHtml(opt.label)}
+              ${escapeHtml(opt.label)}
             </button>`).join('')}
         </div>
         <div class="quiz-feedback" tabindex="-1" inert>
@@ -288,10 +271,11 @@ function renderQuiz({ trivia: { quiz } }) {
   }
 
   function showQuestion(moveFocus = true) {
+    const index = answers.length;
     if (index === 0) grid.innerHTML = quiz.map(roundMarkup).join('');
     else grid.children[index - 1].setAttribute('inert', '');
     grid.children[index].removeAttribute('inert');
-    score.textContent = `Question ${index + 1} of ${quiz.length} · ${quiz[index].period}`;
+    score.textContent = `Question ${index + 1} of ${quiz.length}`;
     progress.value = index;
     if (moveFocus) {
       const heading = grid.children[index].querySelector('.quiz-question');
@@ -302,8 +286,9 @@ function renderQuiz({ trivia: { quiz } }) {
 
   showQuestion(false);
   replay.addEventListener('click', () => {
-    index = 0;
-    correct = 0;
+    answers.length = 0;
+    delete xena.dataset.pose;
+    delete xena.dataset.dance;
     title.textContent = initialTitle;
     replay.hidden = true;
     score.classList.remove('sr-only');
@@ -312,27 +297,42 @@ function renderQuiz({ trivia: { quiz } }) {
 
   grid.addEventListener('click', (e) => {
     if (e.target.closest('[data-quiz-next]')) {
-      index++;
       showQuestion();
       return;
     }
 
     const btn = e.target.closest('button.quiz-opt-btn');
     if (!btn || btn.disabled) return;
+    const index = answers.length;
     const q = quiz[index];
     const isRight = btn.dataset.opt === q.correctId;
-    if (isRight) correct++;
-    progress.value = index + 1;
+    answers.push(isRight);
+    progress.value = answers.length;
+    xena.dataset.pose = answers.map((right) => (right ? 'R' : 'M')).join('');
+
+    // Warm up only the drawings reachable from this answer.
+    if (index === 0) {
+      new Image().src = './assets/xena-reactions.webp';
+      new Image().src = isRight ? './assets/xena-pounce.webp' : './assets/xena-shrug.webp';
+    } else if (xena.dataset.pose === 'RR' && dances[nextDance] !== 'jig') {
+      new Image().src = './assets/xena-dances.webp';
+    }
+
     const round = grid.children[index];
-    if (progress.value === quiz.length) {
+    if (answers.length === quiz.length) {
       // Finish where Next used to be. Only a separate, deliberate replay can restart the quiz.
+      const correct = answers.filter(Boolean).length;
       const perfect = correct === quiz.length;
       const result = round.querySelector('.quiz-result');
       result.textContent = `${correct} of ${quiz.length} correct`;
       title.textContent = perfect ? 'Perfect score!' : 'Quiz complete';
       score.classList.add('sr-only');
       score.textContent = `${title.textContent} ${result.textContent}.`;
-      if (perfect) celebratePerfectScore(result);
+      if (perfect) {
+        result.classList.add('is-perfect');
+        xena.dataset.dance = dances[nextDance];
+        nextDance = (nextDance + 1) % dances.length;
+      }
       replay.hidden = false;
     }
 
@@ -397,7 +397,7 @@ async function boot() {
   const statusEl = document.getElementById('app-status');
 
   try {
-    const res = await fetch('./data/wrapped-2026.json?v=13');
+    const res = await fetch('./data/wrapped-2026.json?v=14');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     // Everything below runs before the next paint, so the page appears already filled.
