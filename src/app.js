@@ -227,6 +227,110 @@ function renderInvisibleWork(data) {
   `;
 }
 
+// The tail curls above the back in a crouch. The two ears stay separate targets.
+function xenaSpot(xena, event, low) {
+  const box = xena.getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width;
+  const y = (event.clientY - box.top) / box.height;
+  if (low) {
+    if (x < 0.41 && y < 0.6) return 'tail';
+    if (x < 0.48 && y >= 0.6) return 'chest';
+  } else if (x < 0.34 && y > 0.3) {
+    return 'tail';
+  }
+  if (y > (low ? 0.76 : 0.59)) return 'chest';
+  return x < (low ? 0.61 : 0.55) ? 'left' : 'right';
+}
+
+function initXena() {
+  const xena = document.querySelector('.quiz-xena');
+  const action = document.getElementById('xena-action');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const wash = new Image();
+  const warmUp = () => { wash.src ||= './assets/xena-groom.webp'; };
+  xena.addEventListener('pointerenter', warmUp, { once: true });
+  xena.addEventListener('focus', warmUp, { once: true });
+
+  // Read the 4×4 sheets left to right. Repeated frames hold a beat.
+  const spots = {
+    left:  [[0, 1, 0, 1, 2, 3, 2, 3, 0], 'Xena licks her paw and rubs the ear on the left.'],
+    tail:  [[4, 4, 5, 6, 7, 5, 6, 7, 4], 'Xena turns to lick her tail.'],
+    chest: [[8, 8, 9, 10, 9, 10, 9, 11, 11], 'Xena washes her chest and leaves her tongue out.'],
+    right: [[12, 13, 12, 13, 14, 15, 14, 15, 12], 'Xena licks her paw and rubs the ear on the right.']
+  };
+  const targets = Object.keys(spots);
+  const dances = [
+    [0, 1, 1, 2, 3, 3, 0, 1, 2, 3, 3], // disco point
+    [5, 4, 4, 5, 6, 6, 7, 4, 5, 6, 7], // stiff-legged strut
+    [8, 8, 9, 9, 8, 8, 9, 9, 10, 11, 11, 10] // slow clap
+  ];
+  const finale = './assets/xena-finale.webp';
+  let keyboardSpot = 0;
+  let nextDance = 0;
+  let animation;
+
+  // A temporary action covers the ongoing reaction without resetting its timing.
+  function play(sheet, frames, beat) {
+    const keys = frames.map(i => ({
+      backgroundImage: `url("${sheet}")`,
+      backgroundSize: '400% 400%',
+      backgroundPosition: `${i % 4 * 100 / 3}% ${Math.floor(i / 4) * 100 / 3}%`,
+      transform: 'none',
+      easing: 'steps(1, end)'
+    }));
+    keys.push(keys[keys.length - 1]);
+    animation = xena.animate(keys, frames.length * beat);
+  }
+
+  function stop() {
+    wash.onload = null;
+    animation?.cancel();
+    action.textContent = '';
+  }
+
+  xena.addEventListener('click', event => {
+    const low = animation?.playState !== 'running' && ['RR', 'RRM', 'MMM'].includes(xena.dataset.pose);
+    const spot = event.detail ? xenaSpot(xena, event, low) : targets[keyboardSpot++ % targets.length];
+    const [frames, description] = spots[spot];
+    stop();
+    function groom() {
+      action.textContent = description;
+      if (reduced.matches) play(wash.src, [frames[4]], 950);
+      else play(wash.src, frames, 145);
+    }
+    if (wash.naturalWidth) groom();
+    else {
+      wash.onload = groom;
+      warmUp();
+    }
+  });
+
+  new Image().src = './assets/xena-shrug.webp?v=15';
+
+  function react(path) {
+    stop();
+    xena.dataset.pose = path;
+    xena.style.setProperty('--flick', Math.random() < 0.5 ? 'xena-twitch' : 'xena-double-twitch');
+    xena.style.setProperty('--pause', `${Math.round(Math.random() * 1400)}ms`);
+    if (path.length === 1) {
+      new Image().src = './assets/xena-reactions.webp?v=15';
+      new Image().src = path === 'R' ? './assets/xena-pounce.webp?v=15' : './assets/xena-comebacks.webp';
+    } else if (path === 'RR') {
+      new Image().src = finale;
+    } else if (path === 'RRR' && !reduced.matches) {
+      // Freeze, betray a little excitement, then pretend nobody saw.
+      play(finale, [12, 12, ...dances[nextDance], 12, 13, 13], 140);
+      nextDance = (nextDance + 1) % dances.length;
+    }
+  }
+
+  function reset() {
+    stop();
+    delete xena.dataset.pose;
+  }
+  return { react, reset };
+}
+
 function renderQuiz({ trivia: { quiz } }) {
   const grid = document.getElementById('quiz-grid');
   const title = document.getElementById('trivia-heading');
@@ -234,19 +338,9 @@ function renderQuiz({ trivia: { quiz } }) {
   const replay = document.getElementById('quiz-replay');
   const score = document.getElementById('quiz-score');
   const progress = document.getElementById('quiz-progress');
-  const xena = document.querySelector('.quiz-xena');
+  const xena = initXena();
   progress.max = quiz.length;
   const answers = [];
-  const dances = ['knead', 'rave', 'jig'];
-  let nextDance = 0;
-
-  // Both first answers use this sheet.
-  new Image().src = './assets/xena-shrug.webp?v=15';
-
-  // The dance plays once. Removing it reveals the looping high five.
-  xena.addEventListener('animationend', () => {
-    if (xena.dataset.dance) delete xena.dataset.dance;
-  });
 
   // All rounds share the same grid rows so the longest content sets the size.
   function roundMarkup(q, i) {
@@ -290,8 +384,7 @@ function renderQuiz({ trivia: { quiz } }) {
   showQuestion(false);
   replay.addEventListener('click', () => {
     answers.length = 0;
-    delete xena.dataset.pose;
-    delete xena.dataset.dance;
+    xena.reset();
     title.textContent = initialTitle;
     replay.hidden = true;
     score.classList.remove('sr-only');
@@ -311,20 +404,7 @@ function renderQuiz({ trivia: { quiz } }) {
     const isRight = btn.dataset.opt === q.correctId;
     answers.push(isRight);
     progress.value = answers.length;
-    const path = answers.map(right => right ? 'R' : 'M').join('');
-    // The answers determine her mood. Only the little ear and tail flicks vary.
-    xena.dataset.pose = path;
-    xena.style.setProperty('--flick', Math.random() < 0.5 ? 'xena-twitch' : 'xena-double-twitch');
-    xena.style.setProperty('--pause', `${Math.round(Math.random() * 1400)}ms`);
-
-    // Warm up only the drawings reachable from this answer.
-    if (index === 0) {
-      new Image().src = './assets/xena-reactions.webp?v=15';
-      if (isRight) new Image().src = './assets/xena-pounce.webp?v=15';
-      else new Image().src = './assets/xena-comebacks.webp';
-    } else if (path === 'RR' && dances[nextDance] !== 'jig') {
-      new Image().src = './assets/xena-dances.webp';
-    }
+    xena.react(answers.map(right => right ? 'R' : 'M').join(''));
 
     const round = grid.children[index];
     if (answers.length === quiz.length) {
@@ -336,11 +416,7 @@ function renderQuiz({ trivia: { quiz } }) {
       title.textContent = perfect ? 'Perfect score!' : 'Quiz complete';
       score.classList.add('sr-only');
       score.textContent = `${title.textContent} ${result.textContent}.`;
-      if (perfect) {
-        result.classList.add('is-perfect');
-        xena.dataset.dance = dances[nextDance];
-        nextDance = (nextDance + 1) % dances.length;
-      }
+      if (perfect) result.classList.add('is-perfect');
       replay.hidden = false;
     }
 
