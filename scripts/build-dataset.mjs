@@ -1665,33 +1665,34 @@ const dataset = {
       { number: 2677, title: 'Delete dead code in Board and API files', netLines: -252, author: 'shayc', url: 'https://github.com/cboard-org/cboard/pull/2677' }
     ],
     quiz: [
+      // Greatest hits sits right below the quiz, so don't ask about anything told there.
       {
         id: 'q1',
-        question: 'How many lines of code did Cboard remove to meet Google Play’s photo permission rules?',
+        question: 'What new way did Cboard add to unlock a board for editing?',
         options: [
-          { id: 'a', label: '1 line' },
-          { id: 'b', label: '12 lines' },
-          { id: 'c', label: '140 lines' },
-          { id: 'd', label: '900 lines' }
+          { id: 'a', label: 'A fingerprint' },
+          { id: 'b', label: 'A spoken word' },
+          { id: 'c', label: 'A secret tile' },
+          { id: 'd', label: 'A 4-digit PIN' }
         ],
-        correctId: 'a',
-        explanation: '@martinbedouret removed a single line to drop an unnecessary Android photo permission.',
-        linkLabel: 'See the one-line change',
-        linkUrl: 'https://github.com/cboard-org/cboard/pull/2355'
+        correctId: 'd',
+        explanation: '@magush27 added an optional PIN. With it on, editing and settings stay locked until someone enters the four digits.',
+        linkLabel: 'See the PIN lock',
+        linkUrl: 'https://github.com/cboard-org/cboard/pull/2133'
       },
       {
         id: 'q2',
-        question: 'How old was the translation thread that volunteers joined in 2026?',
+        question: 'How many symbol libraries can people search in Cboard?',
         options: [
-          { id: 'a', label: '2 years' },
-          { id: 'b', label: '4 years' },
-          { id: 'c', label: '6 years' },
-          { id: 'd', label: '9 years' }
+          { id: 'a', label: '2 libraries' },
+          { id: 'b', label: '4 libraries' },
+          { id: 'c', label: '6 libraries' },
+          { id: 'd', label: '8 libraries' }
         ],
-        correctId: 'd',
-        explanation: 'Nine years! The thread opened in 2017. Seven volunteers signed up in 2026, each to proofread a different language.',
-        linkLabel: 'Read the thread',
-        linkUrl: 'https://github.com/cboard-org/cboard/issues/89'
+        correctId: 'b',
+        explanation: '@tomivm added Cboard Symbols this year. It joined Mulberry, ARASAAC and Global Symbols.',
+        linkLabel: 'See the new library',
+        linkUrl: 'https://github.com/cboard-org/cboard/pull/2147'
       },
       {
         id: 'q3',
