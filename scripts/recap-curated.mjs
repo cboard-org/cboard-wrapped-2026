@@ -37,12 +37,12 @@ export const RECAP_CURATED = {
     focus: 'testing, board backups and contributor support',
     highlight: { number: 2667, summary: 'Restoring the right picture to each tile' },
     stats: [
-      { num: '129', label: 'PRs merged' },
+      { num: '149', label: 'PRs merged' },
       // Test-suite PRs: 2556 2564 2567 2568 2570 2571 2572 2574 2575 2576 2577 2578 2580 2607 2609 2614 2615 2620
       // 2621 2622 2623 2624 2625 2627 2628 2629 2630 2631 2632 2633 2634 2635 2649 2650 2652 2654
-      // 2713 2747 2752
-      { num: '39', label: 'PRs strengthening tests' },
-      { num: '24', label: 'Code reviews' }
+      // 2713 2747 2752 2774 2777 2778
+      { num: '42', label: 'PRs strengthening tests' },
+      { num: '30', label: 'Code reviews' }
     ]
   },
   RodriSanchez1: {
@@ -220,9 +220,9 @@ export const RECAP_CURATED = {
     highlight: { number: 2698, summary: 'Backups that keep empty boards and their links' }
   },
   lkienkle11: {
-    role: { name: 'First merged PR', line: 'Made offline pictures load more reliably and kept copied boards independent of the originals.' },
-    focus: 'offline pictures',
-    highlight: { number: 2710, summary: 'Automatic access to saved pictures offline' }
+    role: { name: 'New contributor', line: 'Made it possible to clone a board from My Boards and helped offline pictures load more reliably.' },
+    focus: 'board copying and offline pictures',
+    highlight: { number: 2765, summary: 'Cloning a board and its folders from My Boards' }
   },
   searchformyusername: {
     role: { name: 'First merged PR', line: 'Kept folders linked to the right boards after a sync.' },
@@ -336,6 +336,15 @@ export const RECAP_CURATED = {
     highlight: { number: 2751, kind: 'comment', summary: 'Testing separate backups for similarly named boards' }
   },
   // ----- Proposals, reports, offers and comments. Lines say what the person did, without implying it was merged. -----
+  // #2772: a file of 1,803 Polish strings, followed by shayc's fix files for 21 other languages.
+  '2srrbt7fn9-sys': {
+    role: { name: 'Translator', line: 'Shared 1,803 suggested Polish corrections for symbols and menus.' },
+    story: {
+      title: 'A chair is a “krzesło”',
+      body: '@2srrbt7fn9-sys shared a file of corrected Polish words. @shayc then checked other translations and prepared fixes for 21 more languages.'
+    },
+    highlight: { number: 2772, kind: 'issue', summary: 'The right Polish words for Cboard’s symbols' }
+  },
   '12somyasahu': {
     role: { name: 'Contributor', line: 'Proposed a one-word change to keep other boards syncing after a deletion.' },
     story: {
@@ -371,6 +380,10 @@ export const RECAP_CURATED = {
   Aniket000k: {
     role: { name: 'Contributor', line: 'Proposed a simpler way to build the Export page and updated its tests.' },
     highlight: { number: 2192, kind: 'pr', summary: 'A React update for the Export page' }
+  },
+  ashokwebs: {
+    role: { name: 'Contributor', line: 'Proposed opening Quick access straight from the Boards menu.' },
+    highlight: { number: 2769, kind: 'pr', summary: 'A shortcut to edit Quick access' }
   },
   'Auren-Innovation': {
     role: { name: 'Translator', line: 'Suggested clearer Chinese terms for boards, tiles and communicators.' },
@@ -420,6 +433,11 @@ export const RECAP_CURATED = {
     role: { name: 'Contributor', line: 'Suggested giving Cboard Access its own tab in the board builder.' },
     highlight: { number: 2224, kind: 'pr', summary: 'A Cboard Access tab in the communicator builder' }
   },
+  // Their Dec 24 update on #89: 138 Thai labels added or upvoted.
+  ffe111: {
+    role: { name: 'Translator', line: 'Added or upvoted Thai translations for 138 symbol labels.' },
+    highlight: { number: 89, kind: 'translation', commentId: 8046468236, summary: 'Thai labels for the default boards' }
+  },
   flaviomartil: {
     role: { name: 'Contributor', line: 'Proposed keeping essential phrases in view as the board scrolls.' },
     highlight: { number: 2586, kind: 'pr', summary: 'Basic and emergency phrases always in view' }
@@ -456,6 +474,10 @@ export const RECAP_CURATED = {
     role: { name: 'Contributor', line: 'Proposed a short pause between taps to avoid repeating a word by accident.' },
     highlight: { number: 2089, kind: 'pr', summary: 'An optional pause between tile taps' }
   },
+  hgede: {
+    role: { name: 'Contributor', line: 'Proposed email fields that keep an address as it’s typed on iOS.' },
+    highlight: { number: 2780, kind: 'pr', summary: 'Signing in with your email just as you type it' }
+  },
   hiSandog: {
     role: { name: 'Community member', line: 'Suggested a test for edits on one device when a board is deleted on another.' },
     highlight: { number: 2259, kind: 'comment', summary: 'Two devices, one deleted board' }
@@ -465,8 +487,12 @@ export const RECAP_CURATED = {
     highlight: { number: 2582, kind: 'pr', summary: 'A proposed checklist for coding tools' }
   },
   jberon: {
-    role: { name: 'Community member', line: 'Offered to make it clear which folders were left out of a board copy.' },
-    highlight: { number: 2689, kind: 'comment', summary: 'A warning when some folders don’t copy' }
+    role: { name: 'Contributor', line: 'Proposed a message that says when some folders weren’t included in a board copy.' },
+    highlight: { number: 2767, kind: 'pr', summary: 'A clear message when a board is only partly copied' }
+  },
+  jmanuellb: {
+    role: { name: 'Contributor', line: 'Proposed a way to match translucent tile colors in printed boards.' },
+    highlight: { number: 2771, kind: 'pr', summary: 'Translucent tile colors in PDF exports' }
   },
   johns70: {
     role: { name: 'Community member', line: 'Offered to help people find a board in a long list.' },
@@ -544,6 +570,14 @@ export const RECAP_CURATED = {
     role: { name: 'Contributor', line: 'Worked out how to keep both boards when an import shares an existing board’s ID.' },
     highlight: { number: 2217, kind: 'pr', summary: 'Keeping boards that share an ID' }
   },
+  philo626: {
+    role: { name: 'Translator', line: 'Volunteered for a second review of Cboard’s Arabic translation.' },
+    story: {
+      title: 'Where to start?',
+      body: '@philo626 offered to help with Arabic. @Basheer009 suggested about 2,485 symbol labels that were still waiting for a proofreader.'
+    },
+    highlight: { number: 89, kind: 'translation', summary: 'An offer to review Arabic symbol labels' }
+  },
   rustforrecess: {
     role: { name: 'Contributor', line: 'Refined tests for ElevenLabs voices with feedback from the team.' },
     highlight: { number: 2135, kind: 'pr', summary: 'A proposed update to voice tests' }
@@ -587,6 +621,10 @@ export const RECAP_CURATED = {
   Vanshikakhiyani: {
     role: { name: 'Community member', line: 'Outlined a simpler way to build the Export page.' },
     highlight: { number: 2150, kind: 'comment', summary: 'A plan to simplify the Export page' }
+  },
+  viper2990: {
+    role: { name: 'Contributor', line: 'Proposed a way to start a new tile while the last one’s photo uploads.' },
+    highlight: { number: 2770, kind: 'pr', summary: 'Making the next tile during a photo upload' }
   },
   vuloc080611: {
     role: { name: 'Contributor', line: 'Proposed taking new visitors straight to a board if they skip sign-in.' },

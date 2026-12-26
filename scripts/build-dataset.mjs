@@ -1115,6 +1115,7 @@ const PR_SUMMARIES = {
   2602: 'More reliable ARASAAC symbol imports',
   2603: 'Smoother keyboard navigation in fixed grids',
   2619: 'Security updates for dependencies',
+  2710: 'Automatic access to saved pictures offline',
   2718: 'Language settings explain when no voices are available'
 };
 
@@ -1126,7 +1127,7 @@ function withPrSummary(item) {
 
 // Highlighted PRs merged to master after release/1.43 branched, so 1.43 does not include them.
 // Checked by commit ancestry against qa-v1.43.0-rc.7. Remove each one once a release ships it.
-const MERGED_AFTER_1_43 = new Set([2388, 2451, 2472, 2600, 2698, 2710, 2718, 2723, 2727, 2729, 2733, 2734, 2756, 2757]);
+const MERGED_AFTER_1_43 = new Set([2388, 2451, 2472, 2600, 2698, 2710, 2718, 2723, 2727, 2729, 2733, 2734, 2756, 2757, 2765]);
 
 /** Hand-picked recap (scripts/recap-curated.mjs), with the highlight's title, URL and date taken from GitHub data. */
 function buildCuratedRecap(raw) {
@@ -1284,9 +1285,14 @@ const iss89 = issueDeepMap.get(89);
 const waveLogins = new Set(
   firstEverMergedPrClass.map((c) => c.login)
 );
-const wavePrs = humanPrsMerged
+const decemberWavePrs = humanPrsMerged
   .filter((p) => waveLogins.has(p.author.login) && p.mergedAt.startsWith('2026-12'))
   .sort((a, b) => a.mergedAt.localeCompare(b.mergedAt));
+// The wave ends on the day the last newcomer landed a first PR; later PRs by the same people don't extend it.
+const lastFirstMergeDay = toUtcDay(
+  decemberWavePrs.filter((p, i, all) => all.findIndex((q) => q.author.login === p.author.login) === i).at(-1).mergedAt
+);
+const wavePrs = decemberWavePrs.filter((p) => toUtcDay(p.mergedAt) <= lastFirstMergeDay);
 const waveAuthors = [...new Set(wavePrs.map((p) => p.author.login))];
 const waveFirstDay = toUtcDay(wavePrs[0].mergedAt);
 const waveLastDay = toUtcDay(wavePrs[wavePrs.length - 1].mergedAt);
@@ -1319,11 +1325,13 @@ const proofreaders = {
   Nickalverst: 'Brazilian Portuguese',
   mrCabez: 'Italian',
   alarizpe: 'Spanish',
-  ahmadfadhil621: 'Indonesian'
+  ahmadfadhil621: 'Indonesian',
+  philo626: 'Arabic',
+  ffe111: 'Thai'
 };
-const proofreadLanguages = Object.values(proofreaders);
+const proofreadLanguages = [...new Set(Object.values(proofreaders))];
 const volunteers = contributorsList.filter((c) => c.issue89Comments > 0 && !c.isCoreMaintainer);
-if (volunteers.length !== proofreadLanguages.length || volunteers.some((c) => !Object.hasOwn(proofreaders, c.login))) {
+if (volunteers.length !== Object.keys(proofreaders).length || volunteers.some((c) => !Object.hasOwn(proofreaders, c.login))) {
   throw new Error(`Recheck translation credits for #89: ${volunteers.map((c) => c.login).join(', ')}`);
 }
 

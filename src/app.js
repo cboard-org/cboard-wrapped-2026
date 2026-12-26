@@ -157,10 +157,10 @@ function renderInvisibleWork(data) {
       delta: 'End-to-end tests'
     },
     {
-      label: 'Architecture docs',
+      label: 'Project docs',
       from: tc.docsFiles.baseline,
       to: tc.docsFiles.cutoff,
-      delta: 'Sync engine and sync telemetry'
+      delta: 'Sync engine, sync telemetry and adding a language'
     },
     {
       label: 'Dependencies',
@@ -517,7 +517,7 @@ async function boot() {
   const statusEl = document.getElementById('app-status');
 
   try {
-    const res = await fetch('./data/wrapped-2026.json?v=15');
+    const res = await fetch('./data/wrapped-2026.json?v=16');
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     // Everything below runs before the next paint, so the page appears already filled.

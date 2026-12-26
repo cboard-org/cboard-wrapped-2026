@@ -8,13 +8,13 @@
 
 **Cboard Wrapped 2026 is out**
 
-Before the year wraps up (and before Cboard turns 10 in February), we put together **Cboard Wrapped 2026**, an interactive recap of the year in `cboard-org/cboard`, through Dec 23:
+Before the year wraps up (and before Cboard turns 10 in February), we put together **Cboard Wrapped 2026**, an interactive recap of the year in `cboard-org/cboard`, through Dec 26:
 
-- **90 people** took part, through code, reviews, issues, comments and translation proofreading
+- **97 people** took part, through code, reviews, issues, comments and translation proofreading
 - **24 people** got their **first Cboard PR merged**. Welcome and thank you to `@emjlinn`, `@eturino`, `@ctalegre`, `@TafsirFaiyaz`, `@pando-b`, `@Cat441`, `@MikeFTV`, `@1sh22`, `@Subhadip-Paul2006`, `@Puneet-S16`, `@pranaykhodade1922-dot`, `@slvs26`, `@Basheer009`, `@kalongol`, `@jay23606`, `@lkienkle11`, `@searchformyusername`, `@Yosr-Bejaoui`, `@DeepakMeena77`, `@mdabydeen`, `@eddyflores100-lang`, `@FawwazLawal`, `@Abdullah-5603` and `@peteti-avinash`
-- **264 PRs merged** and **10 GitHub releases** (`1.38.4` → `1.42.5`)
+- **285 PRs merged** and **10 GitHub releases** (`1.38.4` → `1.42.5`)
 - **Highlights:** blink-as-switch Eye Control (`#2330`), boards stored in IndexedDB (`#2102`), Global Symbols pictures that work offline (`#2244`), board sync across devices (`#2114`), the new board management dashboard (`#2293`), and OBZ backups that keep every tile image (`#2667`)
-- **Translations:** seven volunteers signed up to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese, Italian, Spanish and Indonesian, on our `#89` thread
+- **Translations:** nine volunteers signed up to proofread Japanese, Hungarian, Arabic, Brazilian Portuguese, Italian, Spanish, Indonesian and Thai, on our `#89` thread
 
 **Your own recap:** pick your GitHub username in the report to see your 2026 and download a card, whether you wrote code, reviewed, reported an issue or proofread a translation.
 
