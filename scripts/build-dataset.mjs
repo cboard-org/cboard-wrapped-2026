@@ -1632,11 +1632,13 @@ const dataset = {
       },
       {
         title: 'Developer tools',
-        detail: 'The project switched from Yarn to npm on Node.js 26 LTS and adopted Prettier 3.',
+        detail: 'The project switched from Yarn to npm on Node.js 26 LTS and adopted Prettier 3. Rsbuild now builds the app, and Rstest runs the unit tests.',
         links: [
           { label: '#2312', url: 'https://github.com/cboard-org/cboard/pull/2312' },
           { label: '#2316', url: 'https://github.com/cboard-org/cboard/pull/2316' },
-          { label: '#2589', url: 'https://github.com/cboard-org/cboard/pull/2589' }
+          { label: '#2589', url: 'https://github.com/cboard-org/cboard/pull/2589' },
+          { label: '#2791', url: 'https://github.com/cboard-org/cboard/pull/2791' },
+          { label: '#2799', url: 'https://github.com/cboard-org/cboard/pull/2799' }
         ]
       },
       {
