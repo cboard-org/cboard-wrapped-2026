@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Renders one personal share card full-bleed for scripts/render-cards.mjs.
+     ?login=name, plus for edge cases &noavatar=1 (avatar fails) and &rename=other-name (long logins). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html, body { margin: 0; padding: 0; background: #1a1040; }
+      canvas { display: block; width: 1200px; height: 630px; }
+    </style>
+  </head>
+  <body>
+    <canvas id="c" width="1200" height="630"></canvas>
+    <script type="module">
+      import * as card from '../src/share-card.js';
+      import { contributorInsights } from '../src/personal.js';
+      const data = await (await fetch('../data/wrapped-2026.json')).json();
+      const login = new URLSearchParams(location.search).get('login');
+      const params = new URLSearchParams(location.search);
+      const found = data.contributors.find((x) => x.login === login);
+      const c = { ...found, login: params.get('rename') || found.login, avatarUrl: params.get('noavatar') ? 'https://invalid.example/a.png' : found.avatarUrl };
+      await document.fonts.ready;
+      await Promise.all([
+        document.fonts.load('900 54px Montserrat'),
+        document.fonts.load('700 22px "Plus Jakarta Sans"'),
+        document.fonts.load('600 16px "JetBrains Mono"')
+      ]);
+      await card.brandLogoReady;
+      const canvas = document.getElementById('c');
+      const insights = contributorInsights(c, data);
+      await card.loadContributorAvatar(c);
+      card.renderPersonalShareCard(canvas, c, data.meta, insights);
+      document.body.dataset.ready = '1';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cboard Wrapped 2026 — A Year in Open Source</title>
+    <meta
+      name="description"
+      content="Cboard is an open-source app that helps people communicate with pictures and text-to-speech. Meet the people who built it in 2026."
+    />
+    <meta property="og:title" content="Cboard Wrapped 2026 — A Year in Open Source" />
+    <meta
+      property="og:description"
+      content="Cboard is an open-source app that helps people communicate with pictures and text-to-speech. Meet the people who built it in 2026."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://cboard-org.github.io/cboard-wrapped-2026/" />
+    <meta property="og:site_name" content="Cboard" />
+    <meta property="og:image" content="https://cboard-org.github.io/cboard-wrapped-2026/assets/og-card.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cboard Wrapped 2026: 100 contributors, 290 PRs merged, 1,029 commits and 10 releases." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cboard Wrapped 2026 — A Year in Open Source" />
+    <meta name="twitter:description" content="Cboard is an open-source app that helps people communicate with pictures and text-to-speech. Meet the people who built it in 2026." />
+    <meta name="twitter:image" content="https://cboard-org.github.io/cboard-wrapped-2026/assets/og-card.png" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles.css?v=28" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- AAC Utterance-Strip Inspired Sticky Navigation -->
+    <header class="utterance-header">
+      <div class="utterance-inner">
+        <a class="brand-lockup" href="#top" aria-label="Cboard Wrapped 2026 home">
+          <img class="logo-light" src="./assets/logo-violet.svg" alt="" width="122" height="29" />
+          <img class="logo-dark" src="./assets/logo-white.svg" alt="" width="122" height="29" />
+        </a>
+
+        <nav class="chapter-nav" aria-label="Story chapters">
+          <ul class="chapter-nav-list">
+            <li><a href="#mission" class="chapter-pill">What’s new</a></li>
+            <li><a href="#trivia" class="chapter-pill">Quiz</a></li>
+            <li><a href="#hits" class="chapter-pill">Stories</a></li>
+            <li><a href="#recognition" class="chapter-pill">People</a></li>
+            <li class="recap-link"><a href="#personal" class="chapter-pill">Contributor recaps</a></li>
+            <li><a href="#rhythm" class="chapter-pill">Numbers</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-pill-btn"
+            aria-label="Switch to dark theme"
+          >
+            <span class="theme-icon" aria-hidden="true">◐</span>
+            <span class="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" data-state="loading">
+      <!-- Hero -->
+      <section class="hero-band" aria-labelledby="hero-heading">
+        <div class="container hero-inner">
+          <div class="hero-split">
+            <div class="hero-copy">
+              <h1 id="hero-heading" class="hero-title">
+                Cboard Wrapped <span class="hero-year">2026</span>
+              </h1>
+              <p class="hero-lead">
+                <span id="about-cboard">Cboard is an open-source app that helps people communicate with pictures and text-to-speech.</span>
+                <span id="community-size">Our community</span> contributed this year.
+              </p>
+              <a href="#contributor-search" class="btn btn--primary hero-recap">Find my recap</a>
+            </div>
+            <figure class="hero-tiles" role="img" aria-label="Cboard symbols saying “Look what we built.”">
+              <svg class="tile-flourish" viewBox="0 0 520 440" fill="none" aria-hidden="true">
+                <path d="M45 204Q45 231 21 231Q45 231 45 258Q45 231 69 231Q45 231 45 204M486 335Q486 361 464 361Q486 361 486 387Q486 361 508 361Q486 361 486 335" fill="#fff176"/>
+              </svg>
+              <span class="symbol-tile"><img src="./assets/mulberry/look_,_to.svg" alt="" />Look</span>
+              <span class="symbol-tile"><img src="./assets/mulberry/what.svg" alt="" />what</span>
+              <span class="symbol-tile"><img src="./assets/arasaac/we.png" alt="" />we</span>
+              <span class="symbol-tile"><img src="./assets/mulberry/build_,_to.svg" alt="" />built</span>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Shown under the hero while loading; moves above it if the data can't load. -->
+      <div id="app-status" class="app-status" role="status" aria-live="polite">Loading…</div>
+
+      <section tabindex="-1" id="mission" class="chapter chapter--tinted" aria-labelledby="mission-heading">
+        <div class="container">
+          <div class="chapter-header">
+            <h2 id="mission-heading">What’s new<span> in Cboard</span></h2>
+          </div>
+
+          <div class="mission-grid" id="mission-grid"></div>
+        </div>
+      </section>
+
+      <section tabindex="-1" id="trivia" class="chapter" aria-labelledby="trivia-heading">
+        <div class="container">
+          <div>
+            <h2 id="trivia-heading">Take a guess</h2>
+            <p class="quiz-status">
+              <span id="quiz-score" aria-live="polite"></span>
+              <button type="button" id="quiz-replay" hidden>Play again</button>
+            </p>
+            <progress id="quiz-progress" aria-label="Questions answered" value="0"></progress>
+          </div>
+          <!-- Match the ginger and cream midtones across Xena’s sprite sheets. -->
+          <svg aria-hidden="true" width="0" height="0" class="sr-only">
+            <filter id="xena-coat" color-interpolation-filters="sRGB">
+              <feComponentTransfer>
+                <feFuncG type="table" tableValues="0 .071 .143 .214 .286 .357 .429 .548 .57 .598 .70 .80 .853 .929 1" />
+                <feFuncB type="table" tableValues="0 .071 .143 .214 .308 .317 .349 .50 .571 .643 .714 .77 .857 .929 1" />
+              </feComponentTransfer>
+            </filter>
+          </svg>
+          <button type="button" class="quiz-xena" aria-label="Pet Xena"></button>
+          <span class="sr-only" id="xena-action" role="status"></span>
+          <div id="quiz-grid"></div>
+        </div>
+      </section>
+
+      <section tabindex="-1" id="hits" class="chapter chapter--tinted" aria-labelledby="hits-heading">
+        <div class="container">
+          <div class="chapter-header">
+            <h2 id="hits-heading">Greatest hits</h2>
+          </div>
+          <div class="hits-grid" id="hits-grid"></div>
+        </div>
+      </section>
+
+      <section tabindex="-1" id="recognition" class="chapter" aria-labelledby="recognition-heading">
+        <div class="container">
+          <div class="chapter-header">
+            <h2 id="recognition-heading">The people behind 2026</h2>
+          </div>
+          <div class="core-team-showcase">
+            <h3>Core maintainers</h3>
+            <div class="core-team-grid" id="core-team-grid"></div>
+          </div>
+          <div class="newcomer-banner" id="first-pull-requests">
+            <div>
+              <h3><span id="first-pr-count"></span> people had their first pull request merged</h3>
+              <p>Their work helps people use arrow keys on a board, print imported boards and repeat a word on Windows.</p>
+            </div>
+            <div class="newcomer-mosaic" id="newcomer-mosaic"></div>
+          </div>
+
+          <details class="a11y-table-disclosure" id="contributor-wall-section">
+            <summary><span>Everyone who contributed (<span id="wall-total"></span>)</span></summary>
+            <div class="wall-header">
+              <p>Choose anyone to see their recap.</p>
+            </div>
+
+            <div class="filter-bar" role="group" aria-label="Filter contributor wall by participation type" id="wall-filters">
+              <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-filter="prs" aria-pressed="false">Pull requests</button>
+              <button type="button" class="filter-pill" data-filter="review" aria-pressed="false">Reviews</button>
+              <button type="button" class="filter-pill" data-filter="issues" aria-pressed="false">Issues</button>
+              <button type="button" class="filter-pill" data-filter="translations" aria-pressed="false">Translations</button>
+              <button type="button" class="filter-pill" data-filter="comments" aria-pressed="false">Comments</button>
+            </div>
+
+            <p class="sr-only" id="wall-count-status" aria-live="polite"></p>
+            <div class="contributor-wall" id="contributor-wall"></div>
+          </details>
+          <a class="contribute-link" href="https://github.com/cboard-org/cboard/blob/master/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Ways to contribute <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section tabindex="-1" id="personal" class="chapter chapter--tinted" aria-labelledby="personal-heading">
+        <div class="container">
+          <h2 id="personal-heading">2026 contributor recaps</h2>
+          <div class="picker-field">
+            <label for="contributor-search" class="sr-only">Search by GitHub username</label>
+            <div class="combo">
+              <svg class="combo-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M20 20l-4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <input
+                type="text"
+                id="contributor-search"
+                class="text-input"
+                placeholder="Search by GitHub username…"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="contributor-results"
+                aria-describedby="contributor-search-status"
+              />
+              <ul id="contributor-results" class="combo-list" role="listbox" aria-label="Matching contributors" hidden></ul>
+            </div>
+            <button id="meet-contributor" type="button" class="btn btn--secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 6h2.5c5 0 7 12 12.5 12h3m-3-3 3 3-3 3M3 18h2.5c2 0 3.5-1.6 4.5-3.1M14 9c1-1.5 2.2-3 4-3h3m-3-3 3 3-3 3"/>
+              </svg>
+              Meet a contributor
+            </button>
+            <p id="contributor-search-status" class="sr-only" aria-live="polite"></p>
+          </div>
+          <div id="personal-recap-card" class="personal-card-host"></div>
+        </div>
+      </section>
+
+      <section tabindex="-1" id="rhythm" class="chapter chapter--tinted" aria-labelledby="rhythm-heading">
+        <div class="container">
+          <div class="chapter-header">
+            <h2 id="rhythm-heading">December brought a wave of firsts</h2>
+            <p class="viz-subtitle" id="monthly-chart-subtitle"></p>
+          </div>
+          <h3 class="chart-label">Contributors by month</h3>
+          <div class="monthly-chart-wrap" id="monthly-chart-wrap"></div>
+          <p class="chart-footnote" id="monthly-chart-footnote"></p>
+
+          <details class="a11y-table-disclosure" id="monthly-data">
+            <summary>Monthly data and releases</summary>
+            <p id="year-summary"></p>
+            <div class="releases-rail" id="releases-rail"></div>
+            <div class="table-scroll" id="monthly-data-table"></div>
+          </details>
+          <details class="a11y-table-disclosure" id="under-the-hood">
+            <summary>Under the hood</summary>
+            <div class="before-after-grid" id="before-after-grid"></div>
+            <div id="invisible-milestones"></div>
+            <details class="a11y-table-disclosure">
+              <summary>Dependency changes</summary>
+              <div class="deps-panel surface-card" id="deps-panel"></div>
+            </details>
+          </details>
+        </div>
+      </section>
+
+      <section class="anniversary-band" id="thanks" aria-labelledby="anniversary-heading">
+        <div class="container anniversary-inner">
+          <h2 id="anniversary-heading" class="anniversary-thanks">Thank you <span>for building Cboard with us.</span></h2>
+          <div class="anniversary-heart" role="img"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-links">
+        <a href="https://www.cboard.io">Cboard ↗</a>
+        <a href="https://github.com/cboard-org/cboard">GitHub ↗</a>
+        <button class="credits-toggle" type="button" popovertarget="credits" aria-haspopup="dialog">Data &amp; credits</button>
+      </div>
+      <div id="credits" class="footer-credits" popover role="dialog" aria-labelledby="credits-heading">
+        <h2 id="credits-heading">Data &amp; credits</h2>
+        <button type="button" popovertarget="credits" popovertargetaction="hide" aria-label="Close credits" autofocus>×</button>
+        <p><span id="data-cutoff">Data through Dec 27, 2026</span><br><a href="https://github.com/cboard-org/cboard-wrapped-2026/blob/main/METHODOLOGY.md">About the data ↗</a></p>
+        <h3>Symbols</h3>
+        <p><a href="https://mulberrysymbols.org">Mulberry</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+        <p>“we” by Sergio Palao, <a href="https://arasaac.org/">ARASAAC</a>, Government of Aragon, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/app.js?v=30"></script>
+  </body>
+</html>
