@@ -249,24 +249,35 @@ function initXena() {
   const wash = new Image();
   const poke = new Image();
   const ear = new Image();
+  const leftEar = new Image();
   const warmUp = () => {
     wash.src ||= './assets/xena-wash.webp';
     poke.src ||= './assets/xena-tail.webp';
     ear.src ||= './assets/xena-ear.svg';
+    leftEar.src ||= './assets/xena-left-ear.svg';
   };
   xena.addEventListener('pointerenter', warmUp, { once: true });
   xena.addEventListener('focus', warmUp, { once: true });
 
-  // Read the sheets left to right. Repeated frames hold a beat.
+  // Each drawing holds for its own number of milliseconds. The still is
+  // the single contact pose shown when reduced motion is requested.
   const spots = {
-    left:     [wash, [0, 1, 0, 1, 2, 3, 3, 2, 0], 'Xena licks her paw and rubs the ear on the left.'],
-    leftEye:  [poke, [0, 1, 1, 2, 2, 2, 3, 3], 'Xena squeezes the left eye shut. The other eye investigates.', 95],
-    rightEye: [poke, [4, 5, 5, 6, 6, 6, 7, 7], 'Xena shuts the right eye and gives you a long, suspicious look.', 130],
-    right:    [wash, [13, 14, 15, 'ear', 'ear', 15, 'ear', 15, 14], 'Xena licks her paw and rubs the ear on the right.'],
-    tip:      [poke, [8, 9, 10, 8, 9, 10, 11, 11, 11, 11], 'The tip of Xena’s tail flicks twice. She glares at it.', 100],
-    tail:     [wash, [4, 4, 5, 6, 5, 6, 4, 7, 7], 'Xena turns to lick her tail.'],
-    base:     [poke, [12, 13, 14, 15, 15, 15, 15, 15, 14, 13, 12], 'Xena wraps her tail around her paws and narrows her eyes.', 115],
-    chest:    [wash, [8, 8, 9, 10, 9, 10, 9, 11, 11], 'Xena washes her chest and leaves her tongue out.']
+    left: [leftEar, 3, 'Xena licks her paw and rubs the ear on the left.',
+      [[0, 150], [1, 260], [2, 95], [3, 220], [2, 150], [3, 125], [2, 170], [0, 160]]],
+    leftEye: [poke, 1, 'Xena squeezes the left eye shut. The other eye investigates.',
+      [[1, 245], [2, 175], [3, 450]]],
+    rightEye: [poke, 5, 'Xena shuts the right eye and gives you a long, suspicious look.',
+      [[4, 95], [5, 265], [6, 130], [7, 510]]],
+    right: [wash, 'ear', 'Xena licks her paw and rubs the ear on the right.',
+      [[0, 120], [13, 235], [14, 115], [15, 90], ['ear', 200], [15, 145], ['ear', 130], [15, 190], [14, 130]]],
+    tip: [poke, 10, 'The tip of Xena’s tail flicks twice. She glares at it.',
+      [[9, 110], [10, 155], [9, 85], [10, 285], [11, 460]]],
+    tail: [wash, 5, 'Xena turns to lick her tail.',
+      [[4, 225], [5, 165], [6, 115], [5, 135], [6, 210], [7, 410]]],
+    base: [poke, 15, 'Xena wraps her tail around her paws and narrows her eyes.',
+      [[13, 185], [14, 145], [15, 625], [14, 110], [13, 120]]],
+    chest: [wash, 10, 'Xena washes her chest and leaves her tongue out.',
+      [[8, 180], [9, 135], [10, 185], [9, 105], [10, 125], [9, 90], [11, 480]]]
   };
   const targets = Object.keys(spots);
   // R = right, M = miss. A comeback deserves a different look from a late miss.
@@ -275,12 +286,27 @@ function initXena() {
     RRM: 8, RMR: 9, RMM: 10, MRR: 11, MRM: 12, MMR: 13, MMM: 14, RRR: 15
   };
   const master = './assets/xena-master.webp';
+  const closed = './assets/xena-blink.webp';
   const curtain = new Image();
-  // Long silences between claps, a closer inspection, or caught mid-strut.
+  // Play the take, then let the resting expression above deliver the punchline.
+  const takes = {
+    RR: [[1, 95, closed]],                         // Wind up before the eyes pop.
+    MR: [[1, 185]],                               // Caught taking an interest.
+    RRM: [[7, 310], [4, 185]],                    // She was starting to believe.
+    RMR: [[5, 150], [1, 240]],
+    RMM: [[4, 245, closed]],                      // A sigh, then chin in paw.
+    MRR: [[1, 125], [3, 290]],
+    MRM: [[4, 315]],                              // Stare, then look away.
+    MMR: [[5, 250]],
+    MMM: [[6, 210, closed], [14, 345, closed]]   // Hit the floor, then peek.
+  };
   const finales = [
-    [12, 12, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 14, 14],
-    [12, 4, 4, 5, 5, 4, 6, 6, 6, 4, 7, 7, 14, 14],
-    [12, 12, 8, 8, 9, 10, 9, 10, 11, 11, 11, 8, 14, 14]
+    // Reluctant applause. Make them wait for the second clap.
+    [[12, 235], [13, 130], [0, 290], [1, 160], [2, 490], [3, 215], [14, 480]],
+    // Read that again. Closer. Still correct.
+    [[12, 220], [4, 200], [5, 310], [6, 440], [7, 270], [13, 130], [14, 475]],
+    // Caught mid-strut. Deny everything.
+    [[12, 225], [8, 305], [9, 155], [10, 130], [9, 145], [10, 105], [11, 560], [14, 460]]
   ];
   let keyboardSpot = 0;
   let nextFinale = 0;
@@ -292,22 +318,34 @@ function initXena() {
     return ((i % 4 - offset / 280) * 100 / 3) + '% ' + (Math.floor(i / 4) * 100 / 3) + '%';
   }
 
-  function play(sheet, frames, beat) {
-    const keys = frames.map(i => ({
-      // Extend the paw from the cheek to the ear without moving her head or feet.
-      backgroundImage: i === 'ear' ? `url("${ear.src}"), url("${sheet}")` : `url("${sheet}")`,
-      backgroundSize: i === 'ear' ? '100% 100%, 400% 400%' : '400% 400%',
-      backgroundPosition: position(i === 'ear' ? 15 : i, sheet),
-      easing: 'steps(1, end)'
-    }));
-    keys.push(keys[keys.length - 1]);
-    animation = xena.animate(keys, frames.length * beat);
+  function play(sheet, frames) {
+    const duration = frames.reduce((sum, [, ms]) => sum + ms, 0);
+    let elapsed = 0;
+    const keys = frames.map(([i, ms, source = sheet]) => {
+      const offset = elapsed / duration;
+      elapsed += ms;
+      const rub = i === 'ear';
+      return {
+        offset,
+        backgroundImage: rub ? `url("${ear.src}"), url("${source}")` : `url("${source}")`,
+        backgroundSize: rub ? '100% 100%, 400% 400%' : '400% 400%',
+        backgroundPosition: position(rub ? 15 : i, source),
+        easing: 'steps(1, end)'
+      };
+    });
+    keys.push({ ...keys[keys.length - 1], offset: 1 });
+    animation = xena.animate(keys, duration);
   }
 
   function stop() {
-    curtain.onload = null;
+    curtain.onload = curtain.onerror = null;
     wash.onload = null;
     poke.onload = null;
+    leftEar.onload = null;
+    ear.onload = null;
+    // Keep the automatic blink out of the first read of a new expression.
+    const blink = xena.getAnimations().find(a => a.animationName === 'xena-blink');
+    if (blink) blink.currentTime = 0;
     animation?.cancel();
     action.textContent = '';
   }
@@ -315,53 +353,53 @@ function initXena() {
   xena.addEventListener('click', event => {
     if (animation?.playState === 'running') return;
     const spot = event.detail ? xenaSpot(xena, event) : targets[keyboardSpot++ % targets.length];
-    const [sheet, frames, description, beat = 145] = spots[spot];
+    const [sheet, still, description, frames] = spots[spot];
     stop();
+    warmUp();
     function respond() {
-      action.textContent = description;
-      if (reduced.matches) play(sheet.src, [frames[4]], 950);
-      else play(sheet.src, frames, beat);
+      if (!sheet.naturalWidth) sheet.onload = respond;
+      else if (spot === 'right' && !ear.naturalWidth) ear.onload = respond;
+      else {
+        action.textContent = description;
+        play(sheet.src, reduced.matches ? [[still, 950]] : frames);
+      }
     }
-    if (sheet.naturalWidth) respond();
-    else {
-      sheet.onload = respond;
-      warmUp();
-    }
+    respond();
   });
 
   function react(path) {
+    // Apply the new blink interval before stop() resets its clock. Changing
+    // it afterwards can flash the idle sheet over the first pose in Chromium.
+    if (!reduced.matches) xena.style.setProperty('--pause', (4.9 + Math.random() * 1.7) + 's');
     stop();
     xena.disabled = true;
     xena.dataset.pose = path;
     xena.style.backgroundPosition = position(poses[path]);
     if (reduced.matches) return;
-    xena.style.setProperty('--pause', (4.9 + Math.random() * 1.7) + 's');
-    if (path === 'RR') curtain.src = './assets/xena-curtain.webp';
+    if (path === 'RR' || path === 'RRR') curtain.src ||= './assets/xena-curtain.webp';
     if (path === 'RRR') {
       const frames = finales[nextFinale];
       nextFinale = (nextFinale + 1) % finales.length;
-      const perform = () => play(curtain.src, frames, 145);
-      if (curtain.naturalWidth) perform();
-      else curtain.onload = perform;
-    } else if (path === 'RRM') {
-      play(master, [7, 7, 4, 4], 145); // She was just starting to believe.
-    } else if (path === 'RMR') {
-      play(master, [5, 1, 1], 140);
-    } else if (path === 'MRR') {
-      play(master, [1, 3, 3], 140);
-    } else if (path === 'MMR') {
-      play(master, [4, 5, 5], 130);
-    } else if (path === 'RMM' || path === 'MRM') {
-      play(master, [4, 4, 6], 130);
+      if (curtain.naturalWidth) play(curtain.src, frames);
+      else if (!curtain.complete) {
+        // On a slow connection, save the deadpan face for after the gag.
+        xena.style.backgroundPosition = position(poses.RR);
+        curtain.onload = curtain.onerror = () => {
+          xena.style.backgroundPosition = position(poses.RRR);
+          if (curtain.naturalWidth && !reduced.matches) play(curtain.src, frames);
+        };
+      }
+    } else if (takes[path]) {
+      play(master, takes[path]);
     }
   }
 
   function reset() {
+    xena.style.removeProperty('--pause');
     stop();
     xena.disabled = false;
     delete xena.dataset.pose;
     xena.style.removeProperty('background-position');
-    xena.style.removeProperty('--pause');
   }
   return { react, reset };
 }

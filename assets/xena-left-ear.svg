@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1680 1680"
+     fill="#fa9051" stroke="#0a0504" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+  <!-- 420-unit cells on the same four-column grid as the other gestures.
+       The far forepaw and hind feet stay in the same place through the wash. -->
+  <defs>
+    <path id="tail" d="M176 386 C105 392 79 344 99 282 Q130 223 99 217 C59 208 88 154 125 165 C180 179 166 241 148 293 Q123 359 175 359Z"/>
+    <clipPath id="tail-mask"><use xlink:href="#tail"/></clipPath>
+    <g id="seat">
+      <use xlink:href="#tail"/>
+      <path clip-path="url(#tail-mask)" fill="none" stroke="#e97939" stroke-width="19" opacity=".46"
+        d="M100 227 Q103 182 142 166 M108 252 Q139 224 173 231 M87 298 Q123 279 150 298 M87 352 Q107 329 148 331 M120 393 Q149 387 152 351"/>
+      <use xlink:href="#tail" fill="none"/>
+      <path fill="#fbe6d6" d="M266 385 Q274 344 309 356 C330 365 327 386 305 386Z"/>
+      <path d="M249 245 C225 289 172 309 166 355 Q158 385 180 388 L279 388 Q310 391 295 370 L295 303 Q295 263 285 240Z"/>
+      <path stroke="#dc7137" opacity=".45" stroke-width="10" d="M191 321 l14 12 M209 302 l9 9"/>
+      <path fill="#fbe6d6" d="M186 366 C200 348 231 354 234 376 Q236 395 181 388 Q180 376 186 366" stroke="none"/>
+      <path fill="none" d="M191 363 C209 348 235 359 235 379 Q235 393 177 388 M213 377 l1 10"/>
+      <path d="M265 345 Q279 348 295 340 L295 370 Q310 391 279 388 Q266 389 266 372Z" fill="#fbe6d6" stroke="none"/>
+      <path fill="none" d="M265 325 L266 372 Q265 390 279 388 Q310 391 295 370 L295 336"/>
+    </g>
+    <g id="head">
+      <path d="M185 194 C161 165 119 111 127 100 Q134 87 226 129 Q240 31 263 57 Q289 80 319 133 C374 193 329 250 289 257 Q253 263 230 250 Q178 234 185 194Z"/>
+      <path fill="#fc8c89" stroke="none" d="M183 174 Q165 152 149 117 Q168 119 209 140Z M248 116 Q250 93 254 76 Q266 85 288 118Z"/>
+      <path stroke="none" fill="#fbe6d6" d="M189 204 Q235 200 283 184 Q312 161 331 161 C361 220 301 279 235 248 Q194 235 189 204Z"/>
+      <path fill="none" stroke="#dc7137" stroke-width="9" opacity=".56" d="M235 128 l9 12 M254 123 l8 8"/>
+      <path fill="none" stroke-width="5" d="M185 194 Q192 169 214 160 M224 129 l15 -5"/>
+      <path fill="none" stroke-width="5" d="M206 185 Q225 170 253 174 l2 -6 M284 145 Q297 128 318 139"/>
+      <path stroke-width="4" fill="#f88a87" d="M288 199 l16 -4 -5 12Z"/>
+      <path fill="none" stroke-width="3.5" d="M203 215 q-25 -10 -47 -3 M206 222 q-21 -6 -42 6 M211 228 q-21 1 -31 14 M342 178 q14 -18 29 -20 M346 185 q19 -13 34 -12 M346 193 q16 -6 31 -1"/>
+    </g>
+    <path id="squint" fill="none" stroke-width="5" d="M209 207 Q237 187 273 188 M286 179 Q306 154 332 155"/>
+    <path id="mouth" fill="none" stroke-width="5" d="M294 221 q4 -12 16 -9"/>
+    <path id="lick" fill="#fb8582" stroke-width="4" d="M281 227 Q291 207 306 216 Q320 226 310 245 Q294 258 281 227Z M296 218 l5 12"/>
+    <linearGradient id="paw" x1="0" x2="0" y1="0" y2="1">
+      <stop offset=".35" stop-color="#fbe6d6"/><stop offset=".39" stop-color="#fa9051"/>
+    </linearGradient>
+  </defs>
+  <!-- Lift, lick, pass the cheek, rub the ear. -->
+  <g>
+    <use xlink:href="#seat"/>
+    <g transform="translate(-17 6) rotate(7 264 258)">
+      <use xlink:href="#head"/>
+      <path fill="#fff" d="M210 201 L277 178 Q278 212 249 217 Q226 222 210 201Z M278 177 L332 153 C345 190 303 202 278 177Z"/>
+      <path stroke="none" fill="#080503" d="M230 198 a9 9 0 1 0 18 -6Z M290 175 a8 8 0 1 0 16 -7Z"/>
+      <use xlink:href="#mouth"/>
+    </g>
+    <path fill="url(#paw)" d="M214 297 Q225 267 248 257 C282 238 303 285 267 299 Q255 300 249 321"/>
+    <path fill="none" stroke-width="4" d="M270 255 q-10 1 -13 7"/>
+  </g>
+  <g transform="translate(420)">
+    <use xlink:href="#seat"/>
+    <g transform="translate(-43 13) rotate(11 264 258)">
+      <use xlink:href="#head"/>
+      <path fill="none" stroke-width="6" d="M218 202 Q248 213 277 183 M289 178 Q319 183 331 153"/>
+      <use xlink:href="#lick"/>
+    </g>
+    <path fill="url(#paw)" d="M203 295 Q209 266 237 257 C270 245 283 288 252 296 Q242 300 241 316"/>
+    <path fill="none" stroke-width="4" d="M256 257 q-12 0 -16 6"/>
+  </g>
+  <g transform="translate(840)">
+    <use xlink:href="#seat"/>
+    <g transform="translate(-14 5) rotate(4 264 258)"><use xlink:href="#head"/><use xlink:href="#squint"/><use xlink:href="#mouth"/></g>
+    <path fill="url(#paw)" d="M207 309 Q169 292 173 228 C176 192 219 194 215 233 Q210 259 236 276"/>
+    <path fill="none" stroke-width="4" d="M194 204 l4 12"/>
+  </g>
+  <g transform="translate(1260)">
+    <use xlink:href="#seat"/>
+    <use xlink:href="#head"/><use xlink:href="#squint"/><use xlink:href="#mouth"/>
+    <path fill="url(#paw)" d="M205 305 C160 282 185 240 149 189 C128 153 168 132 188 169 C215 216 196 250 231 280"/>
+    <path fill="none" stroke-width="4" d="M161 153 l6 13"/>
+  </g>
+</svg>
