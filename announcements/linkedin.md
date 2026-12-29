@@ -8,11 +8,11 @@
 
 Cboard is an open-source augmentative and alternative communication (AAC) app that helps children and adults with speech and language impairments communicate with symbols and text-to-speech.
 
-Cboard turns 10 in February 2027. Before then, we put together a recap of what our open-source community did in 2026 (through December 27):
+Cboard turns 10 in February 2027. Before then, we put together a recap of what our open-source community did in 2026 (through December 29):
 
-- **100 people** took part, through code, reviews, accessibility audits, issue reports and translation proofreading
+- **104 people** took part, through code, reviews, accessibility audits, issue reports and translation proofreading
 - **26 contributors** had their first Cboard pull request merged
-- **290 pull requests merged** and **10 releases** published
+- **293 pull requests merged** and **10 releases** published
 - **Eye Control:** people can now select symbols by blinking at an ordinary camera, on the web and in the Android app
 - **Offline:** boards can grow beyond the browser's small storage limit, and symbol pictures you've already loaded stay available without an internet connection
 - **Board sync and backups:** boards follow people across their devices, and OpenBoard (.obz) backups now keep every image

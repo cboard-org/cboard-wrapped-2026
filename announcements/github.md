@@ -6,7 +6,7 @@
 
 ---
 
-We published **Cboard Wrapped 2026**, a recap of the people and work behind `cboard-org/cboard` this year. It covers January 1 to December 27, 2026 (UTC); we'll refresh it for the full year in January.
+We published **Cboard Wrapped 2026**, a recap of the people and work behind `cboard-org/cboard` this year. It covers January 1 to December 29, 2026 (UTC); we'll refresh it for the full year in January.
 
 **Explore the report:** https://cboard-org.github.io/cboard-wrapped-2026/
 
@@ -14,11 +14,11 @@ We published **Cboard Wrapped 2026**, a recap of the people and work behind `cbo
 
 Automated accounts are excluded from all numbers. Commits people wrote with AI tools are counted as theirs; `METHODOLOGY.md` says how many.
 
-- **100 people** took part, through code, reviews, issues, comments and translation proofreading
+- **104 people** took part, through code, reviews, issues, comments and translation proofreading
 - **26 contributors** had their **first Cboard PR merged**
-- **290 PRs merged** across **1,029 commits** on `master`
+- **293 PRs merged** across **1,031 commits** on `master`
 - **148 issues resolved by 2026 work**, including OBZ backups that now keep every tile image (`#2667`)
-- **109 code reviews**, **755 comments**, **10 GitHub releases** (`1.38.4` → `1.42.5`) and **+55 new stars**
+- **109 code reviews**, **785 comments**, **10 GitHub releases** (`1.38.4` → `1.42.5`) and **+55 new stars**
 - **Engineering:** moved component tests from Enzyme to React Testing Library, grew unit test files from **75 to 125**, switched from Yarn v1 to npm on Node 26 LTS, and removed unused dependencies
 
 ### For people who use Cboard

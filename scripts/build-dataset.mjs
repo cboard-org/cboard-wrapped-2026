@@ -1126,7 +1126,7 @@ function withPrSummary(item) {
 }
 
 // Highlighted PRs merged to master after release/1.43 branched, so 1.43 does not include them.
-// Checked by commit ancestry against qa-v1.43.0-rc.7. Remove each one once a release ships it.
+// Checked by commit ancestry against qa-v1.43.0-rc.8. Remove each one once a release ships it.
 const MERGED_AFTER_1_43 = new Set([2388, 2451, 2472, 2600, 2698, 2710, 2718, 2723, 2727, 2729, 2733, 2734, 2756, 2757, 2765, 2767, 2803]);
 
 /** Hand-picked recap (scripts/recap-curated.mjs), with the highlight's title, URL and date taken from GitHub data. */
@@ -1327,7 +1327,8 @@ const proofreaders = {
   alarizpe: 'Spanish',
   ahmadfadhil621: 'Indonesian',
   philo626: 'Arabic',
-  ffe111: 'Thai'
+  ffe111: 'Thai',
+  Ignat1801: 'Russian'
 };
 const proofreadLanguages = [...new Set(Object.values(proofreaders))];
 const volunteers = contributorsList.filter((c) => c.issue89Comments > 0 && !c.isCoreMaintainer);

@@ -37,7 +37,7 @@ export const RECAP_CURATED = {
     focus: 'testing, board backups and contributor support',
     highlight: { number: 2667, summary: 'Restoring the right picture to each tile' },
     stats: [
-      { num: '151', label: 'PRs merged' },
+      { num: '153', label: 'PRs merged' },
       // Test-suite PRs: 2556 2564 2567 2568 2570 2571 2572 2574 2575 2576 2577 2578 2580 2607 2609 2614 2615 2620
       // 2621 2622 2623 2624 2625 2627 2628 2629 2630 2631 2632 2633 2634 2635 2649 2650 2652 2654
       // 2713 2747 2752 2774 2777 2778
@@ -96,7 +96,7 @@ export const RECAP_CURATED = {
     // Merged into the sync branch that shipped through #2114.
     highlight: { number: 2120, summary: 'Tracking which boards need to sync' },
     stats: [
-      { num: '13', label: 'PRs merged' },
+      { num: '14', label: 'PRs merged' },
       { num: '25', label: 'Code reviews' }
     ]
   },
@@ -461,6 +461,14 @@ export const RECAP_CURATED = {
     },
     highlight: { number: 2527, kind: 'comment', summary: 'A simpler way to catch missing translations' }
   },
+  Azernb: {
+    role: { name: 'Contributor', line: 'Proposed choosing a voice that matches the region picked in Language settings.' },
+    story: {
+      title: 'Two ways to hear “sim”',
+      body: 'Portugal and Brazil share the word “sim”, but not the way it sounds. @Azernb proposed picking a voice from Portugal for Portuguese (Portugal) when one is installed.'
+    },
+    highlight: { number: 2807, kind: 'pr', summary: 'A voice that matches the region you choose' }
+  },
   Baagheera: {
     role: { name: 'Contributor', line: 'Tested a way to match each recording’s filename to its audio format.' },
     highlight: { number: 2251, kind: 'pr', summary: 'The right file extension for a recording' }
@@ -566,6 +574,15 @@ export const RECAP_CURATED = {
     },
     highlight: { number: 2259, kind: 'comment', summary: 'Two devices, one deleted board' }
   },
+  // Their Dec 28 update on #89: 33 Russian labels added or upvoted.
+  Ignat1801: {
+    role: { name: 'Translator', line: 'Added or upvoted Russian translations for 33 symbol labels.' },
+    story: {
+      title: 'How a child would say it',
+      body: '@Ignat1801 found the Russian for “I’m thirsty” too bookish for a child. It was one of the labels they picked out to review on the default boards.'
+    },
+    highlight: { number: 89, kind: 'translation', commentId: 8138024605, summary: 'Russian labels for the default boards' }
+  },
   jains99: {
     role: { name: 'Contributor', line: 'Drafted a guide to help coding assistants follow the team’s conventions.' },
     highlight: { number: 2582, kind: 'pr', summary: 'A proposed checklist for coding tools' }
@@ -577,6 +594,14 @@ export const RECAP_CURATED = {
       body: 'A board says “yes”. As a copy with “no” downloads, someone adds “dog”. @TuanChill wrote a test to make sure the newest edit wins. The dog stays.'
     },
     highlight: { number: 2803, summary: 'Keeping a new tile while a board downloads' }
+  },
+  gitchw: {
+    role: { name: 'Contributor', line: 'Proposed matching pictures and labels for four symbols on Cboard’s built-in boards.' },
+    story: {
+      title: 'Inside or inside out?',
+      body: 'A person indoors and an inside-out sweater shared one label. @gitchw proposed giving the room its own, so “inside” goes with the right picture.'
+    },
+    highlight: { number: 2819, kind: 'pr', summary: 'The right picture for “inside”, “move”, “your” and “my”' }
   },
   Guilhermecmt: {
     role: { name: 'Contributor', line: 'Proposed having screen readers announce each symbol as someone builds a message in quiet mode.' },
@@ -617,6 +642,14 @@ export const RECAP_CURATED = {
   'jonathanwxh-cell': {
     role: { name: 'Contributor', line: 'Proposed improvements to guided tours, board sync and picture search on phones.' },
     highlight: { number: 2369, kind: 'pr', summary: 'A spotlight that points to Language settings' }
+  },
+  Kareemhousami: {
+    role: { name: 'Contributor', line: 'Proposed a way for board lists to catch up on the next sync.' },
+    story: {
+      title: 'On the list until it’s sent',
+      body: '@RodriSanchez1 asked how sync could keep track of changes to a list of boards. @Kareemhousami proposed marking each edit until the server has it.'
+    },
+    highlight: { number: 2808, kind: 'pr', summary: 'Board lists that catch up on the next sync' }
   },
   KashmirAwana: {
     role: { name: 'Community member', line: 'Suggested checking how much work Cboard could save by loading each picture once.' },
