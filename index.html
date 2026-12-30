@@ -33,7 +33,7 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./src/styles.css?v=54.1" />
+    <link rel="stylesheet" href="./src/styles.css?v=55" />
   </head>
   <body id="top">
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -50,19 +50,20 @@
         <div class="container hero-inner">
           <h1 id="hero-heading" class="hero-title">Thank you</h1>
           <p class="hero-lead" id="thanks">to all <strong id="thanks-count">108</strong> people <span>behind Cboard in 2026.</span></p>
-          <p class="sr-only" id="avatar-help">Use the arrow keys to explore contributors and Enter to open a recap.</p>
           <div class="anniversary-heart" role="group"></div>
-          <p class="portrait-hint">Choose a portrait to see how they helped.</p>
+          <p class="portrait-hint">
+            <strong id="portrait-name" aria-hidden="true"></strong>
+            <span class="portrait-prompt">Choose a portrait to see their work.</span>
+            <span id="avatar-help">Arrow keys to browse · Enter to open</span>
+          </p>
+          <div id="app-status" role="status">Loading contributors…</div>
+          <button id="retry" type="button" hidden>Try again</button>
         </div>
       </section>
-
-      <!-- Shown under the hero while loading; moves above it if the data can't load. -->
-      <div id="app-status" class="app-status" role="status" aria-live="polite">Loading…</div>
-
     </main>
 
-    <dialog id="recap-preview" aria-labelledby="preview-name" aria-describedby="preview-line">
-      <div id="preview-content" aria-live="polite" aria-atomic="true"></div>
+    <dialog id="recap-preview" aria-labelledby="preview-name" aria-describedby="preview-position preview-line">
+      <div id="preview-content" role="region" aria-label="Contribution" aria-live="polite" aria-atomic="true"></div>
       <div class="preview-controls">
         <div id="preview-pager">
           <button type="button" aria-label="Previous contributor" data-step="-1">←</button>
@@ -74,14 +75,15 @@
     </dialog>
 
     <footer class="site-footer">
-      <button class="credits-toggle" type="button" popovertarget="credits" aria-haspopup="dialog">Data &amp; credits</button>
+      <button class="credits-toggle" type="button" popovertarget="credits" aria-haspopup="dialog">About</button>
       <div id="credits" class="footer-credits" popover role="dialog" aria-labelledby="credits-heading">
         <h2 id="credits-heading">Data &amp; credits</h2>
         <button type="button" popovertarget="credits" popovertargetaction="hide" aria-label="Close credits" autofocus>×</button>
-        <p><span id="data-cutoff">Data through Dec 30, 2026</span><br><a href="https://github.com/cboard-org/cboard-wrapped-2026/blob/main/METHODOLOGY.md">About the data ↗</a></p>
+        <p>Contributions to <a href="https://github.com/cboard-org/cboard">Cboard on GitHub</a> through <span id="data-cutoff">Dec 30, 2026</span>.</p>
+        <p><a href="https://github.com/cboard-org/cboard-wrapped-2026/blob/main/METHODOLOGY.md">About the data ↗</a></p>
       </div>
     </footer>
 
-    <script type="module" src="./src/app.js?v=54.1"></script>
+    <script type="module" src="./src/app.js?v=55"></script>
   </body>
 </html>

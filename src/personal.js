@@ -27,25 +27,48 @@ export function attachAvatarFallbacks(root) {
   });
 }
 
-function avatarLink({ login, avatarUrl }, column) {
+function avatarTile(person, placement) {
+  if (!person) return `<span style="${placement}"></span>`;
+  const { login, avatarUrl } = person;
   const name = escapeHtml(login);
-  return `<a ${recapAttributes(login)}
-    style="grid-column:${column}" title="@${name}">
-    <img src="${escapeHtml(avatarUrl)}" alt="View @${name}’s recap" class="avatar" width="56" height="56" loading="lazy" data-fallback-login="${name}">
+  const thumbnail = new URL(avatarUrl);
+  thumbnail.searchParams.set('s', '112');
+  return `<a ${recapAttributes(login)} style="${placement}">
+    <img src="${escapeHtml(thumbnail.href)}" alt="View @${name}’s recap" class="avatar" width="56" height="56" loading="lazy" data-fallback-login="${name}">
   </a>`;
 }
 
 // The heart is a single Tab stop. The links still work with touch and screen readers.
 function initAvatarGroup(group) {
+  group.addEventListener('load', ({ target }) => target.classList.add('is-loaded'), true);
   attachAvatarFallbacks(group);
   group.setAttribute('aria-describedby', 'avatar-help');
   const links = [...group.querySelectorAll('a')];
+  const name = document.getElementById('portrait-name');
+  function showName() {
+    const link = group.querySelector('a:focus-visible') || group.querySelector('a:hover');
+    name.textContent = link ? '@' + link.dataset.pickContributor : '';
+  }
+  group.addEventListener('pointerover', showName);
+  group.addEventListener('pointerleave', showName);
+  group.addEventListener('focusout', showName);
   links.forEach((link, i) => { link.tabIndex = i ? -1 : 0; });
   group.addEventListener('focusin', event => {
+    showName();
     links.forEach(link => { link.tabIndex = link === event.target ? 0 : -1; });
   });
+  let prefix = '';
+  let lastTyped = 0;
   group.addEventListener('keydown', event => {
     if (event.altKey || event.metaKey || event.ctrlKey) return;
+    if (/^[a-z0-9-]$/i.test(event.key)) {
+      if (event.timeStamp - lastTyped > 1000) prefix = '';
+      lastTyped = event.timeStamp;
+      prefix += event.key.toLowerCase();
+      links.find(link => link.dataset.pickContributor.toLowerCase().startsWith(prefix))?.focus();
+      return;
+    }
+    prefix = '';
     const i = links.indexOf(event.target);
     const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: links.length - 1 };
     if (event.key === 'ArrowUp' || event.key === 'ArrowDown') {
@@ -62,29 +85,40 @@ function initAvatarGroup(group) {
   });
 }
 
-export function renderContributorHeart(contributors) {
-  const heart = document.querySelector('.anniversary-heart');
-  const total = contributors.length;
-  document.getElementById('thanks-count').textContent = total;
+function heartLayout(total, rowEnds) {
   // Scale the 108-person pixel heart if the roster changes. Keep both lobes
   // symmetrical and reserve one square for the tip.
-  const ends = [6, 18, 33, 48, 61, 72, 83, 92, 99, 104].map((end, i) => {
+  const ends = rowEnds.map((end, i) => {
     const scaled = total * end / 108;
     return i < 2 ? 2 * Math.round(scaled / 2) : Math.round(scaled);
   });
   ends.push(total - 1, total);
-  const rows = ends.map((end, i) => contributors.slice(ends[i - 1] || 0, end));
-  const columns = Math.max(...rows.map(row => row.length));
-  heart.style.setProperty('--columns', columns);
-  heart.setAttribute('aria-label', `A heart made from the GitHub avatars of all ${total} Cboard contributors in 2026.`);
-  heart.innerHTML = rows.map((row, i) => {
+  const rows = ends.map((end, i) => end - (ends[i - 1] || 0));
+  const columns = Math.max(...rows);
+  const cells = rows.flatMap((length, i) => {
     const gap = i === 0 ? 5 : i === 1 ? 1 : 0;
-    const start = 1 + Math.floor((columns - row.length - gap) / 2);
-    const faces = row.map((person, j) =>
-      avatarLink(person, start + j + (j >= row.length / 2 ? gap : 0))
-    );
-    return `<div>${faces.join('')}</div>`;
-  }).join('');
+    const start = 1 + Math.floor((columns - length - gap) / 2);
+    return Array.from({ length }, (_, j) => `${i + 1} / ${start + j + (j >= length / 2 ? gap : 0)}`);
+  });
+  return { columns, cells };
+}
+
+export function renderContributorHeart(contributors) {
+  const heart = document.querySelector('.anniversary-heart');
+  const count = document.getElementById('thanks-count');
+  const people = contributors ?? Array.from({ length: Number(count.textContent) });
+  const total = people.length;
+  // Fewer columns keep targets spaced on small phones without replacing focused links on resize.
+  const regular = heartLayout(total, [6, 18, 33, 48, 61, 72, 83, 92, 99, 104]);
+  const narrow = heartLayout(total, [6, 16, 29, 42, 55, 68, 79, 90, 99, 104]);
+  heart.style.setProperty('--columns', regular.columns);
+  heart.style.setProperty('--narrow-columns', narrow.columns);
+  heart.innerHTML = people.map((person, i) =>
+    avatarTile(person, `--cell:${regular.cells[i]};--narrow-cell:${narrow.cells[i]}`)
+  ).join('');
+  if (!contributors) return;
+  count.textContent = total;
+  heart.setAttribute('aria-label', `A heart made from the GitHub avatars of all ${total} Cboard contributors in 2026.`);
   initAvatarGroup(heart);
 }
 
@@ -106,15 +140,25 @@ export function initPersonalWrapped(data) {
   const content = document.getElementById('preview-content');
   const heart = document.querySelector('.anniversary-heart');
   const group = [...heart.querySelectorAll('a[data-pick-contributor]')];
+  const status = document.getElementById('app-status');
   let index;
-  let returnY;
+
+  // WebKit needs a keyboard stop for a scrollable region.
+  function syncScrollFocus() {
+    content.tabIndex = content.scrollHeight > content.clientHeight ? 0 : -1;
+  }
+  new ResizeObserver(syncScrollFocus).observe(content);
 
   function openPreview(login, trigger) {
     const person = byLower.get(normalize(login));
-    if (!person) return;
-    if (trigger) history.pushState({ preview: true }, '', recapUrl(login));
+    if (!person) {
+      status.textContent = 'We couldn’t find that contributor. Try another portrait.';
+      history.replaceState(null, '', recapUrl(null));
+      return;
+    }
+    status.textContent = '';
+    if (trigger) history.pushState({ preview: true }, '', recapUrl(person.login));
     index = data.contributors.indexOf(person);
-    returnY = window.scrollY;
     updatePreview();
     preview.showModal();
   }
@@ -127,9 +171,11 @@ export function initPersonalWrapped(data) {
         <img class="avatar" width="128" height="128" src="${escapeHtml(c.avatarUrl)}" alt="" data-fallback-login="${escapeHtml(c.login)}">
         <h2 id="preview-name">@${escapeHtml(c.login)}</h2>
         <p id="preview-line">${escapeHtml(c.recap.role.line)}</p>
+        <span class="sr-only">${position.textContent}</span>
       </article>`;
     attachAvatarFallbacks(content);
     content.scrollTop = 0;
+    if (preview.open) syncScrollFocus();
   }
 
   function stepBy(delta) {
@@ -140,9 +186,12 @@ export function initPersonalWrapped(data) {
 
   function dismissPreview() {
     preview.close();
-    window.scrollTo(0, returnY);
-    group[index].focus({ preventScroll: true });
-    group[index].scrollIntoView({ block: 'nearest' });
+    // Let Back finish restoring the scroll position and skip-link fragment first.
+    requestAnimationFrame(() => {
+      if (preview.open) return;
+      group[index].focus({ preventScroll: true });
+      group[index].scrollIntoView({ block: 'nearest' });
+    });
   }
 
   function requestClose() {
