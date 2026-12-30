@@ -3,7 +3,7 @@
  * Loads precomputed ./data/wrapped-2026.json (zero runtime GitHub API calls).
  */
 
-import { initPersonalWrapped, renderContributorHeart } from './personal.js?v=56';
+import { initPersonalWrapped, renderContributorHeart } from './personal.js?v=57';
 
 const credits = document.getElementById('credits');
 document.addEventListener('focusin', event => {

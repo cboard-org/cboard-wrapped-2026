@@ -145,6 +145,7 @@ export function initPersonalWrapped(data) {
   const preview = document.getElementById('recap-preview');
   const position = document.getElementById('preview-position');
   const content = document.getElementById('preview-content');
+  const announcement = document.getElementById('preview-announcement');
   const heart = document.querySelector('.anniversary-heart');
   const group = [...heart.querySelectorAll('a[data-pick-contributor]')];
   const status = document.getElementById('app-status');
@@ -167,6 +168,7 @@ export function initPersonalWrapped(data) {
     if (trigger) history.pushState({ preview: true }, '', recapUrl(person.login));
     index = data.contributors.indexOf(person);
     updatePreview();
+    announcement.textContent = '';
     preview.showModal();
   }
 
@@ -179,7 +181,6 @@ export function initPersonalWrapped(data) {
         <img class="avatar" width="128" height="128" src="${escapeHtml(c.avatarUrl)}" alt="" data-fallback-login="${escapeHtml(c.login)}">
         <h2 id="preview-name">@${escapeHtml(c.login)}</h2>
         <p id="preview-line">${line}</p>
-        <span class="sr-only">${position.textContent}</span>
       </article>`;
     attachAvatarFallbacks(content);
     content.scrollTop = 0;
@@ -190,6 +191,9 @@ export function initPersonalWrapped(data) {
     index = (index + delta + group.length) % group.length;
     history.replaceState(history.state, '', recapUrl(data.contributors[index].login));
     updatePreview();
+    // Keep the live region mounted while the visible card is replaced.
+    const person = data.contributors[index];
+    announcement.textContent = `@${person.login}, ${position.textContent}. ${person.recap.role.line}`;
   }
 
   function dismissPreview() {

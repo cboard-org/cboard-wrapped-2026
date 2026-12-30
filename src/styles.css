@@ -208,7 +208,8 @@ main[data-state="error"] .anniversary-heart { display: none; }
 }
 
 /* Keep the ring above neighboring portraits, including the next row. */
-.anniversary-heart a:is(:hover, :focus-visible) {
+.anniversary-heart:not(:has(a:focus-visible)) a:hover,
+.anniversary-heart a:focus-visible {
   position: relative;
   z-index: 1;
   outline: 2px solid var(--sun);
@@ -217,7 +218,7 @@ main[data-state="error"] .anniversary-heart { display: none; }
 }
 
 .anniversary-heart a:focus-visible {
-  z-index: 2;
+  transform: scale(1.25);
   outline-width: 3px;
 }
 
