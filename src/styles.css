@@ -284,6 +284,8 @@ main[data-state] .portrait-hint, .app-status.is-hidden { display: none; }
 
 .personal-card p {
   margin: 0;
+  /* Reserve space for wrapped credits without clipping enlarged text. */
+  min-height: 3lh;
   font-size: clamp(1.05rem, 2vw, 1.25rem);
   line-height: 1.5;
   text-wrap: pretty;
@@ -294,9 +296,9 @@ main[data-state] .portrait-hint, .app-status.is-hidden { display: none; }
   width: min(100% - 32px, 700px);
   max-width: none;
   /* Keep navigation stationary when the next credit wraps to more lines. */
-  --top: max(12px, 50dvh - 150px);
-  margin: var(--top) auto auto;
-  max-height: calc(100dvh - var(--top) - 12px);
+  --bottom: max(12px, 50dvh - 150px);
+  margin: auto auto var(--bottom);
+  max-height: calc(100dvh - var(--bottom) - 12px);
   padding: 0;
   border: 1px solid #ffffff52;
   border-radius: var(--radius-lg);
@@ -304,6 +306,8 @@ main[data-state] .portrait-hint, .app-status.is-hidden { display: none; }
   color: white;
   overscroll-behavior: contain;
 }
+#recap-preview[open] { display: flex; flex-direction: column; }
+#preview-content { overflow-y: auto; }
 #recap-preview::backdrop { background: #0b0528aa; }
 html:has(#recap-preview[open]) { overflow: hidden; }
 #recap-preview .personal-card {
@@ -322,7 +326,8 @@ html:has(#recap-preview[open]) { overflow: hidden; }
   -webkit-user-select: none;
   user-select: none;
   padding: 12px clamp(12px, 3vw, 24px);
-  border-bottom: 1px solid #ffffff36;
+  flex-shrink: 0;
+  border-top: 1px solid #ffffff36;
   color: #e0d8ff;
   font: 700 .875rem var(--font-display);
 }
@@ -337,7 +342,7 @@ html:has(#recap-preview[open]) { overflow: hidden; }
   cursor: pointer;
 }
 #preview-pager button { font: 1.45rem/1 Arial, sans-serif; }
-#preview-position { min-width: 6.1em; text-align: center; }
+#preview-position { min-width: min(6.5em, 29vw); text-align: center; }
 .preview-controls .close-preview { margin-left: auto; padding-inline: 14px; }
 .preview-controls button:hover { background: #ffffff20; }
 
@@ -351,6 +356,10 @@ html:has(#recap-preview[open]) { overflow: hidden; }
   flex-shrink: 0;
 }
 
+@media (max-width: 620px), (pointer: coarse) {
+  #recap-preview { --bottom: max(16px, env(safe-area-inset-bottom)); }
+}
+
 @media (max-width: 620px) {
   .personal-card { gap: 16px 12px; }
   .personal-card .avatar { width: 60px; height: 60px; grid-row: auto; }
@@ -360,7 +369,10 @@ html:has(#recap-preview[open]) { overflow: hidden; }
 }
 
 @media (max-width: 30rem) {
-  #preview-position { min-width: min(5.6em, 25vw); }
   #preview-pager { gap: 4px; }
   .preview-controls .close-preview { padding-inline: 10px; }
+}
+
+@media (width < 390px) {
+  .personal-card p { min-height: 4lh; }
 }

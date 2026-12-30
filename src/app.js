@@ -3,7 +3,7 @@
  * Loads precomputed ./data/wrapped-2026.json (zero runtime GitHub API calls).
  */
 
-import { initPersonalWrapped, renderContributorHeart } from './personal.js?v=52';
+import { initPersonalWrapped, renderContributorHeart } from './personal.js?v=54.1';
 
 async function boot() {
   const main = document.getElementById('main-content');

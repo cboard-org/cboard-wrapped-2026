@@ -129,7 +129,7 @@ export function initPersonalWrapped(data) {
         <p id="preview-line">${escapeHtml(c.recap.role.line)}</p>
       </article>`;
     attachAvatarFallbacks(content);
-    preview.scrollTop = 0;
+    content.scrollTop = 0;
   }
 
   function stepBy(delta) {
