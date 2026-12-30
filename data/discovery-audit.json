@@ -1,0 +1,279 @@
+{
+  "generatedAtUtc": "2026-12-30T00:19:07.733Z",
+  "window": {
+    "start": "2026-01-01T00:00:00Z",
+    "end": "2026-12-30T00:13:24Z"
+  },
+  "headline": {
+    "uniqueHumanContributors": 108,
+    "firstTimeContributors": 102,
+    "returningContributors": 6,
+    "firstEverMergedPrContributors": 29,
+    "uniqueCodeAuthors": 34,
+    "uniqueReviewers": 5,
+    "uniqueIssueReporters": 17,
+    "multiRoleContributors": 50,
+    "humanPrsOpened": 459,
+    "humanPrsMerged": 317,
+    "humanCommits": 1055,
+    "humanNonMergeCommits": 902,
+    "issuesOpened": 226,
+    "issuesClosed": 207,
+    "issuesResolvedBy2026Work": 152,
+    "issuesHistoricalHousekeeping": 13,
+    "issuesClosedNotPlannedOrDuplicate": 42,
+    "humanReviews": 115,
+    "humanCommentsTotal": 826,
+    "humanIssueComments": 355,
+    "humanPrComments": 307,
+    "humanInlineReviewComments": 164,
+    "releasesPublished": 11,
+    "discussionsActive": 0,
+    "newStars": 58,
+    "totalStars": 779,
+    "newPublicForksExisting": 100,
+    "totalPublicForksExisting": 365,
+    "botsExcluded": {
+      "prsOpened": 80,
+      "prsMerged": 3,
+      "commits": 9,
+      "reviews": 29,
+      "comments": 136
+    }
+  },
+  "chaoss": {
+    "contributorAbsenceFactor": {
+      "mergedHumanPrs": {
+        "factor": 1,
+        "total": 317,
+        "top1SharePct": 51.1,
+        "top2SharePct": 67.8,
+        "top5SharePct": 85.5
+      },
+      "humanCommits": {
+        "factor": 2,
+        "total": 1055,
+        "top1SharePct": 30.6,
+        "top2SharePct": 54,
+        "top5SharePct": 94.4
+      }
+    },
+    "coreVsExternalMergedPrs": {
+      "core": 271,
+      "external": 46,
+      "externalSharePct": 14.5
+    },
+    "peerReviewCoverage": {
+      "totalMergedHumanPrs": 317,
+      "withFormalPeerReview": 44,
+      "withFormalPeerReviewPct": 13.9,
+      "withAnyPeerInteraction": 91,
+      "externalFormalPeerReview": 20,
+      "externalAnyPeerInteraction": 46,
+      "externalTotal": 46,
+      "coreFormalPeerReview": 24,
+      "coreTotal": 271
+    },
+    "timeToMergeHours": {
+      "allHuman": {
+        "n": 317,
+        "median": 0.5,
+        "p25": 0.1,
+        "p75": 11.7
+      },
+      "core": {
+        "n": 271,
+        "median": 0.4
+      },
+      "external": {
+        "n": 46,
+        "median": 30.1
+      }
+    },
+    "timeToFirstHumanResponse": {
+      "allHumanPrs": {
+        "total": 459,
+        "responded": 149,
+        "openWithoutResponse": 34,
+        "closedWithoutResponse": 276,
+        "medianHours": 21.4,
+        "p25Hours": 2.8,
+        "p75Hours": 108.7
+      },
+      "externalPrs": {
+        "total": 126,
+        "responded": 90,
+        "openWithoutResponse": 26,
+        "closedWithoutResponse": 10,
+        "medianHours": 25.6,
+        "p25Hours": 3.5,
+        "p75Hours": 157.7
+      },
+      "corePrs": {
+        "total": 333,
+        "responded": 59,
+        "openWithoutResponse": 8,
+        "closedWithoutResponse": 266,
+        "medianHours": 17.1,
+        "p25Hours": 2.5,
+        "p75Hours": 80.5
+      },
+      "allHumanIssues": {
+        "total": 226,
+        "responded": 79,
+        "within24h": 16,
+        "within7d": 38,
+        "medianHours": 194.7,
+        "p25Hours": 49.6,
+        "p75Hours": 533.3
+      },
+      "externalIssues": {
+        "total": 25,
+        "responded": 11,
+        "within24h": 2,
+        "within7d": 6,
+        "medianHours": 163,
+        "p25Hours": 27,
+        "p75Hours": 248.3
+      }
+    },
+    "changeRequestClosureRatio": {
+      "humanPrsOpened": 459,
+      "humanPrsClosedOrMerged": 432,
+      "humanPrsMerged": 317,
+      "ratio": 0.9
+    },
+    "issueResolutionDays": {
+      "allResolvedBy2026Work": {
+        "n": 152,
+        "median": 6.6,
+        "p25": 1.9,
+        "p75": 69.2
+      },
+      "openedAndResolvedIn2026": {
+        "n": 133,
+        "median": 6
+      }
+    },
+    "backlog": {
+      "issues": {
+        "startOfYear": 148,
+        "atCutoff": 167,
+        "netChange": 19
+      },
+      "pullRequests": {
+        "startOfYear": 41,
+        "atCutoff": 67,
+        "netChange": 26
+      }
+    }
+  },
+  "workBreakdown": {
+    "totalMergedHumanPrs": 317,
+    "byChangeType": [
+      {
+        "name": "Bug Fixes & Reliability",
+        "count": 119,
+        "pct": 37.5
+      },
+      {
+        "name": "Maintenance & Tooling",
+        "count": 62,
+        "pct": 19.6
+      },
+      {
+        "name": "Testing & Quality",
+        "count": 57,
+        "pct": 18
+      },
+      {
+        "name": "Docs & Governance",
+        "count": 38,
+        "pct": 12
+      },
+      {
+        "name": "Features & UX",
+        "count": 28,
+        "pct": 8.8
+      },
+      {
+        "name": "Refactoring & Architecture",
+        "count": 13,
+        "pct": 4.1
+      }
+    ],
+    "byProductArea": [
+      {
+        "name": "Communication Boards & Editing",
+        "count": 177,
+        "pct": 55.8
+      },
+      {
+        "name": "Testing, CI & Engineering Health",
+        "count": 169,
+        "pct": 53.3
+      },
+      {
+        "name": "Internationalization & Languages",
+        "count": 61,
+        "pct": 19.2
+      },
+      {
+        "name": "Offline, Storage & Sync",
+        "count": 59,
+        "pct": 18.6
+      },
+      {
+        "name": "Privacy, Security & Access",
+        "count": 43,
+        "pct": 13.6
+      },
+      {
+        "name": "Native & Packaged Apps",
+        "count": 31,
+        "pct": 9.8
+      },
+      {
+        "name": "Speech, Voice & Media",
+        "count": 18,
+        "pct": 5.7
+      },
+      {
+        "name": "Accessibility & Assistive Input",
+        "count": 14,
+        "pct": 4.4
+      }
+    ]
+  },
+  "firstEverMergedPrClass": [
+    "emjlinn",
+    "eturino",
+    "Basheer009",
+    "ctalegre",
+    "DeepakMeena77",
+    "kalongol",
+    "Cat441",
+    "MikeFTV",
+    "pando-b",
+    "TafsirFaiyaz",
+    "1sh22",
+    "jay23606",
+    "Subhadip-Paul2006",
+    "Yosr-Bejaoui",
+    "pranaykhodade1922-dot",
+    "Puneet-S16",
+    "slvs26",
+    "lkienkle11",
+    "mdabydeen",
+    "searchformyusername",
+    "eddyflores100-lang",
+    "jberon",
+    "FawwazLawal",
+    "Abdullah-5603",
+    "peteti-avinash",
+    "jmanuellb",
+    "viper2990",
+    "hgede",
+    "TuanChill"
+  ]
+}
