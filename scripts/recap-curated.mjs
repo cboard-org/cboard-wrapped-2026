@@ -28,8 +28,8 @@
 
 export const RECAP_CURATED = {
   shayc: {
-    // First merges credited to shayc by GitHub mergedBy on 23 of the 26 first pull requests.
-    role: { name: 'Maintainer', line: 'Overhauled Cboard’s tests, improved board backups and merged 23 contributors’ first pull requests.' },
+    // First merges credited to shayc by GitHub mergedBy on 26 of the 29 first pull requests.
+    role: { name: 'Maintainer', line: 'Overhauled Cboard’s tests, improved board backups and merged 26 contributors’ first pull requests.' },
     story: {
       title: 'Two tiles called “Hi”',
       body: 'In a backup test, both tiles say “Hi” but have different photos. @shayc combined work by @paytida and @yasiraj so each photo stays with its tile.'
@@ -37,12 +37,12 @@ export const RECAP_CURATED = {
     focus: 'testing, board backups and contributor support',
     highlight: { number: 2667, summary: 'Restoring the right picture to each tile' },
     stats: [
-      { num: '153', label: 'PRs merged' },
+      { num: '162', label: 'PRs merged' },
       // Test-suite PRs: 2556 2564 2567 2568 2570 2571 2572 2574 2575 2576 2577 2578 2580 2607 2609 2614 2615 2620
       // 2621 2622 2623 2624 2625 2627 2628 2629 2630 2631 2632 2633 2634 2635 2649 2650 2652 2654
       // 2713 2747 2752 2774 2777 2778
       { num: '42', label: 'PRs strengthening tests' },
-      { num: '32', label: 'Code reviews' }
+      { num: '37', label: 'Code reviews' }
     ]
   },
   RodriSanchez1: {
@@ -54,10 +54,10 @@ export const RECAP_CURATED = {
     focus: 'board sync, storage and the dashboard',
     highlight: { number: 2114, summary: 'Boards that follow you across devices' },
     stats: [
-      { num: '51', label: 'PRs merged' },
+      { num: '53', label: 'PRs merged' },
       // Issues closed by these PRs
       { num: '28', label: 'Issues resolved' },
-      { num: '31', label: 'Code reviews' }
+      { num: '32', label: 'Code reviews' }
     ]
   },
   martinbedouret: {
@@ -96,7 +96,7 @@ export const RECAP_CURATED = {
     // Merged into the sync branch that shipped through #2114.
     highlight: { number: 2120, summary: 'Tracking which boards need to sync' },
     stats: [
-      { num: '14', label: 'PRs merged' },
+      { num: '21', label: 'PRs merged' },
       { num: '25', label: 'Code reviews' }
     ]
   },
@@ -272,7 +272,7 @@ export const RECAP_CURATED = {
     highlight: { number: 2451, summary: 'Four navigation buttons with spoken labels' }
   },
   mdabydeen: {
-    role: { name: 'First merged PR', line: 'Made it possible to restore a board even if a folder links to a deleted one.' },
+    role: { name: 'New contributor', line: 'Made it possible to restore boards from backups with empty tiles or links to deleted boards.' },
     story: {
       title: 'One board worth keeping',
       body: '@mdabydeen tested a backup with a folder pointing to a deleted board. The test checks that the board you still have makes the trip back.'
@@ -315,6 +315,33 @@ export const RECAP_CURATED = {
     },
     focus: 'board import',
     highlight: { number: 2757, summary: 'A second try with the same file' }
+  },
+  viper2990: {
+    role: { name: 'First merged PR', line: 'Made it possible to start a new tile while the last one’s photo uploads.' },
+    story: {
+      title: 'Two tiles in quick succession',
+      body: 'Start a second tile while the first photo uploads. @viper2990 kept the new label and colour with the second tile, even if the upload finishes mid-edit.'
+    },
+    focus: 'tile editing',
+    highlight: { number: 2770, summary: 'Making the next tile during a photo upload' }
+  },
+  jmanuellb: {
+    role: { name: 'First merged PR', line: 'Matched translucent tile colors in printed boards.' },
+    story: {
+      title: 'The paper counts too',
+      body: 'A translucent tile takes on some of the colour behind it. @jmanuellb blended it with the white of the page when making a PDF.'
+    },
+    focus: 'board printing',
+    highlight: { number: 2771, summary: 'Translucent tile colors in PDF exports' }
+  },
+  hgede: {
+    role: { name: 'New contributor', line: 'Kept guided tours off for returning users and sent guests from the People page to login.' },
+    story: {
+      title: 'You’ve seen this tour',
+      body: 'Someone who already uses Cboard signs in with Google on a new device. @hgede kept the guided tours off, just as they are after an email login.'
+    },
+    focus: 'sign-in',
+    highlight: { number: 2810, summary: 'Signing in on a new device without repeating the tour' }
   },
   // Co-authors of #2667; their own PRs (#2430, #2434) were closed because it carries their work.
   paytida: {
@@ -493,6 +520,14 @@ export const RECAP_CURATED = {
     role: { name: 'Community member', line: 'Offered to help the Settings screen fit smaller phones.' },
     highlight: { number: 1827, kind: 'comment', summary: 'Making room for the sign-in button' }
   },
+  codeman101: {
+    role: { name: 'Community member', line: 'Tested arrow keys on boards with gaps and compared ways to order symbols for scanning.' },
+    story: {
+      title: '“Stop” stays first',
+      body: 'Could scanning follow the phrase someone is building? In a small example, @codeman101 kept “stop” and “help” first and let a prediction order the rest.'
+    },
+    highlight: { number: 1212, kind: 'comment', summary: 'Comparing ways to order symbols for scanning' }
+  },
   debkrm: {
     role: { name: 'Community member', line: 'Offered to simplify how Cboard retries a sync.' },
     highlight: { number: 2263, kind: 'comment', summary: 'A simpler retry for board sync' }
@@ -562,10 +597,6 @@ export const RECAP_CURATED = {
     },
     highlight: { number: 2089, kind: 'pr', summary: 'An optional pause between tile taps' }
   },
-  hgede: {
-    role: { name: 'Contributor', line: 'Proposed email fields that keep an address as it’s typed on iOS.' },
-    highlight: { number: 2780, kind: 'pr', summary: 'Signing in with your email just as you type it' }
-  },
   hiSandog: {
     role: { name: 'Community member', line: 'Suggested a test for edits on one device when a board is deleted on another.' },
     story: {
@@ -627,14 +658,6 @@ export const RECAP_CURATED = {
     },
     highlight: { number: 2767, summary: 'A clear message when a board is only partly copied' }
   },
-  jmanuellb: {
-    role: { name: 'Contributor', line: 'Proposed a way to match translucent tile colors in printed boards.' },
-    story: {
-      title: 'The paper counts too',
-      body: 'A translucent tile takes on some of the colour behind it. @jmanuellb proposed blending it with the white of the page when making a PDF.'
-    },
-    highlight: { number: 2771, kind: 'pr', summary: 'Translucent tile colors in PDF exports' }
-  },
   johns70: {
     role: { name: 'Community member', line: 'Offered to help people find a board in a long list.' },
     highlight: { number: 2117, kind: 'issue', summary: 'Filters for the public board list' }
@@ -654,6 +677,15 @@ export const RECAP_CURATED = {
   KashmirAwana: {
     role: { name: 'Community member', line: 'Suggested checking how much work Cboard could save by loading each picture once.' },
     highlight: { number: 2348, kind: 'comment', summary: 'Fewer trips to storage for the same picture' }
+  },
+  // Their second Dec 29 update on #89: 115 interface strings and 92 symbol labels, pending approval.
+  KallebyX: {
+    role: { name: 'Translator', line: 'Suggested or upvoted 207 Brazilian Portuguese translations, from menus to symbol labels.' },
+    story: {
+      title: '“Tartaruga” or “jabuti”?',
+      body: 'Cboard’s tortoise was labelled “tartaruga”. @KallebyX suggested “jabuti”, so the word people hear fits the picture.'
+    },
+    highlight: { number: 89, kind: 'translation', commentId: 8197975874, summary: 'Brazilian Portuguese for menus and symbols' }
   },
   Kui0s: {
     role: { name: 'Community member', line: 'Outlined how to test the Back button across nested folders.' },
@@ -751,6 +783,10 @@ export const RECAP_CURATED = {
     role: { name: 'Contributor', line: 'Proposed a new order for the skin tone options in symbol search.' },
     highlight: { number: 2225, kind: 'pr', summary: 'A new order for skin tone options' }
   },
+  srirae: {
+    role: { name: 'Community member', line: 'Offered to help match words and pictures on the PicSeePal boards.' },
+    highlight: { number: 2817, kind: 'comment', summary: 'The right picture for “cook”, “drink” and “hot”' }
+  },
   Sumanth015: {
     role: { name: 'Contributor', line: 'Proposed a simpler Export page by removing unused menu code.' },
     highlight: { number: 2357, kind: 'pr', summary: 'A simpler Export page under the hood' }
@@ -775,14 +811,6 @@ export const RECAP_CURATED = {
     role: { name: 'Community member', line: 'Outlined a simpler way to build the Export page.' },
     highlight: { number: 2150, kind: 'comment', summary: 'A plan to simplify the Export page' }
   },
-  viper2990: {
-    role: { name: 'Contributor', line: 'Proposed a way to start a new tile while the last one’s photo uploads.' },
-    story: {
-      title: 'Two tiles in quick succession',
-      body: 'Start a second tile while the first photo uploads. @viper2990 proposed keeping the new label and colour with the second tile, even if the upload finishes mid-edit.'
-    },
-    highlight: { number: 2770, kind: 'pr', summary: 'Making the next tile during a photo upload' }
-  },
   vuloc080611: {
     role: { name: 'Contributor', line: 'Proposed taking new visitors straight to a board if they skip sign-in.' },
     highlight: { number: 2728, kind: 'pr', summary: 'A first visit that goes straight to a board' }
@@ -794,6 +822,14 @@ export const RECAP_CURATED = {
       body: '@jonathanwxh-cell spotted a misplaced spotlight in the tour. @yucheng-du measured the gap and traced it to how Cboard located the Boards tab.'
     },
     highlight: { number: 2368, kind: 'comment', summary: 'A more precise spotlight for the guided tour' }
+  },
+  'zack-dev-cm': {
+    role: { name: 'Contributor', line: 'Proposed keeping phrase suggestions, copy and repeat in step with the words on screen.' },
+    story: {
+      title: 'From “call me” to “do not call me”',
+      body: 'Add “do not” to “call me” and the suggested phrase needs to change too. @zack-dev-cm proposed clearing the old one while the new one loads.'
+    },
+    highlight: { number: 2833, kind: 'pr', summary: 'Phrase suggestions that keep up with each edit' }
   },
   zigzagdev: {
     role: { name: 'Translator', line: 'Reviewed Cboard’s Japanese and offered to proofread the translation.' },

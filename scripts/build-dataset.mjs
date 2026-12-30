@@ -14,6 +14,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RECAP_CURATED } from './recap-curated.mjs';
 
+// 1.43.0 is tagged `prod-v1.43.0`. Show the version alone; each release's URL keeps the full tag.
+const releaseLabel = (r) => r.tagName.replace(/^prod-v/, '');
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = resolve(__dirname, '..');
 const CACHE_DIR = resolve(PROJECT_ROOT, '.cache');
@@ -768,7 +771,7 @@ for (const s of stars2026) {
 }
 for (const r of releases2026) {
   const m = mByYm.get(toUtcMonth(r.publishedAt || r.createdAt));
-  if (m) m.releases.push({ tag: r.tagName, name: r.name, date: toUtcDay(r.publishedAt || r.createdAt), url: r.url });
+  if (m) m.releases.push({ tag: releaseLabel(r), name: r.name, date: toUtcDay(r.publishedAt || r.createdAt), url: r.url });
 }
 
 const monthlyFinal = monthlySeries.map((m) => ({
@@ -1126,8 +1129,8 @@ function withPrSummary(item) {
 }
 
 // Highlighted PRs merged to master after release/1.43 branched, so 1.43 does not include them.
-// Checked by commit ancestry against qa-v1.43.0-rc.8. Remove each one once a release ships it.
-const MERGED_AFTER_1_43 = new Set([2388, 2451, 2472, 2600, 2698, 2710, 2718, 2723, 2727, 2729, 2733, 2734, 2756, 2757, 2765, 2767, 2803]);
+// Checked by commit ancestry against prod-v1.43.0. Remove each one once a release ships it.
+const MERGED_AFTER_1_43 = new Set([2388, 2451, 2472, 2600, 2698, 2710, 2718, 2723, 2727, 2729, 2733, 2734, 2756, 2757, 2765, 2767, 2770, 2771, 2803, 2810, 2814]);
 
 /** Hand-picked recap (scripts/recap-curated.mjs), with the highlight's title, URL and date taken from GitHub data. */
 function buildCuratedRecap(raw) {
@@ -1303,7 +1306,7 @@ const expectedWaveAuthors = [
   'pando-b', 'TafsirFaiyaz', 'Cat441', 'MikeFTV', '1sh22', 'Subhadip-Paul2006',
   'Puneet-S16', 'pranaykhodade1922-dot', 'slvs26', 'Basheer009', 'kalongol', 'jay23606', 'lkienkle11',
   'searchformyusername', 'Yosr-Bejaoui', 'DeepakMeena77', 'mdabydeen', 'eddyflores100-lang', 'FawwazLawal',
-  'Abdullah-5603', 'peteti-avinash', 'TuanChill', 'jberon'
+  'Abdullah-5603', 'peteti-avinash', 'TuanChill', 'jberon', 'viper2990', 'jmanuellb', 'hgede'
 ];
 if (waveAuthors.length !== expectedWaveAuthors.length || !expectedWaveAuthors.every((a) => waveAuthors.includes(a))) {
   throw new Error(`Newcomer wave copy assumes ${expectedWaveAuthors.join(', ')}; got ${waveAuthors.join(', ')}`);
@@ -1328,7 +1331,8 @@ const proofreaders = {
   ahmadfadhil621: 'Indonesian',
   philo626: 'Arabic',
   ffe111: 'Thai',
-  Ignat1801: 'Russian'
+  Ignat1801: 'Russian',
+  KallebyX: 'Brazilian Portuguese'
 };
 const proofreadLanguages = [...new Set(Object.values(proofreaders))];
 const volunteers = contributorsList.filter((c) => c.issue89Comments > 0 && !c.isCoreMaintainer);
@@ -1505,7 +1509,7 @@ const dataset = {
     monthly: monthlyFinal,
     calendarDays,
     releases: releases2026.map((r) => ({
-      tag: r.tagName,
+      tag: releaseLabel(r),
       name: r.name,
       date: toUtcDay(r.publishedAt || r.createdAt),
       author: r.authorLogin,
