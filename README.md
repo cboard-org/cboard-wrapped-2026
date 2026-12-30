@@ -16,9 +16,9 @@ No tracking, cookies or runtime API calls. The page reads one precomputed file, 
 
 ```text
 index.html              Page
-src/                    app.js, personal.js, styles.css, share-card.js (link preview only)
+src/                    app.js, personal.js, styles.css
 data/                   wrapped-2026.json (the dataset), discovery-audit.json
-scripts/                extract-raw, build-dataset, verify-dataset, og-image, serve
+scripts/                extract-raw, build-dataset, verify-dataset, og-card.html, og-image, serve
 assets/                 Logos, favicon, Cboard Symbols, og-card.png (link preview)
 METHODOLOGY.md          How every number is defined and checked
 ```

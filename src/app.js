@@ -5,38 +5,7 @@
 
 import { initPersonalWrapped, renderContributorHeart } from './personal.js?v=52';
 
-function initThemeToggle() {
-  const btn = document.getElementById('theme-toggle');
-
-  const applyTheme = (theme) => {
-    document.documentElement.setAttribute('data-theme', theme);
-    const isDark = theme === 'dark';
-    btn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-    btn.title = btn.getAttribute('aria-label');
-  };
-
-  let saved = null;
-  try {
-    saved = window.localStorage.getItem('cboard-wrapped-theme');
-  } catch {
-    // Ignore storage restriction
-  }
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
-
-  btn.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    try {
-      window.localStorage.setItem('cboard-wrapped-theme', next);
-    } catch {
-      // Ignore
-    }
-  });
-}
-
 async function boot() {
-  initThemeToggle();
   const main = document.getElementById('main-content');
   const statusEl = document.getElementById('app-status');
 

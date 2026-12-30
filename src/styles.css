@@ -1,26 +1,6 @@
 /* Cboard contributor thank-you */
 :root {
-  --backdrop: radial-gradient(ellipse at 52% 47%, #653be1 0%, transparent 70%),
-    linear-gradient(135deg, #271555, #4a2bb4 60%, #38218e);
-  --surface: #fff;
-  --border: #dfd8f5;
-  --border-strong: #c2b6ea;
-  --ink: #171033;
-  --ink-secondary: #473d6b;
-  --brand-soft: #eee9ff;
-  --brand-ink: #4322ad;
-  --brand-hover: #4929b4;
-  --sun: #fff176;
-  --focus-ring: var(--sun);
-  --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-pill: 999px;
-}
-
-[data-theme='dark'] {
+  color-scheme: dark;
   --backdrop: radial-gradient(ellipse at 52% 46%, #4526a3, transparent 71%),
     linear-gradient(135deg, #100a26, #231355 62%, #190f38);
   --surface: #1f1938;
@@ -31,6 +11,14 @@
   --brand-soft: #2c2254;
   --brand-ink: #d5c7ff;
   --brand-hover: #b8a3ff;
+  --sun: #fff176;
+  --focus-ring: var(--sun);
+  --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -117,24 +105,15 @@ a:hover {
 .page-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   padding: clamp(10px, 2.25svh, 28px) clamp(18px, 3.2vw, 56px) 0;
 }
 
-.brand-lockup, #theme-toggle {
+.brand-lockup {
   display: inline-grid;
   place-items: center;
   min-height: 44px;
 }
 .brand-lockup img { width: clamp(92px, 8vw, 116px); height: auto; }
-#theme-toggle {
-  width: 44px;
-  margin-right: -10px;
-  border-radius: 50%;
-  color: #e8e2ff;
-}
-#theme-toggle:hover, #theme-toggle:focus-visible { background: #ffffff1c; color: white; }
-[data-theme='dark'] .moon, [data-theme='light'] .sun { display: none; }
 
 main {
   flex: 1;

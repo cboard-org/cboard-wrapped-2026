@@ -1,30 +1,39 @@
 <!doctype html>
-<!-- Renders the link-preview card full-bleed so `npm run og-image` can screenshot it to assets/og-card.png. -->
+<!-- Render the same contributor heart in the 1200 × 630 social preview. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <title>Thank you, Cboard contributors · 2026</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;900&display=swap" />
+    <link rel="stylesheet" href="../src/styles.css" />
     <style>
-      html, body { margin: 0; padding: 0; background: #1a1040; }
-      canvas { display: block; width: 1200px; height: 630px; }
+      body {
+        width: 1200px;
+        height: 630px;
+        display: grid;
+        grid-template-columns: 1fr 555px;
+        align-items: center;
+        padding: 0 60px 0 64px;
+      }
+      .logo { width: 150px; margin-bottom: 48px; }
+      .hero-title { font-size: 91px; }
+      .hero-lead { margin-top: 20px; font-size: 39px; }
+      .hero-lead span { display: block; }
+      .anniversary-heart { width: 100%; margin: 0; }
     </style>
   </head>
   <body>
-    <canvas id="c" width="1200" height="630"></canvas>
+    <div>
+      <img class="logo" src="../assets/logo-white.svg" alt="Cboard" />
+      <h1 class="hero-title">Thank you</h1>
+      <p class="hero-lead">to all <strong id="thanks-count"></strong> people <span>behind Cboard in 2026.</span></p>
+    </div>
+    <div class="anniversary-heart" role="group"></div>
     <script type="module">
-      import { brandLogoReady, renderLinkPreviewCard } from '../src/share-card.js';
-      const data = await (await fetch('../data/wrapped-2026.json')).json();
-      await document.fonts.ready;
-      await Promise.all([
-        document.fonts.load('900 84px Montserrat'),
-        document.fonts.load('700 24px "Plus Jakarta Sans"')
-      ]);
-      await brandLogoReady;
-      renderLinkPreviewCard(document.getElementById('c'), data);
-      document.body.dataset.ready = '1';
+      import { renderContributorHeart } from '../src/personal.js';
+      const { contributors } = await (await fetch('../data/wrapped-2026.json')).json();
+      renderContributorHeart(contributors);
+      for (const img of document.images) img.loading = 'eager';
     </script>
   </body>
 </html>
