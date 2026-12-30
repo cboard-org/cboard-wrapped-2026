@@ -45,8 +45,15 @@ function initAvatarGroup(group) {
   group.setAttribute('aria-describedby', 'avatar-help');
   const links = [...group.querySelectorAll('a')];
   const name = document.getElementById('portrait-name');
-  function showName() {
+  let clearNameTimer;
+  function showName(event) {
+    clearTimeout(clearNameTimer);
     const link = group.querySelector('a:focus-visible') || group.querySelector('a:hover');
+    // Keep the last name while the pointer crosses a gap between portraits.
+    if (!link && event?.type === 'pointerover') {
+      clearNameTimer = setTimeout(() => { name.textContent = ''; }, 100);
+      return;
+    }
     name.textContent = link ? '@' + link.dataset.pickContributor : '';
   }
   group.addEventListener('pointerover', showName);
@@ -165,12 +172,13 @@ export function initPersonalWrapped(data) {
 
   function updatePreview() {
     const c = data.contributors[index];
+    const line = escapeHtml(c.recap.role.line).replace(/\b(?:Ctrl\+Y|Enter|Escape|Tab|arrow keys)\b/g, '<kbd>$&</kbd>');
     position.textContent = `${index + 1} of ${group.length}`;
     content.innerHTML = `
       <article class="personal-card">
         <img class="avatar" width="128" height="128" src="${escapeHtml(c.avatarUrl)}" alt="" data-fallback-login="${escapeHtml(c.login)}">
         <h2 id="preview-name">@${escapeHtml(c.login)}</h2>
-        <p id="preview-line">${escapeHtml(c.recap.role.line)}</p>
+        <p id="preview-line">${line}</p>
         <span class="sr-only">${position.textContent}</span>
       </article>`;
     attachAvatarFallbacks(content);
@@ -186,7 +194,7 @@ export function initPersonalWrapped(data) {
 
   function dismissPreview() {
     preview.close();
-    // Let Back finish restoring the scroll position and skip-link fragment first.
+    // Let Back finish restoring the scroll position first.
     requestAnimationFrame(() => {
       if (preview.open) return;
       group[index].focus({ preventScroll: true });
